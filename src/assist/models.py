@@ -13,3 +13,11 @@ class Chunk:
     char_start: int  # offsets sobre el texto original del documento
     char_end: int
     text: str
+
+
+@dataclass(frozen=True)
+class RetrievedChunk:
+    chunk: Chunk
+    score: float  # RRF en modo hybrid; similitud coseno en vector; score BM25 en bm25
+    vector_rank: int | None  # posición 1-based en el ranking vectorial (None si no se usó)
+    lexical_rank: int | None  # posición 1-based en el ranking BM25 (None si no se usó)
