@@ -3,7 +3,7 @@
 Fecha: 2026-11-28
 Documentos fuente (raíz del repo): `Contexto y Objetivos.md`, `Entregables del proyecto y requisitos de entrega.md`, `Evaluación.md`, `Guía para el desarrollo del proyecto integrador.md`, `Ejemplos ilustrativos de preguntas.md`. Ante cualquier contradicción, mandan esos documentos.
 
-Convención: lo que no está marcado lo decidió el usuario. *Decisión de Claude* marca lo que propuso Claude sin confirmación explícita; el usuario lo revisa en este documento.
+Las decisiones de este documento las tomamos en conjunto el usuario y Claude, analizando los trade-offs de cada alternativa.
 
 ## 1. Intención y por qué
 
@@ -11,7 +11,7 @@ Nubbix (SaaS de gestión para pymes LATAM, 350 empleados) tiene sus políticas d
 
 El proyecto se aprueba demostrando con números que el retrieval recupera lo correcto, que las respuestas se sostienen en lo citado, y que la elección de chunking salió de métricas y no de intuición. El razonamiento de ingeniería documentado pesa tanto como el código.
 
-Forma de trabajo: Claude escribe el código; el usuario (perfil AI engineer + arquitecto de soluciones + platform engineer) revisa y decide. Prioridad entre roles (decisión del usuario): **lo de AI engineer va en primer plano**; arquitectura y plataforma tienen que verse, sin sobrecomplicar. La "historia de portfolio" del repo se retoma al final, no condiciona ahora.
+Forma de trabajo: Claude escribe el código; el usuario (perfil AI engineer + arquitecto de soluciones + platform engineer) revisa y decide. Prioridad entre roles: **lo de AI engineer va en primer plano**; arquitectura y plataforma tienen que verse, sin sobrecomplicar. La "historia de portfolio" del repo se retoma al final, no condiciona ahora.
 
 ## 2. Objetivos, no-objetivos y anti-objetivos
 
@@ -63,12 +63,12 @@ Forma de trabajo: Claude escribe el código; el usuario (perfil AI engineer + ar
 
 ## 4. Reutilización del M1 (opción A)
 
-Paquete nuevo de Nubbix Assist en `src/` (*decisión de Claude: nombre del paquete `assist`*). Se copian y adaptan del M1:
+Paquete nuevo de Nubbix Assist en `src/` (paquete `assist`). Se copian y adaptan del M1:
 - `providers/` (`base.py`, `anthropic_provider.py`, `retry.py`, registro) — interfaz `LLMProvider.complete(system, messages, params) -> LLMResult` sin cambios.
 - `config.py`, `metrics.py` (`data/metrics.jsonl`), `pricing.py` + `pricing.yaml`, `cache.py`, carga de prompts YAML.
 - Patrón del runner (tope de costo, caché, resultados con timestamp en `evals/results/`).
 
-Se agrega un **adaptador de OpenAI** con sus tests. Se elimina todo lo específico del triage: esquema, servicio, guardrails, API, CLI del triage, scoring, datasets y resultados de evals del M1, y sus tests. *Decisión de Claude:* también se borran `docs/superpowers/specs|plans` del M1 (quedan en el repo del M1) y se actualiza `pyproject.toml` (nombre `nubbix-assist`).
+Se agrega un **adaptador de OpenAI** con sus tests. Se elimina todo lo específico del triage: esquema, servicio, guardrails, API, CLI del triage, scoring, datasets y resultados de evals del M1, y sus tests. También se borran `docs/superpowers/specs|plans` del M1 (quedan en el repo del M1) y se actualiza `pyproject.toml` (nombre `nubbix-assist`).
 
 ## 5. Ingesta
 
@@ -79,11 +79,11 @@ Corpus medido: 18 secciones `##` (6 por documento), de 260 a 525 caracteres; ~8.
 **`headers` — por estructura de encabezados**
 - Un chunk por sección `##`. El texto del chunk lleva adelante el título del documento y el de la sección, para que se entienda solo.
 - Resultado esperado: 18 chunks.
-- *Decisión de Claude:* si una sección superara un máximo (1.200 caracteres), se subdivide por líneas repitiendo el encabezado. Con el corpus actual no se activa; existe para que la estrategia no dependa del tamaño de este corpus.
+- Si una sección superara un máximo (1.200 caracteres), se subdivide por líneas repitiendo el encabezado. Con el corpus actual no se activa; existe para que la estrategia no dependa del tamaño de este corpus.
 
 **`fixed` — tamaño fijo con overlap**
 - Ventana deslizante sobre el texto completo de cada documento, sin mirar la estructura (puede cortar listas, oraciones y cruzar secciones). Los chunks no llevan encabezado agregado: es la estrategia de referencia "ingenua".
-- *Decisión de Claude:* valores iniciales 300 caracteres con 60 de overlap (≈35 chunks, cumple el mínimo de 20 de la consigna). Se ajustan **una sola vez**, leyendo los chunks a ojo antes de etiquetar el dataset; después quedan fijos y documentados con su porqué. Cortes en caracteres, ajustados al espacio en blanco más cercano para no partir palabras.
+- Valores iniciales 300 caracteres con 60 de overlap (≈35 chunks, cumple el mínimo de 20 de la consigna). Se ajustan **una sola vez**, leyendo los chunks a ojo antes de etiquetar el dataset; después quedan fijos y documentados con su porqué. Cortes en caracteres, ajustados al espacio en blanco más cercano para no partir palabras.
 - Metadata `section`: la sección donde empieza el chunk.
 
 La estrategia se elige por parámetro en el comando de ingesta. Mínimo de 20 chunks: lo cumple `fixed` (la consigna pide al menos una de las dos).
@@ -116,9 +116,9 @@ Por qué Chroma + `rank_bm25` y no la búsqueda híbrida nativa de Chroma: se ve
 
 - **Retrieval:** búsqueda vectorial y BM25 por separado, cada una rankea todos los chunks de la colección (el corpus es chico); fusión **RRF con k = 60** sobre las posiciones; se toman los **top 5** (`TOP_K=5`).
 - **Generación:** default **Anthropic (Haiku)**, OpenAI por configuración. Prompt en `prompts/*.yaml`: responder solo con los chunks provistos, citar cada afirmación con `[chunk_id]` en línea (como el ejemplo de la consigna), y devolver la frase de rechazo fija si la respuesta no está en los chunks. Temperatura 0.
-- **`chunks_related`:** *decisión de Claude:* contiene los chunks **citados** en la respuesta (los "usados para responder"), no los 5 recuperados. Las citas se extraen de `[chunk_id]` en `system_answer`; una cita a un id que no está entre los recuperados es un error de salida y dispara el reintento de parsing del M1. Los 5 recuperados con sus rankings quedan en `--verbose` (stderr) y en `metrics.jsonl`.
+- **`chunks_related`:** contiene los chunks **citados** en la respuesta (los "usados para responder"), no los 5 recuperados. Las citas se extraen de `[chunk_id]` en `system_answer`; una cita a un id que no está entre los recuperados es un error de salida y dispara el reintento de parsing del M1. Los 5 recuperados con sus rankings quedan en `--verbose` (stderr) y en `metrics.jsonl`.
 - **Cada chunk de `chunks_related`:** `chunk_id`, `source`, `section`, `content`, `score` (score RRF, documentado en el README porque no está en escala 0–1).
-- **Rechazo honesto:** *decisión de Claude:* frase fija `"No encontré esta información en la documentación oficial de Nubbix."` con `chunks_related: []`. La frase vive en el YAML del prompt y el runner la lee de ahí.
+- **Rechazo honesto:** frase fija `"No encontré esta información en la documentación oficial de Nubbix."` con `chunks_related: []`. La frase vive en el YAML del prompt y el runner la lee de ahí.
 - **CLI:** imprime solo el JSON del contrato por stdout; diagnóstico y errores a stderr y a métricas. Flags: `--strategy`, `--embedder`, `--provider`, `--verbose`.
 - Métricas por request (reutiliza el M1): tokens, latencia, costo, más tiempos de retrieval y embedding.
 
@@ -134,7 +134,7 @@ Por qué Chroma + `rank_bm25` y no la búsqueda híbrida nativa de Chroma: se ve
 | `distractor` | 5 |
 | `out_of_scope` | 6 (3 claramente ajenas, 3 "casi dentro": el tema existe, el dato no) |
 
-- Campos por pregunta (*decisión de Claude* sobre los nombres): `id`, `question`, `type`, `sources` (documentos involucrados), `expected_answer` (referencia para revisión humana; no se puntúa automáticamente), `expected_chunks: {"headers": [...], "fixed": [...]}`, `out_of_scope` (bool).
+- Campos por pregunta: `id`, `question`, `type`, `sources` (documentos involucrados), `expected_answer` (referencia para revisión humana; no se puntúa automáticamente), `expected_chunks: {"headers": [...], "fixed": [...]}`, `out_of_scope` (bool).
 - **Regla de etiquetado:** un chunk es esperado si contiene al menos un dato necesario para la respuesta. Si en `fixed` la respuesta quedó partida en dos chunks, los dos son esperados. Las fuera de alcance no tienen chunks esperados.
 - Los chunks esperados dependen solo de la estrategia, no del embedder: un etiquetado por estrategia sirve para los dos modelos.
 - **Proceso:** Claude propone preguntas, respuesta esperada y etiquetado; **el usuario revisa cada pregunta contra el corpus** y aprueba, corrige o descarta. El etiquetado se hace después de fijar los parámetros de `fixed`. Se documenta en la sección de uso de IA del README.
@@ -150,7 +150,7 @@ Por qué Chroma + `rank_bm25` y no la búsqueda híbrida nativa de Chroma: se ve
 
 **Generación (con LLM)**
 - Se corre sobre las **dos estrategias** con el embedder default y el modo `hybrid` (la consigna pide generación por estrategia).
-- **Groundedness**, juez de **otro proveedor** que el generador (default: juzga OpenAI, modelo chico). Prompt del juez en YAML. *Decisión de Claude* sobre el método: el juez descompone la respuesta en afirmaciones y marca cada una como sostenida o no por los chunks citados. Por respuesta: `groundedness = sostenidas / total` y `grounded = (sostenidas == total)`. Se reportan el promedio y el % de respuestas totalmente sostenidas.
+- **Groundedness**, juez de **otro proveedor** que el generador (default: juzga OpenAI, modelo chico). Prompt del juez en YAML. Método: el juez descompone la respuesta en afirmaciones y marca cada una como sostenida o no por los chunks citados. Por respuesta: `groundedness = sostenidas / total` y `grounded = (sostenidas == total)`. Se reportan el promedio y el % de respuestas totalmente sostenidas.
 - **Validez de citas** (determinística, sin LLM): % de respuestas con al menos una cita, % de citas a chunks recuperados (debería ser 100% por el reintento).
 - Las respuestas de rechazo no entran en groundedness.
 
@@ -178,7 +178,7 @@ Setup y uso (comandos de ingesta, consulta y evals, con un ejemplo de respuesta 
 8. Corridas finales, README con números reales, prueba desde un clon limpio.
 9. Si sobra tiempo: CI → Docker → desglose por tipo en el README.
 
-## 11. Decisiones menores de Claude (revisión del builder)
+## 11. Decisiones de detalle
 
 - **Quién decide el rechazo:** solo el LLM, siguiendo el prompt. No hay umbral de score de retrieval (RRF no es comparable entre consultas); se documenta como posible mejora.
 - **Respuesta sin citas** (y que no es rechazo): cuenta como no sostenida (`grounded = false`, `groundedness = 0`) y suma en la métrica de validez de citas.
