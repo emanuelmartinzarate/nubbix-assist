@@ -1,6 +1,7 @@
 anthropic>=0.40
 openai>=1.50
 chromadb>=1.0
+fastembed>=0.9
 rank-bm25>=0.2.2
 snowballstemmer>=2.2
 pydantic>=2.7
