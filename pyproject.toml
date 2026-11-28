@@ -3,17 +3,18 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "nubbix-triage"
+name = "nubbix-assist"
 version = "0.1.0"
-description = "Triage de primer nivel de soporte para Nubbix con LLMs"
+description = "Asistente RAG de conocimiento interno de Nubbix con búsqueda híbrida y evals por etapas"
 requires-python = ">=3.12"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-triage = ["pricing.yaml"]
+assist = ["pricing.yaml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+markers = ["slow: descarga o usa el modelo de embeddings local"]

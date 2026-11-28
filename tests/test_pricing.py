@@ -1,6 +1,6 @@
 import pytest
 
-from triage.pricing import PricingError, estimate_cost, load_pricing_table
+from assist.pricing import PricingError, estimate_cost, load_pricing_table
 
 TABLE = {"m": {"input_usd_per_mtok": 1.0, "output_usd_per_mtok": 5.0}}
 

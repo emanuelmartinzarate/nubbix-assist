@@ -5,7 +5,7 @@ from typing import Any
 
 import anthropic
 
-from triage.providers.base import (
+from assist.providers.base import (
     FatalProviderError,
     LLMParams,
     LLMResult,

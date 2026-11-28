@@ -4,7 +4,7 @@ import random
 import time
 from typing import Callable, TypeVar
 
-from triage.providers.base import TransientProviderError
+from assist.providers.base import TransientProviderError
 
 T = TypeVar("T")
 

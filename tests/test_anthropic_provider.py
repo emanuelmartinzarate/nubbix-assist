@@ -4,8 +4,8 @@ import anthropic
 import httpx2
 import pytest
 
-from triage.providers.anthropic_provider import AnthropicProvider
-from triage.providers.base import FatalProviderError, LLMParams, RefusalError, TransientProviderError
+from assist.providers.anthropic_provider import AnthropicProvider
+from assist.providers.base import FatalProviderError, LLMParams, RefusalError, TransientProviderError
 
 PARAMS = LLMParams(model="claude-haiku-5-5", temperature=0.0, max_tokens=600, timeout_s=30.0)
 SCHEMA = {"type": "object", "properties": {"a": {"type": "integer"}}, "required": ["a"]}

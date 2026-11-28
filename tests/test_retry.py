@@ -1,7 +1,7 @@
 import pytest
 
-from triage.providers.base import FatalProviderError, TransientProviderError
-from triage.providers.retry import call_with_backoff
+from assist.providers.base import FatalProviderError, TransientProviderError
+from assist.providers.retry import call_with_backoff
 
 
 def _scripted(values):

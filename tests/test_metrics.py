@@ -1,7 +1,7 @@
 import json
 from concurrent.futures import ThreadPoolExecutor
 
-from triage.metrics import append_metrics, new_request_id, utc_now_iso
+from assist.metrics import append_metrics, new_request_id, utc_now_iso
 
 
 def test_append_creates_dir_and_writes_one_line_per_record(tmp_path):

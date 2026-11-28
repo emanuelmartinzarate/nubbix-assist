@@ -1,4 +1,4 @@
-"""Configuración del servicio, cargada desde .env y variables de entorno."""
+"""Configuración de Nubbix Assist, cargada desde .env y variables de entorno."""
 
 import os
 from dataclasses import dataclass
@@ -14,11 +14,24 @@ class ConfigError(Exception):
 @dataclass(frozen=True)
 class Settings:
     llm_provider: str
+    judge_provider: str
     anthropic_api_key: str | None
     anthropic_model: str
-    gemini_api_key: str | None
-    gemini_model: str
-    prompt_version: str
+    openai_api_key: str | None
+    openai_model: str
+    embedding_provider: str
+    local_embedding_model: str
+    openai_embedding_model: str
+    chunk_strategy: str
+    fixed_chunk_size: int
+    fixed_chunk_overlap: int
+    headers_max_chars: int
+    top_k: int
+    rrf_k: int
+    corpus_dir: Path
+    index_dir: Path
+    answer_prompt: str
+    judge_prompt: str
     temperature: float
     max_tokens: int
     parse_max_retries: int
@@ -28,9 +41,6 @@ class Settings:
     cache_dir: Path
     cache_enabled: bool
     cache_ttl_s: int
-    guardrails_enabled: bool
-    moderation_enabled: bool
-    max_query_chars: int
     eval_max_cost_usd: float
     eval_concurrency: int
 
@@ -70,13 +80,26 @@ def load_settings(env_file: str | None = ".env") -> Settings:
         load_dotenv(env_file, override=False)
     return Settings(
         llm_provider=_str("LLM_PROVIDER", "anthropic").lower(),
+        judge_provider=_str("JUDGE_PROVIDER", "openai").lower(),
         anthropic_api_key=_str("ANTHROPIC_API_KEY", None),
         anthropic_model=_str("ANTHROPIC_MODEL", "claude-haiku-5-5"),
-        gemini_api_key=_str("GEMINI_API_KEY", None),
-        gemini_model=_str("GEMINI_MODEL", "gemini-3.8-flash"),
-        prompt_version=_str("PROMPT_VERSION", "v3"),
+        openai_api_key=_str("OPENAI_API_KEY", None),
+        openai_model=_str("OPENAI_MODEL", "gpt-5-mini"),
+        embedding_provider=_str("EMBEDDING_PROVIDER", "local").lower(),
+        local_embedding_model=_str("LOCAL_EMBEDDING_MODEL", "intfloat/multilingual-e5-small"),
+        openai_embedding_model=_str("OPENAI_EMBEDDING_MODEL", "text-embedding-3-small"),
+        chunk_strategy=_str("CHUNK_STRATEGY", "headers").lower(),
+        fixed_chunk_size=_num("FIXED_CHUNK_SIZE", 300, int),
+        fixed_chunk_overlap=_num("FIXED_CHUNK_OVERLAP", 60, int),
+        headers_max_chars=_num("HEADERS_MAX_CHARS", 1200, int),
+        top_k=_num("TOP_K", 5, int),
+        rrf_k=_num("RRF_K", 60, int),
+        corpus_dir=Path(_str("CORPUS_DIR", "data/corpus")),
+        index_dir=Path(_str("INDEX_DIR", "data/index")),
+        answer_prompt=_str("ANSWER_PROMPT", "answer_v1"),
+        judge_prompt=_str("JUDGE_PROMPT", "judge_v1"),
         temperature=_num("TEMPERATURE", 0.0, float),
-        max_tokens=_num("MAX_TOKENS", 600, int),
+        max_tokens=_num("MAX_TOKENS", 800, int),
         parse_max_retries=_num("PARSE_MAX_RETRIES", 2, int),
         api_max_retries=_num("API_MAX_RETRIES", 3, int),
         request_timeout_s=_num("REQUEST_TIMEOUT_S", 30.0, float),
@@ -84,9 +107,6 @@ def load_settings(env_file: str | None = ".env") -> Settings:
         cache_dir=Path(_str("CACHE_DIR", "data/cache")),
         cache_enabled=_bool("CACHE_ENABLED", True),
         cache_ttl_s=_num("CACHE_TTL_S", 0, int),
-        guardrails_enabled=_bool("GUARDRAILS_ENABLED", True),
-        moderation_enabled=_bool("MODERATION_ENABLED", True),
-        max_query_chars=_num("MAX_QUERY_CHARS", 4000, int),
-        eval_max_cost_usd=_num("EVAL_MAX_COST_USD", 2.0, float),
+        eval_max_cost_usd=_num("EVAL_MAX_COST_USD", 1.0, float),
         eval_concurrency=_num("EVAL_CONCURRENCY", 1, int),
     )

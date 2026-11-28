@@ -1,7 +1,7 @@
 from dataclasses import dataclass, field
 from typing import Callable
 
-from triage.providers.base import LLMParams, LLMResult
+from assist.providers.base import LLMParams, LLMResult
 
 
 @dataclass
@@ -44,20 +44,18 @@ import dataclasses
 
 import pytest
 
-from triage.config import load_settings
+from assist.config import load_settings
 
 
 @pytest.fixture
 def settings_tmp(tmp_path, monkeypatch):
     """Settings aisladas: métricas y caché en tmp, sin leer .env, modelo con precio conocido."""
-    for var in ("LLM_PROVIDER", "PROMPT_VERSION", "CACHE_ENABLED", "CACHE_TTL_S", "GUARDRAILS_ENABLED", "MODERATION_ENABLED"):
+    for var in ("LLM_PROVIDER", "JUDGE_PROVIDER", "CACHE_ENABLED", "CACHE_TTL_S", "EMBEDDING_PROVIDER"):
         monkeypatch.delenv(var, raising=False)
     base = load_settings(env_file=None)
     return dataclasses.replace(
         base,
         anthropic_api_key="test-key",
-        prompt_version="v1",
-        moderation_enabled=False,
         metrics_path=tmp_path / "metrics.jsonl",
         cache_dir=tmp_path / "cache",
     )

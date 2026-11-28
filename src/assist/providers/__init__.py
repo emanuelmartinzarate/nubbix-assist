@@ -1,9 +1,9 @@
 """Registro de proveedores: elige el adaptador por nombre y valida sus credenciales."""
 
-from triage.config import ConfigError, Settings
-from triage.providers.base import LLMProvider
+from assist.config import ConfigError, Settings
+from assist.providers.base import LLMProvider
 
-PROVIDERS = ("anthropic", "gemini")
+PROVIDERS = ("anthropic", "openai")
 
 
 def _unknown(name: str) -> ConfigError:
@@ -13,8 +13,8 @@ def _unknown(name: str) -> ConfigError:
 def model_for(name: str, settings: Settings) -> str:
     if name == "anthropic":
         return settings.anthropic_model
-    if name == "gemini":
-        return settings.gemini_model
+    if name == "openai":
+        return settings.openai_model
     raise _unknown(name)
 
 
@@ -22,13 +22,7 @@ def get_provider(name: str, settings: Settings) -> LLMProvider:
     if name == "anthropic":
         if not settings.anthropic_api_key:
             raise ConfigError("Falta ANTHROPIC_API_KEY (cargala en .env o en el entorno)")
-        from triage.providers.anthropic_provider import AnthropicProvider
+        from assist.providers.anthropic_provider import AnthropicProvider
 
         return AnthropicProvider(settings.anthropic_api_key)
-    if name == "gemini":
-        if not settings.gemini_api_key:
-            raise ConfigError("Falta GEMINI_API_KEY (cargala en .env o en el entorno)")
-        from triage.providers.gemini_provider import GeminiProvider
-
-        return GeminiProvider(settings.gemini_api_key)
     raise _unknown(name)
