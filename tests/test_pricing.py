@@ -25,4 +25,4 @@ def test_packaged_table_has_source_for_every_model():
 
 def test_default_models_are_priced():
     table = load_pricing_table()
-    assert "claude-haiku-5-5" in table and "gemini-3.8-flash" in table
+    assert "claude-haiku-5-5" in table and "gpt-6-luna" in table and "text-embedding-3-small" in table and not any(m.startswith("gemini") for m in table)

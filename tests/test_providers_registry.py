@@ -11,3 +11,20 @@ def test_model_for_anthropic(settings_tmp):
 def test_unknown_provider_lists_options(settings_tmp):
     with pytest.raises(ConfigError, match="anthropic, openai"):
         get_provider("gemini", settings_tmp)
+
+
+def test_model_for_openai(settings_tmp):
+    assert model_for("openai", settings_tmp) == settings_tmp.openai_model == "gpt-6-luna"
+
+
+def test_get_provider_openai_requires_key(settings_tmp):
+    import dataclasses
+
+    with pytest.raises(ConfigError, match="OPENAI_API_KEY"):
+        get_provider("openai", dataclasses.replace(settings_tmp, openai_api_key=None))
+
+
+def test_get_provider_openai_built_with_key(settings_tmp):
+    import dataclasses
+
+    assert get_provider("openai", dataclasses.replace(settings_tmp, openai_api_key="k")).name == "openai"

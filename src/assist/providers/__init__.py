@@ -25,4 +25,10 @@ def get_provider(name: str, settings: Settings) -> LLMProvider:
         from assist.providers.anthropic_provider import AnthropicProvider
 
         return AnthropicProvider(settings.anthropic_api_key)
+    if name == "openai":
+        if not settings.openai_api_key:
+            raise ConfigError("Falta OPENAI_API_KEY (cargala en .env o en el entorno)")
+        from assist.providers.openai_provider import OpenAIProvider
+
+        return OpenAIProvider(settings.openai_api_key)
     raise _unknown(name)
