@@ -1,0 +1,13 @@
+{
+  "user_question": "¿Con cuánta anticipación tengo que pedir las vacaciones?",
+  "system_answer": "Las solicitudes de vacaciones deben ingresarse en el portal de People con al menos 15 días de anticipación [hr_policies.md_0].",
+  "chunks_related": [
+    {
+      "chunk_id": "hr_policies.md_0",
+      "source": "hr_policies.md",
+      "section": "Licencias y Vacaciones",
+      "content": "# Políticas de Recursos Humanos - Nubbix\n## Licencias y Vacaciones\nTodos los empleados con más de 6 meses en Nubbix tienen derecho a 14 días corridos de vacaciones anuales. Las solicitudes deben ingresarse en el portal de People con al menos 15 días de anticipación.\nExisten licencias especiales remuneradas:\n- Nacimiento o adopción: 15 días corridos para el progenitor no gestante.\n- Matrimonio: 10 días corridos.\n- Fallecimiento de familiar directo (padres, hijos, cónyuge): 3 días hábiles.\n- Días por estudio: Hasta 10 días al año para exámenes universitarios (máximo 2 días por examen).",
+      "score": 0.032787
+    }
+  ]
+}
