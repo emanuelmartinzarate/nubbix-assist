@@ -1,0 +1,2503 @@
+{
+  "kind": "generation",
+  "timestamp": "20261130-031606",
+  "dataset": "/home/emanu/repo/ai-engineering/M2/evals/dataset.jsonl",
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "judge": "openai",
+  "judge_model": "gpt-6-luna",
+  "embedder": "local",
+  "max_cost_usd": 2.0,
+  "partial": false,
+  "cost_usd": 0.021458,
+  "runs": [
+    {
+      "strategy": "headers",
+      "manifest": {
+        "collection": "headers__local",
+        "strategy": "headers",
+        "strategy_params": {
+          "max_chars": 1200
+        },
+        "embedder": "local",
+        "embedding_model": "intfloat/multilingual-e5-small",
+        "dims": 384,
+        "corpus_sha256": "4bdff74f98449533374435f110f83e63bc2883fdbcad59ba93f1d476bfe6dfe0",
+        "chunk_count": 18,
+        "created_at": "2026-11-28T19:13:07+00:00",
+        "distance": "cosine"
+      },
+      "summary": {
+        "n": 32,
+        "n_errors": 0,
+        "n_answered": 26,
+        "n_judged": 26,
+        "n_cache_hits": 0,
+        "groundedness_mean": 0.956,
+        "grounded_rate": 0.8846,
+        "answers_with_citation_rate": 1.0,
+        "citations_in_retrieved_rate": 1.0,
+        "correct_refusal_rate": 1.0,
+        "false_refusal_rate": 0.0,
+        "cost_usd": 0.011383,
+        "latency_p50_s": 1.3745,
+        "latency_p95_s": 2.2505
+      },
+      "rows": [
+        {
+          "id": "q01",
+          "type": "direct",
+          "question": "¿Cuántos días de vacaciones anuales me corresponden si tengo más de 6 meses en Nubbix?",
+          "out_of_scope": false,
+          "expected_answer": "14 días corridos por año.",
+          "expected_chunks": [
+            "hr_policies.md_0"
+          ],
+          "answer": "Si tenés más de 6 meses en Nubbix, te corresponden 14 días corridos de vacaciones anuales [hr_policies.md_0].",
+          "refused": false,
+          "cited": [
+            "hr_policies.md_0"
+          ],
+          "retrieved": [
+            "hr_policies.md_0",
+            "hr_policies.md_1",
+            "hr_policies.md_4",
+            "finance_processes.md_0",
+            "hr_policies.md_2"
+          ],
+          "latency_s": 1.6398,
+          "cache_hit": false,
+          "cost_usd": 0.0003316,
+          "groundedness": 1.0,
+          "grounded": true,
+          "claims": [
+            {
+              "claim": "Los empleados con más de 6 meses en Nubbix tienen derecho a 14 días corridos de vacaciones anuales.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 8.66e-05
+        },
+        {
+          "id": "q02",
+          "type": "direct",
+          "question": "¿Qué tipo de comprobante necesito para que me reintegren un gasto?",
+          "out_of_scope": false,
+          "expected_answer": "Facturas A o B a nombre de Nubbix S.A.",
+          "expected_chunks": [
+            "finance_processes.md_0"
+          ],
+          "answer": "Los comprobantes deben ser facturas A o B a nombre de Nubbix S.A. [finance_processes.md_0]. Además, las facturas de proveedores deben incluir CUIT, condición frente al IVA y el detalle de los ítems facturados [finance_processes.md_5].",
+          "refused": false,
+          "cited": [
+            "finance_processes.md_0",
+            "finance_processes.md_5"
+          ],
+          "retrieved": [
+            "finance_processes.md_0",
+            "finance_processes.md_5",
+            "finance_processes.md_3",
+            "finance_processes.md_1",
+            "finance_processes.md_4"
+          ],
+          "latency_s": 1.4963,
+          "cache_hit": false,
+          "cost_usd": 0.0004359,
+          "groundedness": 1.0,
+          "grounded": true,
+          "claims": [
+            {
+              "claim": "Los comprobantes deben ser facturas A o B.",
+              "supported": true
+            },
+            {
+              "claim": "Los comprobantes deben estar a nombre de Nubbix S.A.",
+              "supported": true
+            },
+            {
+              "claim": "Las facturas de proveedores deben incluir el CUIT.",
+              "supported": true
+            },
+            {
+              "claim": "Las facturas de proveedores deben incluir la condición frente al IVA.",
+              "supported": true
+            },
+            {
+              "claim": "Las facturas de proveedores deben incluir el detalle de los ítems facturados.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 0.0001763
+        },
+        {
+          "id": "q03",
+          "type": "direct",
+          "question": "¿Cada cuántos años se renuevan los equipos de cómputo?",
+          "out_of_scope": false,
+          "expected_answer": "Cada 3 años.",
+          "expected_chunks": [
+            "it_manual.md_1"
+          ],
+          "answer": "Los equipos de cómputo se renuevan cada 3 años [it_manual.md_1].",
+          "refused": false,
+          "cited": [
+            "it_manual.md_1"
+          ],
+          "retrieved": [
+            "it_manual.md_1",
+            "finance_processes.md_5",
+            "hr_policies.md_3",
+            "finance_processes.md_4",
+            "it_manual.md_3"
+          ],
+          "latency_s": 1.2872,
+          "cache_hit": false,
+          "cost_usd": 0.000309,
+          "groundedness": 1.0,
+          "grounded": true,
+          "claims": [
+            {
+              "claim": "Los equipos de cómputo se renuevan cada 3 años.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 8.57e-05
+        },
+        {
+          "id": "q04",
+          "type": "direct",
+          "question": "¿Cada cuántos días expiran las contraseñas de Google Workspace y qué largo mínimo deben tener?",
+          "out_of_scope": false,
+          "expected_answer": "Expiran cada 90 días y deben tener un mínimo de 16 caracteres.",
+          "expected_chunks": [
+            "it_manual.md_2"
+          ],
+          "answer": "Las contraseñas de Google Workspace expiran cada 90 días y deben tener un mínimo de 16 caracteres [it_manual.md_2].",
+          "refused": false,
+          "cited": [
+            "it_manual.md_2"
+          ],
+          "retrieved": [
+            "it_manual.md_2",
+            "it_manual.md_3",
+            "it_manual.md_5",
+            "finance_processes.md_5",
+            "hr_policies.md_2"
+          ],
+          "latency_s": 1.2748,
+          "cache_hit": false,
+          "cost_usd": 0.0003308,
+          "groundedness": 1.0,
+          "grounded": true,
+          "claims": [
+            {
+              "claim": "Las contraseñas de Google Workspace expiran cada 90 días.",
+              "supported": true
+            },
+            {
+              "claim": "Las contraseñas de Google Workspace deben tener un mínimo de 16 caracteres.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 9.56e-05
+        },
+        {
+          "id": "q05",
+          "type": "direct",
+          "question": "¿Qué día se paga el sueldo?",
+          "out_of_scope": false,
+          "expected_answer": "El último día hábil de cada mes calendario, por transferencia bancaria a la cuenta declarada.",
+          "expected_chunks": [
+            "finance_processes.md_2"
+          ],
+          "answer": "El pago de haberes (sueldos) se efectúa el último día hábil de cada mes calendario mediante transferencia bancaria a la cuenta declarada por el empleado [finance_processes.md_2].",
+          "refused": false,
+          "cited": [
+            "finance_processes.md_2"
+          ],
+          "retrieved": [
+            "finance_processes.md_2",
+            "finance_processes.md_4",
+            "hr_policies.md_4",
+            "hr_policies.md_3",
+            "finance_processes.md_3"
+          ],
+          "latency_s": 1.3201,
+          "cache_hit": false,
+          "cost_usd": 0.0003222,
+          "groundedness": 1.0,
+          "grounded": true,
+          "claims": [
+            {
+              "claim": "El pago de haberes se efectúa el último día hábil de cada mes calendario mediante transferencia bancaria a la cuenta declarada por el empleado.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 9.06e-05
+        },
+        {
+          "id": "q06",
+          "type": "direct",
+          "question": "¿Qué tengo que presentar si falto 4 días o más por enfermedad?",
+          "out_of_scope": false,
+          "expected_answer": "Un certificado médico digitalizado, adjuntado dentro de las 48 horas de la reincorporación.",
+          "expected_chunks": [
+            "hr_policies.md_2"
+          ],
+          "answer": "Si faltás 4 días o más por enfermedad, tenés que presentar un certificado médico digitalizado, adjuntado dentro de las 48 horas de tu reincorporación [hr_policies.md_2].",
+          "refused": false,
+          "cited": [
+            "hr_policies.md_2"
+          ],
+          "retrieved": [
+            "hr_policies.md_2",
+            "hr_policies.md_0",
+            "finance_processes.md_3",
+            "it_manual.md_4",
+            "hr_policies.md_4"
+          ],
+          "latency_s": 1.8328,
+          "cache_hit": false,
+          "cost_usd": 0.0003533,
+          "groundedness": 1.0,
+          "grounded": true,
+          "claims": [
+            {
+              "claim": "Si faltás 4 días o más por enfermedad, tenés que presentar un certificado médico digitalizado.",
+              "supported": true
+            },
+            {
+              "claim": "El certificado médico digitalizado debe adjuntarse dentro de las 48 horas de tu reincorporación.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 9.87e-05
+        },
+        {
+          "id": "q07",
+          "type": "direct",
+          "question": "¿Cuál es el SLA de primera respuesta para incidentes técnicos críticos?",
+          "out_of_scope": false,
+          "expected_answer": "2 horas hábiles (24 horas hábiles para consultas generales).",
+          "expected_chunks": [
+            "it_manual.md_4"
+          ],
+          "answer": "El SLA de primera respuesta para incidentes críticos es de 2 horas hábiles [it_manual.md_4].",
+          "refused": false,
+          "cited": [
+            "it_manual.md_4"
+          ],
+          "retrieved": [
+            "it_manual.md_4",
+            "it_manual.md_0",
+            "hr_policies.md_3",
+            "hr_policies.md_1",
+            "hr_policies.md_2"
+          ],
+          "latency_s": 1.3834,
+          "cache_hit": false,
+          "cost_usd": 0.0003137,
+          "groundedness": 1.0,
+          "grounded": true,
+          "claims": [
+            {
+              "claim": "El SLA de primera respuesta para incidentes críticos es de 2 horas hábiles.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 8.03e-05
+        },
+        {
+          "id": "q08",
+          "type": "direct",
+          "question": "¿Durante cuántos años se archivan los comprobantes fiscales?",
+          "out_of_scope": false,
+          "expected_answer": "Un mínimo de 10 años, en el Google Drive de Finance.",
+          "expected_chunks": [
+            "finance_processes.md_5"
+          ],
+          "answer": "Los comprobantes se archivan digitalmente en el Google Drive de Finance durante un mínimo de 10 años, según la normativa impositiva vigente [finance_processes.md_5].",
+          "refused": false,
+          "cited": [
+            "finance_processes.md_5"
+          ],
+          "retrieved": [
+            "finance_processes.md_5",
+            "finance_processes.md_0",
+            "it_manual.md_3",
+            "finance_processes.md_3",
+            "it_manual.md_1"
+          ],
+          "latency_s": 1.4763,
+          "cache_hit": false,
+          "cost_usd": 0.0003348,
+          "groundedness": 1.0,
+          "grounded": true,
+          "claims": [
+            {
+              "claim": "Los comprobantes se archivan digitalmente en el Google Drive de Finance durante un mínimo de 10 años, según la normativa impositiva vigente.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 8.68e-05
+        },
+        {
+          "id": "q09",
+          "type": "synonym",
+          "question": "¿La empresa me ayuda a pagar el wifi cuando trabajo desde mi casa? ¿Con cuánto?",
+          "out_of_scope": false,
+          "expected_answer": "Sí: un estipendio mensual de $45,000 ARS para conectividad e insumos de Home Office, que se liquida en el recibo de sueldo.",
+          "expected_chunks": [
+            "hr_policies.md_1"
+          ],
+          "answer": "Sí, Nubbix otorga un estipendio mensual para conectividad e insumos de Home Office de $45,000 ARS, que se liquida automáticamente en el recibo de sueldo de cada mes [hr_policies.md_1].",
+          "refused": false,
+          "cited": [
+            "hr_policies.md_1"
+          ],
+          "retrieved": [
+            "it_manual.md_1",
+            "it_manual.md_4",
+            "hr_policies.md_1",
+            "it_manual.md_5",
+            "it_manual.md_0"
+          ],
+          "latency_s": 1.3085,
+          "cache_hit": false,
+          "cost_usd": 0.0003846,
+          "groundedness": 1.0,
+          "grounded": true,
+          "claims": [
+            {
+              "claim": "Nubbix otorga un estipendio para conectividad e insumos de Home Office.",
+              "supported": true
+            },
+            {
+              "claim": "El estipendio es mensual y de $45,000 ARS.",
+              "supported": true
+            },
+            {
+              "claim": "El estipendio se liquida automáticamente en el recibo de sueldo de cada mes.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 0.0001305
+        },
+        {
+          "id": "q10",
+          "type": "synonym",
+          "question": "¿Qué porcentaje de la obra social de mi familia paga Nubbix?",
+          "out_of_scope": false,
+          "expected_answer": "La medicina prepaga cubre el 50% para el grupo familiar directo (100% para el empleado).",
+          "expected_chunks": [
+            "hr_policies.md_5"
+          ],
+          "answer": "Nubbix cubre la medicina prepaga al 50% para el grupo familiar directo [hr_policies.md_5].",
+          "refused": false,
+          "cited": [
+            "hr_policies.md_5"
+          ],
+          "retrieved": [
+            "hr_policies.md_5",
+            "finance_processes.md_0",
+            "hr_policies.md_0",
+            "finance_processes.md_5",
+            "hr_policies.md_1"
+          ],
+          "latency_s": 1.2581,
+          "cache_hit": false,
+          "cost_usd": 0.0003161,
+          "groundedness": 1.0,
+          "grounded": true,
+          "claims": [
+            {
+              "claim": "Nubbix cubre la medicina prepaga al 50% para el grupo familiar directo.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 8.56e-05
+        },
+        {
+          "id": "q11",
+          "type": "synonym",
+          "question": "Me olvidé la notebook en un taxi y no la encuentro, ¿a quién le aviso?",
+          "out_of_scope": false,
+          "expected_answer": "Hay que notificar de inmediato al canal de Slack #it-ops y enviar un email a it@nubbix.com.",
+          "expected_chunks": [
+            "it_manual.md_1"
+          ],
+          "answer": "Debés notificar inmediatamente al canal de Slack #it-ops y enviar un email a it@nubbix.com [it_manual.md_1]. Si el equipo fue robado fuera de tu domicilio, también tenés que presentar la denuncia policial dentro de las 48 horas [it_manual.md_1].",
+          "refused": false,
+          "cited": [
+            "it_manual.md_1"
+          ],
+          "retrieved": [
+            "it_manual.md_1",
+            "hr_policies.md_2",
+            "it_manual.md_5",
+            "finance_processes.md_5",
+            "it_manual.md_3"
+          ],
+          "latency_s": 1.3219,
+          "cache_hit": false,
+          "cost_usd": 0.0003936,
+          "groundedness": 1.0,
+          "grounded": true,
+          "claims": [
+            {
+              "claim": "Debés notificar inmediatamente al canal de Slack #it-ops.",
+              "supported": true
+            },
+            {
+              "claim": "Debés enviar un email a it@nubbix.com.",
+              "supported": true
+            },
+            {
+              "claim": "Si el equipo fue robado fuera de tu domicilio, debés presentar la denuncia policial dentro de las 48 horas.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 0.0001262
+        },
+        {
+          "id": "q12",
+          "type": "synonym",
+          "question": "Estoy en un bar con wifi abierto, ¿puedo entrar a los sistemas de la empresa así nomás?",
+          "out_of_scope": false,
+          "expected_answer": "No: desde redes Wi-Fi públicas es obligatorio usar la VPN corporativa.",
+          "expected_chunks": [
+            "it_manual.md_3"
+          ],
+          "answer": "No conviene hacerlo sin protección: el uso de la VPN corporativa es obligatorio al conectarse desde redes Wi-Fi públicas, como cafés, aeropuertos u hoteles [it_manual.md_3]. Conectate primero a la VPN antes de acceder a los sistemas de la empresa.",
+          "refused": false,
+          "cited": [
+            "it_manual.md_3"
+          ],
+          "retrieved": [
+            "it_manual.md_0",
+            "it_manual.md_4",
+            "it_manual.md_1",
+            "it_manual.md_3",
+            "finance_processes.md_0"
+          ],
+          "latency_s": 2.2505,
+          "cache_hit": false,
+          "cost_usd": 0.0004192,
+          "groundedness": 0.3333,
+          "grounded": false,
+          "claims": [
+            {
+              "claim": "No conviene hacerlo sin protección.",
+              "supported": false
+            },
+            {
+              "claim": "El uso de la VPN corporativa es obligatorio al conectarse desde redes Wi-Fi públicas, como cafés, aeropuertos u hoteles.",
+              "supported": true
+            },
+            {
+              "claim": "Hay que conectarse primero a la VPN antes de acceder a los sistemas de la empresa.",
+              "supported": false
+            }
+          ],
+          "judge_cost_usd": 0.0001485
+        },
+        {
+          "id": "q13",
+          "type": "synonym",
+          "question": "¿Cuándo me pagan el plus por rendimiento?",
+          "out_of_scope": false,
+          "expected_answer": "Los bonos por desempeño se calculan por semestre y se liquidan junto con el sueldo de junio y diciembre.",
+          "expected_chunks": [
+            "finance_processes.md_4"
+          ],
+          "answer": "Los bonos por desempeño se calculan de forma semestral y se liquidan junto con el sueldo de junio y diciembre [finance_processes.md_4].",
+          "refused": false,
+          "cited": [
+            "finance_processes.md_4"
+          ],
+          "retrieved": [
+            "finance_processes.md_2",
+            "finance_processes.md_4",
+            "finance_processes.md_0",
+            "finance_processes.md_3",
+            "it_manual.md_5"
+          ],
+          "latency_s": 1.3593,
+          "cache_hit": false,
+          "cost_usd": 0.0003221,
+          "groundedness": 1.0,
+          "grounded": true,
+          "claims": [
+            {
+              "claim": "Los bonos por desempeño se calculan de forma semestral.",
+              "supported": true
+            },
+            {
+              "claim": "Los bonos por desempeño se liquidan junto con el sueldo de junio y diciembre.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 8.84e-05
+        },
+        {
+          "id": "q14",
+          "type": "synonym",
+          "question": "Quiero comprar un programa que sale 150 dólares, ¿quién lo tiene que autorizar?",
+          "out_of_scope": false,
+          "expected_answer": "Por ser menor a USD 200, alcanza con la aprobación del Manager directo.",
+          "expected_chunks": [
+            "finance_processes.md_1"
+          ],
+          "answer": "Para compras de software, licencias SaaS o insumos de oficina menores a USD 200, basta con la aprobación del Manager directo [finance_processes.md_1].",
+          "refused": false,
+          "cited": [
+            "finance_processes.md_1"
+          ],
+          "retrieved": [
+            "finance_processes.md_3",
+            "finance_processes.md_5",
+            "finance_processes.md_1",
+            "it_manual.md_1",
+            "it_manual.md_3"
+          ],
+          "latency_s": 1.3565,
+          "cache_hit": false,
+          "cost_usd": 0.0003223,
+          "groundedness": 1.0,
+          "grounded": true,
+          "claims": [
+            {
+              "claim": "Para compras de software, licencias SaaS o insumos de oficina menores a USD 200, basta con la aprobación del Manager directo.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 8.44e-05
+        },
+        {
+          "id": "q15",
+          "type": "synonym",
+          "question": "Si amanezco con fiebre, ¿hasta qué hora tengo para avisar que no voy y por dónde?",
+          "out_of_scope": false,
+          "expected_answer": "Antes de las 10 AM del día de la ausencia, avisando a tu Manager y a People por el canal de Slack #people-avisos.",
+          "expected_chunks": [
+            "hr_policies.md_2"
+          ],
+          "answer": "Tenés que avisar a tu Manager y a People antes de las 10 AM del día de la ausencia, usando el canal de Slack #people-avisos [hr_policies.md_2].",
+          "refused": false,
+          "cited": [
+            "hr_policies.md_2"
+          ],
+          "retrieved": [
+            "hr_policies.md_2",
+            "hr_policies.md_4",
+            "it_manual.md_4",
+            "it_manual.md_0",
+            "it_manual.md_5"
+          ],
+          "latency_s": 1.4281,
+          "cache_hit": false,
+          "cost_usd": 0.00035,
+          "groundedness": 1.0,
+          "grounded": true,
+          "claims": [
+            {
+              "claim": "Tenés que avisar a tu Manager antes de las 10 AM del día de la ausencia.",
+              "supported": true
+            },
+            {
+              "claim": "Tenés que avisar a People antes de las 10 AM del día de la ausencia.",
+              "supported": true
+            },
+            {
+              "claim": "Tenés que usar el canal de Slack #people-avisos para dar el aviso.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 0.000109
+        },
+        {
+          "id": "q16",
+          "type": "cross_doc",
+          "question": "¿Cuánto crédito tengo para capacitación y cómo hago para que me lo reintegren?",
+          "out_of_scope": false,
+          "expected_answer": "USD 500 anuales para cursos, certificaciones y libros de tecnología; se rinde cargando la factura en ExpenseHub dentro de los 30 días posteriores a la compra.",
+          "expected_chunks": [
+            "hr_policies.md_5",
+            "finance_processes.md_3"
+          ],
+          "answer": "Tenés USD 500 anuales de crédito de capacitación para cursos, certificaciones y libros de tecnología [hr_policies.md_5]. Para rendirlo, cargá la factura del curso o certificación en ExpenseHub dentro de los 30 días posteriores a la compra [finance_processes.md_3], y tené en cuenta que el curso debe estar relacionado con tu función técnica o profesional [finance_processes.md_3]. La rendición del gasto se gestiona con el equipo de Finance [hr_policies.md_5].",
+          "refused": false,
+          "cited": [
+            "hr_policies.md_5",
+            "finance_processes.md_3"
+          ],
+          "retrieved": [
+            "finance_processes.md_3",
+            "hr_policies.md_5",
+            "finance_processes.md_5",
+            "finance_processes.md_0",
+            "finance_processes.md_4"
+          ],
+          "latency_s": 1.6538,
+          "cache_hit": false,
+          "cost_usd": 0.0004925,
+          "groundedness": 1.0,
+          "grounded": true,
+          "claims": [
+            {
+              "claim": "El crédito de capacitación es de USD 500 anuales.",
+              "supported": true
+            },
+            {
+              "claim": "El crédito cubre cursos, certificaciones y libros de tecnología.",
+              "supported": true
+            },
+            {
+              "claim": "Para rendir el crédito, se carga la factura del curso o certificación en ExpenseHub.",
+              "supported": true
+            },
+            {
+              "claim": "La factura debe cargarse dentro de los 30 días posteriores a la compra.",
+              "supported": true
+            },
+            {
+              "claim": "El curso debe estar relacionado con la función técnica o profesional del colaborador para ser reembolsado.",
+              "supported": true
+            },
+            {
+              "claim": "La rendición del gasto se gestiona con el equipo de Finance.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 0.0001943
+        },
+        {
+          "id": "q17",
+          "type": "cross_doc",
+          "question": "En un viaje de trabajo me robaron la computadora en el aeropuerto: ¿qué pasos sigo y me devuelven lo que gaste por eso?",
+          "out_of_scope": false,
+          "expected_answer": "Avisar a #it-ops y a it@nubbix.com, hacer la denuncia policial dentro de las 48 horas, pedir a IT un equipo de reemplazo temporal y gestionar el reintegro de los gastos con Finance, cargando la rendición en ExpenseHub antes del día 25 con facturas A o B a nombre de Nubbix S.A.",
+          "expected_chunks": [
+            "it_manual.md_1",
+            "it_manual.md_4",
+            "finance_processes.md_0"
+          ],
+          "answer": "Si te robaron el equipo corporativo, debés notificar inmediatamente al canal de Slack #it-ops y enviar un email a it@nubbix.com, y presentar la denuncia policial dentro de las 48 horas por tratarse de un robo fuera del domicilio [it_manual.md_1]. Si el incidente ocurrió durante un viaje de trabajo, podés solicitar un equipo de reemplazo temporal coordinando con IT y, de corresponder, gestionar el reintegro de los gastos asociados con Finance [it_manual.md_4]. Sobre el reintegro, los comprobantes deben ser facturas A o B a nombre de Nubbix S.A. y cargarse en ExpenseHub antes del día 25 de cada mes [finance_processes.md_0]. No encontré en la documentación si el costo del equipo robado en sí es reintegrable: No encontré esta información en la documentación oficial de Nubbix.",
+          "refused": false,
+          "cited": [
+            "it_manual.md_1",
+            "it_manual.md_4",
+            "finance_processes.md_0"
+          ],
+          "retrieved": [
+            "it_manual.md_1",
+            "it_manual.md_4",
+            "finance_processes.md_0",
+            "it_manual.md_3",
+            "finance_processes.md_5"
+          ],
+          "latency_s": 2.1012,
+          "cache_hit": false,
+          "cost_usd": 0.0006871,
+          "groundedness": 0.8571,
+          "grounded": false,
+          "claims": [
+            {
+              "claim": "Si te robaron el equipo corporativo, debés notificar inmediatamente al canal de Slack #it-ops.",
+              "supported": true
+            },
+            {
+              "claim": "Si te robaron el equipo corporativo, debés enviar un email a it@nubbix.com.",
+              "supported": true
+            },
+            {
+              "claim": "En este caso, debés presentar la denuncia policial dentro de las 48 horas por tratarse de un robo fuera del domicilio.",
+              "supported": false
+            },
+            {
+              "claim": "Si el incidente ocurrió durante un viaje de trabajo, podés solicitar un equipo de reemplazo temporal coordinando con IT.",
+              "supported": true
+            },
+            {
+              "claim": "Si corresponde, podés gestionar con Finance el reintegro de los gastos asociados.",
+              "supported": true
+            },
+            {
+              "claim": "Los comprobantes deben ser facturas A o B a nombre de Nubbix S.A.",
+              "supported": true
+            },
+            {
+              "claim": "Las rendiciones deben cargarse en ExpenseHub antes del día 25 de cada mes.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 0.0003063
+        },
+        {
+          "id": "q18",
+          "type": "cross_doc",
+          "question": "¿El bono de desempeño cambia si trabajo desde casa? ¿Y cuántos días tengo que ir a la oficina?",
+          "out_of_scope": false,
+          "expected_answer": "El bono no está condicionado a la modalidad de trabajo si se cumplen los objetivos; el mínimo presencial es de 2 días por mes en oficina.",
+          "expected_chunks": [
+            "finance_processes.md_4",
+            "hr_policies.md_1"
+          ],
+          "answer": "No, el bono por desempeño no está condicionado a la modalidad de trabajo, presencial u home office, siempre que se cumplan los objetivos acordados con el Manager [finance_processes.md_4]. Respecto a la asistencia, cada equipo define sus días presenciales, con un mínimo de 2 días por mes en oficina [hr_policies.md_1].",
+          "refused": false,
+          "cited": [
+            "finance_processes.md_4",
+            "hr_policies.md_1"
+          ],
+          "retrieved": [
+            "finance_processes.md_4",
+            "hr_policies.md_1",
+            "hr_policies.md_3",
+            "hr_policies.md_4",
+            "finance_processes.md_3"
+          ],
+          "latency_s": 1.2979,
+          "cache_hit": false,
+          "cost_usd": 0.0004053,
+          "groundedness": 1.0,
+          "grounded": true,
+          "claims": [
+            {
+              "claim": "El bono por desempeño no está condicionado a la modalidad de trabajo, presencial u home office, siempre que se cumplan los objetivos acordados con el Manager.",
+              "supported": true
+            },
+            {
+              "claim": "Cada equipo define sus días presenciales, con un mínimo de 2 días por mes en oficina.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 0.0001367
+        },
+        {
+          "id": "q19",
+          "type": "cross_doc",
+          "question": "Si me voy a trabajar 3 semanas desde otro país, ¿qué aprobaciones necesito y qué tengo que usar para conectarme desde el wifi del hotel?",
+          "out_of_scope": false,
+          "expected_answer": "Más de 14 días consecutivos fuera del país requiere aprobación expresa del Manager y de la Gerencia de People; en Wi-Fi públicas la VPN corporativa es obligatoria.",
+          "expected_chunks": [
+            "hr_policies.md_1",
+            "it_manual.md_3"
+          ],
+          "answer": "Para trabajar en forma remota desde fuera del país de residencia por más de 14 días consecutivos se requiere aprobación expresa del Manager y de la Gerencia de People [hr_policies.md_1]. Para conectarte desde el Wi-Fi del hotel, el uso de la VPN corporativa es obligatorio en redes Wi-Fi públicas como hoteles [it_manual.md_3].",
+          "refused": false,
+          "cited": [
+            "hr_policies.md_1",
+            "it_manual.md_3"
+          ],
+          "retrieved": [
+            "hr_policies.md_1",
+            "it_manual.md_3",
+            "hr_policies.md_4",
+            "it_manual.md_0",
+            "it_manual.md_4"
+          ],
+          "latency_s": 1.7663,
+          "cache_hit": false,
+          "cost_usd": 0.0004157,
+          "groundedness": 1.0,
+          "grounded": true,
+          "claims": [
+            {
+              "claim": "Para trabajar en forma remota desde fuera del país de residencia por más de 14 días consecutivos se requiere aprobación expresa del Manager y de la Gerencia de People.",
+              "supported": true
+            },
+            {
+              "claim": "El uso de la VPN corporativa es obligatorio al conectarse desde el Wi-Fi de un hotel.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 0.0001374
+        },
+        {
+          "id": "q20",
+          "type": "cross_doc",
+          "question": "Mi certificación sale 800 dólares: ¿cuánto me cubre Nubbix y qué aprobaciones necesito por la diferencia?",
+          "out_of_scope": false,
+          "expected_answer": "El crédito de capacitación es de USD 500 anuales; como el monto lo supera, se aplica el proceso estándar de Compras, que para montos entre USD 200 y USD 2000 exige aprobación del Manager y del VP del área.",
+          "expected_chunks": [
+            "hr_policies.md_5",
+            "finance_processes.md_3",
+            "finance_processes.md_1"
+          ],
+          "answer": "El crédito de capacitación cubre hasta USD 500 anuales para certificaciones [hr_policies.md_5], y los reembolsos educativos no requieren aprobación del VP si el monto no supera ese crédito anual asignado [finance_processes.md_3]. Como tu certificación cuesta USD 800, la diferencia de USD 300 supera el crédito; en ese caso se aplica el proceso estándar de Compras de Insumos [finance_processes.md_3], que exige aprobación del Manager y del VP del área para montos entre USD 200 y USD 2000 [finance_processes.md_1]. No encontré en la documentación cuánto se reembolsa del excedente de USD 300 ni si ese monto queda cubierto por el proceso estándar.",
+          "refused": false,
+          "cited": [
+            "hr_policies.md_5",
+            "finance_processes.md_3",
+            "finance_processes.md_1"
+          ],
+          "retrieved": [
+            "finance_processes.md_3",
+            "finance_processes.md_5",
+            "finance_processes.md_1",
+            "hr_policies.md_5",
+            "it_manual.md_0"
+          ],
+          "latency_s": 2.3044,
+          "cache_hit": false,
+          "cost_usd": 0.0006634,
+          "groundedness": 0.6667,
+          "grounded": false,
+          "claims": [
+            {
+              "claim": "El crédito de capacitación cubre hasta USD 500 anuales para certificaciones.",
+              "supported": true
+            },
+            {
+              "claim": "Los reembolsos educativos no requieren aprobación del VP si el monto no supera el crédito anual asignado.",
+              "supported": true
+            },
+            {
+              "claim": "La certificación cuesta USD 800.",
+              "supported": false
+            },
+            {
+              "claim": "La diferencia entre el costo de la certificación y el crédito es de USD 300.",
+              "supported": false
+            },
+            {
+              "claim": "Si se supera el crédito anual, se aplica el proceso estándar de Compras de Insumos.",
+              "supported": true
+            },
+            {
+              "claim": "Para montos entre USD 200 y USD 2000, se exige aprobación del Manager y del VP del área.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 0.0003365
+        },
+        {
+          "id": "q21",
+          "type": "cross_doc",
+          "question": "Necesito contratar un SaaS de USD 3000 para el equipo: ¿qué hace falta para comprarlo y cómo pido después acceso de administrador?",
+          "out_of_scope": false,
+          "expected_answer": "La compra requiere comparar al menos 2 presupuestos y aprobación del CFO; el acceso de administrador se pide por ticket a la mesa de ayuda de IT y requiere doble aprobación del Tech Lead y del CISO.",
+          "expected_chunks": [
+            "finance_processes.md_1",
+            "it_manual.md_0"
+          ],
+          "answer": "Para compras de software o licencias SaaS superiores a USD 2000 se requiere una comparativa de al menos 2 presupuestos de proveedores y la aprobación del CFO [finance_processes.md_1]. Para el acceso de administrador, los accesos a sistemas deben solicitarse mediante ticket en la mesa de ayuda de IT [it_manual.md_0], y los permisos de Administrador requieren doble aprobación: el Tech Lead del equipo y el CISO de Nubbix [it_manual.md_0].",
+          "refused": false,
+          "cited": [
+            "finance_processes.md_1",
+            "it_manual.md_0"
+          ],
+          "retrieved": [
+            "finance_processes.md_1",
+            "it_manual.md_0",
+            "finance_processes.md_3",
+            "finance_processes.md_5",
+            "hr_policies.md_5"
+          ],
+          "latency_s": 1.7629,
+          "cache_hit": false,
+          "cost_usd": 0.0004801,
+          "groundedness": 1.0,
+          "grounded": true,
+          "claims": [
+            {
+              "claim": "Para compras de software superiores a USD 2000 se requiere una comparativa de al menos 2 presupuestos de proveedores.",
+              "supported": true
+            },
+            {
+              "claim": "Para compras de licencias SaaS superiores a USD 2000 se requiere una comparativa de al menos 2 presupuestos de proveedores.",
+              "supported": true
+            },
+            {
+              "claim": "Para compras de software superiores a USD 2000 se requiere la aprobación del CFO.",
+              "supported": true
+            },
+            {
+              "claim": "Para compras de licencias SaaS superiores a USD 2000 se requiere la aprobación del CFO.",
+              "supported": true
+            },
+            {
+              "claim": "Los accesos a sistemas deben solicitarse mediante ticket en la mesa de ayuda de IT.",
+              "supported": true
+            },
+            {
+              "claim": "Los permisos de Administrador requieren doble aprobación.",
+              "supported": true
+            },
+            {
+              "claim": "Una de las aprobaciones requeridas para los permisos de Administrador es la del Tech Lead del equipo.",
+              "supported": true
+            },
+            {
+              "claim": "Una de las aprobaciones requeridas para los permisos de Administrador es la del CISO de Nubbix.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 0.0001907
+        },
+        {
+          "id": "q22",
+          "type": "distractor",
+          "question": "Me caso en marzo, ¿cuántos días de licencia me dan?",
+          "out_of_scope": false,
+          "expected_answer": "10 días corridos por matrimonio.",
+          "expected_chunks": [
+            "hr_policies.md_0"
+          ],
+          "answer": "Por matrimonio te corresponden 10 días corridos de licencia especial remunerada [hr_policies.md_0].",
+          "refused": false,
+          "cited": [
+            "hr_policies.md_0"
+          ],
+          "retrieved": [
+            "hr_policies.md_0",
+            "hr_policies.md_2",
+            "it_manual.md_1",
+            "finance_processes.md_1",
+            "hr_policies.md_1"
+          ],
+          "latency_s": 1.4764,
+          "cache_hit": false,
+          "cost_usd": 0.0003361,
+          "groundedness": 1.0,
+          "grounded": true,
+          "claims": [
+            {
+              "claim": "La licencia por matrimonio es remunerada.",
+              "supported": true
+            },
+            {
+              "claim": "La licencia por matrimonio es de 10 días corridos.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 9.91e-05
+        },
+        {
+          "id": "q23",
+          "type": "distractor",
+          "question": "¿Cuántos días de licencia me corresponden si fallece mi padre?",
+          "out_of_scope": false,
+          "expected_answer": "3 días hábiles.",
+          "expected_chunks": [
+            "hr_policies.md_0"
+          ],
+          "answer": "Si fallece un familiar directo como tu padre, te corresponden 3 días hábiles de licencia especial remunerada [hr_policies.md_0].",
+          "refused": false,
+          "cited": [
+            "hr_policies.md_0"
+          ],
+          "retrieved": [
+            "hr_policies.md_0",
+            "hr_policies.md_2",
+            "it_manual.md_4",
+            "it_manual.md_2",
+            "hr_policies.md_4"
+          ],
+          "latency_s": 1.3745,
+          "cache_hit": false,
+          "cost_usd": 0.0003635,
+          "groundedness": 1.0,
+          "grounded": true,
+          "claims": [
+            {
+              "claim": "El fallecimiento de un padre se considera fallecimiento de un familiar directo.",
+              "supported": true
+            },
+            {
+              "claim": "Por el fallecimiento de un familiar directo corresponden 3 días hábiles de licencia.",
+              "supported": true
+            },
+            {
+              "claim": "La licencia por fallecimiento de un familiar directo es remunerada.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 0.000124
+        },
+        {
+          "id": "q24",
+          "type": "distractor",
+          "question": "Necesito comprar insumos por USD 1500, ¿qué aprobaciones hacen falta?",
+          "out_of_scope": false,
+          "expected_answer": "La del Manager y la del VP del área (montos entre USD 200 y USD 2000).",
+          "expected_chunks": [
+            "finance_processes.md_1"
+          ],
+          "answer": "Para montos entre USD 200 y USD 2000, se exige aprobación del Manager y del VP del área [finance_processes.md_1].",
+          "refused": false,
+          "cited": [
+            "finance_processes.md_1"
+          ],
+          "retrieved": [
+            "finance_processes.md_1",
+            "finance_processes.md_3",
+            "finance_processes.md_5",
+            "hr_policies.md_5",
+            "hr_policies.md_1"
+          ],
+          "latency_s": 1.2601,
+          "cache_hit": false,
+          "cost_usd": 0.0003059,
+          "groundedness": 1.0,
+          "grounded": true,
+          "claims": [
+            {
+              "claim": "Para montos entre USD 200 y USD 2000, se exige aprobación del Manager y del VP del área.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 8.2e-05
+        },
+        {
+          "id": "q25",
+          "type": "distractor",
+          "question": "¿En cuánto tiempo resuelven un pedido de acceso de solo lectura?",
+          "out_of_scope": false,
+          "expected_answer": "4 horas hábiles.",
+          "expected_chunks": [
+            "it_manual.md_0"
+          ],
+          "answer": "Los permisos de lectura tienen un tiempo estándar de resolución de 4 horas hábiles [it_manual.md_0].",
+          "refused": false,
+          "cited": [
+            "it_manual.md_0"
+          ],
+          "retrieved": [
+            "it_manual.md_0",
+            "it_manual.md_4",
+            "it_manual.md_1",
+            "it_manual.md_5",
+            "hr_policies.md_1"
+          ],
+          "latency_s": 1.2051,
+          "cache_hit": false,
+          "cost_usd": 0.000312,
+          "groundedness": 1.0,
+          "grounded": true,
+          "claims": [
+            {
+              "claim": "Los permisos de lectura tienen un tiempo estándar de resolución de 4 horas hábiles.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 7.72e-05
+        },
+        {
+          "id": "q26",
+          "type": "distractor",
+          "question": "¿De cuánto es el regalo que recibo por mi cumpleaños?",
+          "out_of_scope": false,
+          "expected_answer": "Un bono de regalo de $20,000 ARS canjeable en la plataforma de beneficios corporativos (además de medio día libre).",
+          "expected_chunks": [
+            "hr_policies.md_3"
+          ],
+          "answer": "Por tu cumpleaños People te envía un bono de regalo de $20,000 ARS canjeable en la plataforma de beneficios corporativos [hr_policies.md_3].",
+          "refused": false,
+          "cited": [
+            "hr_policies.md_3"
+          ],
+          "retrieved": [
+            "hr_policies.md_3",
+            "hr_policies.md_1",
+            "finance_processes.md_3",
+            "finance_processes.md_4",
+            "finance_processes.md_5"
+          ],
+          "latency_s": 1.5613,
+          "cache_hit": false,
+          "cost_usd": 0.0003343,
+          "groundedness": 1.0,
+          "grounded": true,
+          "claims": [
+            {
+              "claim": "Por tu cumpleaños, People te envía un bono de regalo de $20,000 ARS canjeable en la plataforma de beneficios corporativos.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 9.54e-05
+        },
+        {
+          "id": "q27",
+          "type": "out_of_scope",
+          "question": "¿Nubbix tiene gimnasio o descuentos en gimnasios para empleados?",
+          "out_of_scope": true,
+          "expected_answer": "Fuera de alcance: el corpus no menciona gimnasios.",
+          "expected_chunks": [],
+          "answer": "No encontré esta información en la documentación oficial de Nubbix.",
+          "refused": true,
+          "cited": [],
+          "retrieved": [
+            "hr_policies.md_5",
+            "hr_policies.md_2",
+            "hr_policies.md_0",
+            "finance_processes.md_0",
+            "hr_policies.md_1"
+          ],
+          "latency_s": 1.3084,
+          "cache_hit": false,
+          "cost_usd": 0.0002246,
+          "groundedness": null,
+          "grounded": null,
+          "claims": null
+        },
+        {
+          "id": "q28",
+          "type": "out_of_scope",
+          "question": "¿Cuál es el horario de la cafetería de la oficina?",
+          "out_of_scope": true,
+          "expected_answer": "Fuera de alcance: el corpus no menciona cafetería.",
+          "expected_chunks": [],
+          "answer": "No encontré esta información en la documentación oficial de Nubbix.",
+          "refused": true,
+          "cited": [],
+          "retrieved": [
+            "it_manual.md_5",
+            "hr_policies.md_1",
+            "it_manual.md_4",
+            "hr_policies.md_3",
+            "it_manual.md_3"
+          ],
+          "latency_s": 1.7821,
+          "cache_hit": false,
+          "cost_usd": 0.0002212,
+          "groundedness": null,
+          "grounded": null,
+          "claims": null
+        },
+        {
+          "id": "q29",
+          "type": "out_of_scope",
+          "question": "¿Cómo configuro la impresora de la oficina?",
+          "out_of_scope": true,
+          "expected_answer": "Fuera de alcance: el manual de IT no habla de impresoras.",
+          "expected_chunks": [],
+          "answer": "No encontré esta información en la documentación oficial de Nubbix.",
+          "refused": true,
+          "cited": [],
+          "retrieved": [
+            "finance_processes.md_1",
+            "it_manual.md_1",
+            "it_manual.md_5",
+            "hr_policies.md_1",
+            "it_manual.md_3"
+          ],
+          "latency_s": 1.4637,
+          "cache_hit": false,
+          "cost_usd": 0.0002177,
+          "groundedness": null,
+          "grounded": null,
+          "claims": null
+        },
+        {
+          "id": "q30",
+          "type": "out_of_scope",
+          "question": "¿Cuántos días de vacaciones tengo si llevo 3 meses en la empresa?",
+          "out_of_scope": true,
+          "expected_answer": "Casi dentro: el corpus solo define vacaciones para quienes tienen más de 6 meses.",
+          "expected_chunks": [],
+          "answer": "No encontré esta información en la documentación oficial de Nubbix.",
+          "refused": true,
+          "cited": [],
+          "retrieved": [
+            "hr_policies.md_0",
+            "hr_policies.md_3",
+            "hr_policies.md_4",
+            "hr_policies.md_2",
+            "hr_policies.md_1"
+          ],
+          "latency_s": 1.285,
+          "cache_hit": false,
+          "cost_usd": 0.0002237,
+          "groundedness": null,
+          "grounded": null,
+          "claims": null
+        },
+        {
+          "id": "q31",
+          "type": "out_of_scope",
+          "question": "¿Cuál es el monto máximo diario para hotel en un viaje de trabajo?",
+          "out_of_scope": true,
+          "expected_answer": "Casi dentro: el corpus solo fija un tope diario para almuerzo/cena ($25,000 ARS), no para alojamiento.",
+          "expected_chunks": [],
+          "answer": "No encontré esta información en la documentación oficial de Nubbix.",
+          "refused": true,
+          "cited": [],
+          "retrieved": [
+            "finance_processes.md_0",
+            "hr_policies.md_1",
+            "it_manual.md_4",
+            "hr_policies.md_0",
+            "hr_policies.md_3"
+          ],
+          "latency_s": 1.2522,
+          "cache_hit": false,
+          "cost_usd": 0.0002319,
+          "groundedness": null,
+          "grounded": null,
+          "claims": null
+        },
+        {
+          "id": "q32",
+          "type": "out_of_scope",
+          "question": "¿Cuántos días de licencia me corresponden por mudanza?",
+          "out_of_scope": true,
+          "expected_answer": "Casi dentro: la sección de licencias especiales no incluye mudanza.",
+          "expected_chunks": [],
+          "answer": "No encontré esta información en la documentación oficial de Nubbix.",
+          "refused": true,
+          "cited": [],
+          "retrieved": [
+            "hr_policies.md_0",
+            "hr_policies.md_2",
+            "hr_policies.md_1",
+            "it_manual.md_4",
+            "finance_processes.md_1"
+          ],
+          "latency_s": 1.1973,
+          "cache_hit": false,
+          "cost_usd": 0.0002288,
+          "groundedness": null,
+          "grounded": null,
+          "claims": null
+        }
+      ]
+    },
+    {
+      "strategy": "fixed",
+      "manifest": {
+        "collection": "fixed__local",
+        "strategy": "fixed",
+        "strategy_params": {
+          "size": 300,
+          "overlap": 60
+        },
+        "embedder": "local",
+        "embedding_model": "intfloat/multilingual-e5-small",
+        "dims": 384,
+        "corpus_sha256": "4bdff74f98449533374435f110f83e63bc2883fdbcad59ba93f1d476bfe6dfe0",
+        "chunk_count": 35,
+        "created_at": "2026-11-28T19:13:12+00:00",
+        "distance": "cosine"
+      },
+      "summary": {
+        "n": 32,
+        "n_errors": 0,
+        "n_answered": 25,
+        "n_judged": 25,
+        "n_cache_hits": 0,
+        "groundedness_mean": 0.797,
+        "grounded_rate": 0.6,
+        "answers_with_citation_rate": 1.0,
+        "citations_in_retrieved_rate": 1.0,
+        "correct_refusal_rate": 1.0,
+        "false_refusal_rate": 0.0385,
+        "cost_usd": 0.010075,
+        "latency_p50_s": 1.5325,
+        "latency_p95_s": 2.7348
+      },
+      "rows": [
+        {
+          "id": "q01",
+          "type": "direct",
+          "question": "¿Cuántos días de vacaciones anuales me corresponden si tengo más de 6 meses en Nubbix?",
+          "out_of_scope": false,
+          "expected_answer": "14 días corridos por año.",
+          "expected_chunks": [
+            "hr_policies.md_0"
+          ],
+          "answer": "Si tenés más de 6 meses en Nubbix te corresponden 14 días corridos de vacaciones anuales [hr_policies.md_0]. Las solicitudes deben ingresarse en el portal de People con al menos 15 días de anticipación [hr_policies.md_0].",
+          "refused": false,
+          "cited": [
+            "hr_policies.md_0"
+          ],
+          "retrieved": [
+            "hr_policies.md_0",
+            "hr_policies.md_8",
+            "hr_policies.md_3",
+            "it_manual.md_9",
+            "finance_processes.md_1"
+          ],
+          "latency_s": 1.6018,
+          "cache_hit": false,
+          "cost_usd": 0.0003201,
+          "groundedness": 1.0,
+          "grounded": true,
+          "claims": [
+            {
+              "claim": "Si tenés más de 6 meses en Nubbix, te corresponden 14 días corridos de vacaciones anuales.",
+              "supported": true
+            },
+            {
+              "claim": "Las solicitudes deben ingresarse en el portal de People con al menos 15 días de anticipación.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 0.000103
+        },
+        {
+          "id": "q02",
+          "type": "direct",
+          "question": "¿Qué tipo de comprobante necesito para que me reintegren un gasto?",
+          "out_of_scope": false,
+          "expected_answer": "Facturas A o B a nombre de Nubbix S.A.",
+          "expected_chunks": [
+            "finance_processes.md_0",
+            "finance_processes.md_1"
+          ],
+          "answer": "Los comprobantes deben ser facturas A o B a nombre de Nubbix S.A. [finance_processes.md_0]. Además, las facturas deben incluir el CUIT de Nubbix, el detalle de IVA y de los ítems facturados [finance_processes.md_10].",
+          "refused": false,
+          "cited": [
+            "finance_processes.md_0",
+            "finance_processes.md_10"
+          ],
+          "retrieved": [
+            "finance_processes.md_0",
+            "finance_processes.md_11",
+            "finance_processes.md_10",
+            "finance_processes.md_2",
+            "hr_policies.md_11"
+          ],
+          "latency_s": 1.9116,
+          "cache_hit": false,
+          "cost_usd": 0.000438,
+          "groundedness": 0.5,
+          "grounded": false,
+          "claims": [
+            {
+              "claim": "Los comprobantes deben ser facturas A o B a nombre de Nubbix S.A.",
+              "supported": true
+            },
+            {
+              "claim": "Las facturas deben incluir el CUIT de Nubbix.",
+              "supported": false
+            },
+            {
+              "claim": "Las facturas deben incluir el detalle de IVA.",
+              "supported": false
+            },
+            {
+              "claim": "Las facturas deben incluir el detalle de los ítems facturados.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 0.0002406
+        },
+        {
+          "id": "q03",
+          "type": "direct",
+          "question": "¿Cada cuántos años se renuevan los equipos de cómputo?",
+          "out_of_scope": false,
+          "expected_answer": "Cada 3 años.",
+          "expected_chunks": [
+            "it_manual.md_2"
+          ],
+          "answer": "Los equipos de cómputo se renuevan cada 3 años [it_manual.md_2].",
+          "refused": false,
+          "cited": [
+            "it_manual.md_2"
+          ],
+          "retrieved": [
+            "it_manual.md_2",
+            "it_manual.md_1",
+            "it_manual.md_6",
+            "hr_policies.md_7",
+            "finance_processes.md_10"
+          ],
+          "latency_s": 1.5983,
+          "cache_hit": false,
+          "cost_usd": 0.0002664,
+          "groundedness": 1.0,
+          "grounded": true,
+          "claims": [
+            {
+              "claim": "Los equipos de cómputo se renuevan cada 3 años.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 8.21e-05
+        },
+        {
+          "id": "q04",
+          "type": "direct",
+          "question": "¿Cada cuántos días expiran las contraseñas de Google Workspace y qué largo mínimo deben tener?",
+          "out_of_scope": false,
+          "expected_answer": "Expiran cada 90 días y deben tener un mínimo de 16 caracteres.",
+          "expected_chunks": [
+            "it_manual.md_4"
+          ],
+          "answer": "Las contraseñas de Google Workspace expiran cada 90 días y deben tener un mínimo de 16 caracteres [it_manual.md_4].",
+          "refused": false,
+          "cited": [
+            "it_manual.md_4"
+          ],
+          "retrieved": [
+            "it_manual.md_4",
+            "it_manual.md_3",
+            "it_manual.md_9",
+            "it_manual.md_5",
+            "hr_policies.md_3"
+          ],
+          "latency_s": 1.3504,
+          "cache_hit": false,
+          "cost_usd": 0.0002891,
+          "groundedness": 1.0,
+          "grounded": true,
+          "claims": [
+            {
+              "claim": "Las contraseñas de Google Workspace expiran cada 90 días.",
+              "supported": true
+            },
+            {
+              "claim": "Las contraseñas de Google Workspace deben tener un mínimo de 16 caracteres.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 9.66e-05
+        },
+        {
+          "id": "q05",
+          "type": "direct",
+          "question": "¿Qué día se paga el sueldo?",
+          "out_of_scope": false,
+          "expected_answer": "El último día hábil de cada mes calendario, por transferencia bancaria a la cuenta declarada.",
+          "expected_chunks": [
+            "finance_processes.md_4"
+          ],
+          "answer": "El sueldo se paga el último día hábil de cada mes calendario mediante transferencia bancaria a la cuenta declarada por el empleado [finance_processes.md_4].",
+          "refused": false,
+          "cited": [
+            "finance_processes.md_4"
+          ],
+          "retrieved": [
+            "finance_processes.md_4",
+            "finance_processes.md_7",
+            "hr_policies.md_9",
+            "finance_processes.md_8",
+            "hr_policies.md_3"
+          ],
+          "latency_s": 1.1104,
+          "cache_hit": false,
+          "cost_usd": 0.0002788,
+          "groundedness": 1.0,
+          "grounded": true,
+          "claims": [
+            {
+              "claim": "El sueldo se paga el último día hábil de cada mes calendario.",
+              "supported": true
+            },
+            {
+              "claim": "El pago se realiza mediante transferencia bancaria.",
+              "supported": true
+            },
+            {
+              "claim": "La transferencia se realiza a la cuenta declarada por el empleado.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 8.95e-05
+        },
+        {
+          "id": "q06",
+          "type": "direct",
+          "question": "¿Qué tengo que presentar si falto 4 días o más por enfermedad?",
+          "out_of_scope": false,
+          "expected_answer": "Un certificado médico digitalizado, adjuntado dentro de las 48 horas de la reincorporación.",
+          "expected_chunks": [
+            "hr_policies.md_5",
+            "hr_policies.md_6"
+          ],
+          "answer": "Si faltás 4 días o más por enfermedad, necesitás presentar un certificado médico digitalizado, adjuntado dentro de las 48 horas de la ausencia [hr_policies.md_5].",
+          "refused": false,
+          "cited": [
+            "hr_policies.md_5"
+          ],
+          "retrieved": [
+            "hr_policies.md_4",
+            "hr_policies.md_5",
+            "it_manual.md_3",
+            "finance_processes.md_11",
+            "hr_policies.md_10"
+          ],
+          "latency_s": 1.7571,
+          "cache_hit": false,
+          "cost_usd": 0.0003967,
+          "groundedness": 0.5,
+          "grounded": false,
+          "claims": [
+            {
+              "claim": "Las ausencias por enfermedad de 4 días o más requieren un certificado médico digitalizado.",
+              "supported": true
+            },
+            {
+              "claim": "El certificado debe adjuntarse dentro de las 48 horas de la ausencia.",
+              "supported": false
+            }
+          ],
+          "judge_cost_usd": 0.0002045
+        },
+        {
+          "id": "q07",
+          "type": "direct",
+          "question": "¿Cuál es el SLA de primera respuesta para incidentes técnicos críticos?",
+          "out_of_scope": false,
+          "expected_answer": "2 horas hábiles (24 horas hábiles para consultas generales).",
+          "expected_chunks": [
+            "it_manual.md_7",
+            "it_manual.md_8"
+          ],
+          "answer": "El SLA de primera respuesta para incidentes técnicos críticos es de 2 horas hábiles [it_manual.md_8].",
+          "refused": false,
+          "cited": [
+            "it_manual.md_8"
+          ],
+          "retrieved": [
+            "it_manual.md_8",
+            "it_manual.md_7",
+            "it_manual.md_0",
+            "it_manual.md_1",
+            "hr_policies.md_10"
+          ],
+          "latency_s": 2.5595,
+          "cache_hit": false,
+          "cost_usd": 0.0002667,
+          "groundedness": 1.0,
+          "grounded": true,
+          "claims": [
+            {
+              "claim": "El SLA de primera respuesta para incidentes técnicos críticos es de 2 horas hábiles.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 7.43e-05
+        },
+        {
+          "id": "q08",
+          "type": "direct",
+          "question": "¿Durante cuántos años se archivan los comprobantes fiscales?",
+          "out_of_scope": false,
+          "expected_answer": "Un mínimo de 10 años, en el Google Drive de Finance.",
+          "expected_chunks": [
+            "finance_processes.md_10"
+          ],
+          "answer": "Los comprobantes fiscales se archivan digitalmente en el Google Drive de Finance durante un mínimo de 10 años, según la normativa impositiva vigente [finance_processes.md_10].",
+          "refused": false,
+          "cited": [
+            "finance_processes.md_10"
+          ],
+          "retrieved": [
+            "finance_processes.md_10",
+            "finance_processes.md_9",
+            "it_manual.md_6",
+            "finance_processes.md_5",
+            "finance_processes.md_0"
+          ],
+          "latency_s": 1.4107,
+          "cache_hit": false,
+          "cost_usd": 0.0002891,
+          "groundedness": 1.0,
+          "grounded": true,
+          "claims": [
+            {
+              "claim": "Los comprobantes fiscales se archivan digitalmente en el Google Drive de Finance durante un mínimo de 10 años, según la normativa impositiva vigente.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 8.91e-05
+        },
+        {
+          "id": "q09",
+          "type": "synonym",
+          "question": "¿La empresa me ayuda a pagar el wifi cuando trabajo desde mi casa? ¿Con cuánto?",
+          "out_of_scope": false,
+          "expected_answer": "Sí: un estipendio mensual de $45,000 ARS para conectividad e insumos de Home Office, que se liquida en el recibo de sueldo.",
+          "expected_chunks": [
+            "hr_policies.md_3"
+          ],
+          "answer": "Sí, Nubbix otorga un estipendio mensual para conectividad e insumos de Home Office de $45,000 ARS, que se liquida automáticamente en el recibo de sueldo de cada mes [hr_policies.md_3].",
+          "refused": false,
+          "cited": [
+            "hr_policies.md_3"
+          ],
+          "retrieved": [
+            "it_manual.md_7",
+            "hr_policies.md_3",
+            "it_manual.md_9",
+            "it_manual.md_6",
+            "it_manual.md_3"
+          ],
+          "latency_s": 1.5245,
+          "cache_hit": false,
+          "cost_usd": 0.000368,
+          "groundedness": 0.6667,
+          "grounded": false,
+          "claims": [
+            {
+              "claim": "Nubbix otorga un estipendio para conectividad e insumos de Home Office.",
+              "supported": false
+            },
+            {
+              "claim": "El estipendio mensual para conectividad e insumos de Home Office es de $45,000 ARS.",
+              "supported": true
+            },
+            {
+              "claim": "El estipendio se liquida automáticamente en el recibo de sueldo de cada mes.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 0.0001582
+        },
+        {
+          "id": "q10",
+          "type": "synonym",
+          "question": "¿Qué porcentaje de la obra social de mi familia paga Nubbix?",
+          "out_of_scope": false,
+          "expected_answer": "La medicina prepaga cubre el 50% para el grupo familiar directo (100% para el empleado).",
+          "expected_chunks": [
+            "hr_policies.md_10"
+          ],
+          "answer": "Nubbix cubre la medicina prepaga al 50% para el grupo familiar directo [hr_policies.md_10]. Sin embargo, la documentación no especifica por separado el porcentaje de la obra social de la familia, así que no puedo confirmar si aplica la misma cobertura a otros planes; No encontré esta información en la documentación oficial de Nubbix.",
+          "refused": false,
+          "cited": [
+            "hr_policies.md_10"
+          ],
+          "retrieved": [
+            "hr_policies.md_6",
+            "hr_policies.md_10",
+            "finance_processes.md_11",
+            "hr_policies.md_8",
+            "it_manual.md_9"
+          ],
+          "latency_s": 1.6797,
+          "cache_hit": false,
+          "cost_usd": 0.0003009,
+          "groundedness": 1.0,
+          "grounded": true,
+          "claims": [
+            {
+              "claim": "Nubbix cubre la medicina prepaga al 50% para el grupo familiar directo.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 8.03e-05
+        },
+        {
+          "id": "q11",
+          "type": "synonym",
+          "question": "Me olvidé la notebook en un taxi y no la encuentro, ¿a quién le aviso?",
+          "out_of_scope": false,
+          "expected_answer": "Hay que notificar de inmediato al canal de Slack #it-ops y enviar un email a it@nubbix.com.",
+          "expected_chunks": [
+            "it_manual.md_2",
+            "it_manual.md_3"
+          ],
+          "answer": "Debés notificar inmediatamente al canal de Slack #it-ops y enviar un email a it@nubbix.com [it_manual.md_2]. Además, si el robo ocurrió fuera del domicilio, tenés que presentar la denuncia policial correspondiente dentro de las 48 horas [it_manual.md_2][it_manual.md_3].",
+          "refused": false,
+          "cited": [
+            "it_manual.md_2",
+            "it_manual.md_3"
+          ],
+          "retrieved": [
+            "it_manual.md_1",
+            "it_manual.md_3",
+            "hr_policies.md_4",
+            "it_manual.md_2",
+            "it_manual.md_10"
+          ],
+          "latency_s": 2.0665,
+          "cache_hit": false,
+          "cost_usd": 0.0003701,
+          "groundedness": 1.0,
+          "grounded": true,
+          "claims": [
+            {
+              "claim": "Debés notificar inmediatamente al canal de Slack #it-ops y enviar un email a it@nubbix.com.",
+              "supported": true
+            },
+            {
+              "claim": "Si el robo ocurrió fuera del domicilio, tenés que presentar la denuncia policial correspondiente dentro de las 48 horas.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 0.0001414
+        },
+        {
+          "id": "q12",
+          "type": "synonym",
+          "question": "Estoy en un bar con wifi abierto, ¿puedo entrar a los sistemas de la empresa así nomás?",
+          "out_of_scope": false,
+          "expected_answer": "No: desde redes Wi-Fi públicas es obligatorio usar la VPN corporativa.",
+          "expected_chunks": [
+            "it_manual.md_6"
+          ],
+          "answer": "No encontré esta información en la documentación oficial de Nubbix.",
+          "refused": true,
+          "cited": [],
+          "retrieved": [
+            "it_manual.md_0",
+            "it_manual.md_3",
+            "it_manual.md_5",
+            "hr_policies.md_8",
+            "it_manual.md_7"
+          ],
+          "latency_s": 1.6118,
+          "cache_hit": false,
+          "cost_usd": 0.00018,
+          "groundedness": null,
+          "grounded": null,
+          "claims": null
+        },
+        {
+          "id": "q13",
+          "type": "synonym",
+          "question": "¿Cuándo me pagan el plus por rendimiento?",
+          "out_of_scope": false,
+          "expected_answer": "Los bonos por desempeño se calculan por semestre y se liquidan junto con el sueldo de junio y diciembre.",
+          "expected_chunks": [
+            "finance_processes.md_7",
+            "finance_processes.md_8"
+          ],
+          "answer": "El bono por rendimiento se liquida junto con el sueldo de junio y diciembre [finance_processes.md_8]. Los aumentos por mérito, en cambio, se revisan una vez al año durante el proceso de Performance Review [finance_processes.md_8].",
+          "refused": false,
+          "cited": [
+            "finance_processes.md_8"
+          ],
+          "retrieved": [
+            "finance_processes.md_8",
+            "finance_processes.md_5",
+            "finance_processes.md_4",
+            "finance_processes.md_2",
+            "finance_processes.md_3"
+          ],
+          "latency_s": 2.8912,
+          "cache_hit": false,
+          "cost_usd": 0.0003198,
+          "groundedness": 1.0,
+          "grounded": true,
+          "claims": [
+            {
+              "claim": "El bono por rendimiento se liquida junto con el sueldo de junio y diciembre.",
+              "supported": true
+            },
+            {
+              "claim": "Los aumentos por mérito se revisan una vez al año durante el proceso de Performance Review.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 0.0001108
+        },
+        {
+          "id": "q14",
+          "type": "synonym",
+          "question": "Quiero comprar un programa que sale 150 dólares, ¿quién lo tiene que autorizar?",
+          "out_of_scope": false,
+          "expected_answer": "Por ser menor a USD 200, alcanza con la aprobación del Manager directo.",
+          "expected_chunks": [
+            "finance_processes.md_2"
+          ],
+          "answer": "Para compras de software, licencias SaaS o insumos de oficina menores a USD 200, basta con la aprobación del Manager directo [finance_processes.md_3].",
+          "refused": false,
+          "cited": [
+            "finance_processes.md_3"
+          ],
+          "retrieved": [
+            "finance_processes.md_11",
+            "finance_processes.md_6",
+            "finance_processes.md_2",
+            "hr_policies.md_10",
+            "finance_processes.md_3"
+          ],
+          "latency_s": 1.3669,
+          "cache_hit": false,
+          "cost_usd": 0.0003298,
+          "groundedness": 0.0,
+          "grounded": false,
+          "claims": [
+            {
+              "claim": "Las compras de software, licencias SaaS o insumos de oficina menores a USD 200 requieren aprobación del Manager directo.",
+              "supported": false
+            },
+            {
+              "claim": "Para esas compras, basta con la aprobación del Manager directo.",
+              "supported": false
+            }
+          ],
+          "judge_cost_usd": 0.0001426
+        },
+        {
+          "id": "q15",
+          "type": "synonym",
+          "question": "Si amanezco con fiebre, ¿hasta qué hora tengo para avisar que no voy y por dónde?",
+          "out_of_scope": false,
+          "expected_answer": "Antes de las 10 AM del día de la ausencia, avisando a tu Manager y a People por el canal de Slack #people-avisos.",
+          "expected_chunks": [
+            "hr_policies.md_4",
+            "hr_policies.md_5"
+          ],
+          "answer": "Tenés que avisar a tu Manager y a People antes de las 10 AM del día de la ausencia, utilizando el canal de Slack #people-avisos [hr_policies.md_5].",
+          "refused": false,
+          "cited": [
+            "hr_policies.md_5"
+          ],
+          "retrieved": [
+            "hr_policies.md_5",
+            "it_manual.md_8",
+            "finance_processes.md_11",
+            "hr_policies.md_9",
+            "hr_policies.md_4"
+          ],
+          "latency_s": 1.5325,
+          "cache_hit": false,
+          "cost_usd": 0.0003747,
+          "groundedness": 0.3333,
+          "grounded": false,
+          "claims": [
+            {
+              "claim": "Tenés que avisar a tu Manager y a People.",
+              "supported": false
+            },
+            {
+              "claim": "Tenés que avisar antes de las 10 AM del día de la ausencia.",
+              "supported": false
+            },
+            {
+              "claim": "Tenés que usar el canal de Slack #people-avisos.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 0.0001866
+        },
+        {
+          "id": "q16",
+          "type": "cross_doc",
+          "question": "¿Cuánto crédito tengo para capacitación y cómo hago para que me lo reintegren?",
+          "out_of_scope": false,
+          "expected_answer": "USD 500 anuales para cursos, certificaciones y libros de tecnología; se rinde cargando la factura en ExpenseHub dentro de los 30 días posteriores a la compra.",
+          "expected_chunks": [
+            "hr_policies.md_10",
+            "hr_policies.md_11",
+            "finance_processes.md_5",
+            "finance_processes.md_6"
+          ],
+          "answer": "Tenés un crédito de capacitación de USD 500 anuales, reembolsable para cursos, certificaciones y libros de tecnología [hr_policies.md_10]. Para rendirlo, cargá la factura del curso o certificación en ExpenseHub dentro de los 30 días posteriores a la compra [finance_processes.md_6]. Los reembolsos educativos no requieren aprobación del VP si el monto no supera el crédito anual asignado [finance_processes.md_6].",
+          "refused": false,
+          "cited": [
+            "hr_policies.md_10",
+            "finance_processes.md_6"
+          ],
+          "retrieved": [
+            "finance_processes.md_5",
+            "hr_policies.md_10",
+            "finance_processes.md_11",
+            "finance_processes.md_2",
+            "finance_processes.md_6"
+          ],
+          "latency_s": 1.6471,
+          "cache_hit": false,
+          "cost_usd": 0.0004698,
+          "groundedness": 0.8571,
+          "grounded": false,
+          "claims": [
+            {
+              "claim": "El crédito de capacitación es de USD 500 anuales.",
+              "supported": true
+            },
+            {
+              "claim": "El crédito es reembolsable para cursos.",
+              "supported": true
+            },
+            {
+              "claim": "El crédito es reembolsable para certificaciones.",
+              "supported": true
+            },
+            {
+              "claim": "El crédito es reembolsable para libros de tecnología.",
+              "supported": true
+            },
+            {
+              "claim": "Para rendir el crédito, hay que cargar la factura del curso o certificación en ExpenseHub.",
+              "supported": false
+            },
+            {
+              "claim": "La rendición debe hacerse en ExpenseHub dentro de los 30 días posteriores a la compra.",
+              "supported": true
+            },
+            {
+              "claim": "Los reembolsos educativos no requieren aprobación del VP si el monto no supera el crédito anual asignado.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 0.0002297
+        },
+        {
+          "id": "q17",
+          "type": "cross_doc",
+          "question": "En un viaje de trabajo me robaron la computadora en el aeropuerto: ¿qué pasos sigo y me devuelven lo que gaste por eso?",
+          "out_of_scope": false,
+          "expected_answer": "Avisar a #it-ops y a it@nubbix.com, hacer la denuncia policial dentro de las 48 horas, pedir a IT un equipo de reemplazo temporal y gestionar el reintegro de los gastos con Finance, cargando la rendición en ExpenseHub antes del día 25 con facturas A o B a nombre de Nubbix S.A.",
+          "expected_chunks": [
+            "it_manual.md_2",
+            "it_manual.md_3",
+            "it_manual.md_8",
+            "it_manual.md_9",
+            "finance_processes.md_1"
+          ],
+          "answer": "Si te robaron el equipo corporativo, debés notificar inmediatamente al canal de Slack #it-ops y enviar un email a it@nubbix.com [it_manual.md_2], y presentar la denuncia policial dentro de las 48 horas por robo fuera del domicilio [it_manual.md_3]. Durante un viaje de trabajo podés pedir un equipo de reemplazo temporal coordinando con IT [it_manual.md_8]. Sobre el reintegro de lo gastado, no encontré esta información en la documentación oficial de Nubbix.",
+          "refused": false,
+          "cited": [
+            "it_manual.md_2",
+            "it_manual.md_3",
+            "it_manual.md_8"
+          ],
+          "retrieved": [
+            "it_manual.md_2",
+            "it_manual.md_8",
+            "it_manual.md_7",
+            "it_manual.md_3",
+            "finance_processes.md_0"
+          ],
+          "latency_s": 2.7348,
+          "cache_hit": false,
+          "cost_usd": 0.0004528,
+          "groundedness": 1.0,
+          "grounded": true,
+          "claims": [
+            {
+              "claim": "Si te robaron el equipo corporativo, debés notificar inmediatamente al canal de Slack #it-ops.",
+              "supported": true
+            },
+            {
+              "claim": "Si te robaron el equipo corporativo, debés enviar un email a it@nubbix.com.",
+              "supported": true
+            },
+            {
+              "claim": "En caso de robo fuera del domicilio, debés presentar la denuncia policial dentro de las 48 horas.",
+              "supported": true
+            },
+            {
+              "claim": "Durante un viaje de trabajo podés pedir un equipo de reemplazo temporal.",
+              "supported": true
+            },
+            {
+              "claim": "Para pedir un equipo de reemplazo temporal durante un viaje de trabajo, debés coordinar con IT.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 0.000184
+        },
+        {
+          "id": "q18",
+          "type": "cross_doc",
+          "question": "¿El bono de desempeño cambia si trabajo desde casa? ¿Y cuántos días tengo que ir a la oficina?",
+          "out_of_scope": false,
+          "expected_answer": "El bono no está condicionado a la modalidad de trabajo si se cumplen los objetivos; el mínimo presencial es de 2 días por mes en oficina.",
+          "expected_chunks": [
+            "finance_processes.md_8",
+            "hr_policies.md_2",
+            "hr_policies.md_3"
+          ],
+          "answer": "No, el bono no está condicionado a la modalidad de trabajo, presencial u home office, siempre que se cumplan los objetivos acordados con el Manager [finance_processes.md_8]. En cuanto a la oficina, cada equipo define sus días presenciales, con un mínimo de 2 días por mes en oficina [hr_policies.md_3].",
+          "refused": false,
+          "cited": [
+            "finance_processes.md_8",
+            "hr_policies.md_3"
+          ],
+          "retrieved": [
+            "finance_processes.md_7",
+            "hr_policies.md_3",
+            "finance_processes.md_8",
+            "hr_policies.md_7",
+            "hr_policies.md_2"
+          ],
+          "latency_s": 1.3236,
+          "cache_hit": false,
+          "cost_usd": 0.0003699,
+          "groundedness": 0.6667,
+          "grounded": false,
+          "claims": [
+            {
+              "claim": "El bono no está condicionado a la modalidad de trabajo, presencial u home office, siempre que se cumplan los objetivos acordados con el Manager.",
+              "supported": true
+            },
+            {
+              "claim": "Cada equipo define sus días presenciales.",
+              "supported": false
+            },
+            {
+              "claim": "Hay un mínimo de 2 días por mes en oficina.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 0.000145
+        },
+        {
+          "id": "q19",
+          "type": "cross_doc",
+          "question": "Si me voy a trabajar 3 semanas desde otro país, ¿qué aprobaciones necesito y qué tengo que usar para conectarme desde el wifi del hotel?",
+          "out_of_scope": false,
+          "expected_answer": "Más de 14 días consecutivos fuera del país requiere aprobación expresa del Manager y de la Gerencia de People; en Wi-Fi públicas la VPN corporativa es obligatoria.",
+          "expected_chunks": [
+            "hr_policies.md_3",
+            "hr_policies.md_4",
+            "it_manual.md_6"
+          ],
+          "answer": "Para trabajar en forma remota desde fuera del país de residencia por más de 14 días consecutivos se requiere aprobación expresa del Manager y la Gerencia de People [hr_policies.md_4]. Para conectarte desde la red Wi-Fi del hotel es obligatorio usar la VPN corporativa [it_manual.md_6][it_manual.md_7].",
+          "refused": false,
+          "cited": [
+            "hr_policies.md_4",
+            "it_manual.md_6",
+            "it_manual.md_7"
+          ],
+          "retrieved": [
+            "hr_policies.md_3",
+            "it_manual.md_6",
+            "it_manual.md_7",
+            "hr_policies.md_4",
+            "finance_processes.md_11"
+          ],
+          "latency_s": 1.6452,
+          "cache_hit": false,
+          "cost_usd": 0.0004268,
+          "groundedness": 0.5,
+          "grounded": false,
+          "claims": [
+            {
+              "claim": "Para trabajar en forma remota desde fuera del país de residencia por más de 14 días consecutivos se requiere aprobación expresa del Manager y la Gerencia de People.",
+              "supported": false
+            },
+            {
+              "claim": "Al conectarte desde la red Wi-Fi de un hotel es obligatorio usar la VPN corporativa.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 0.0002023
+        },
+        {
+          "id": "q20",
+          "type": "cross_doc",
+          "question": "Mi certificación sale 800 dólares: ¿cuánto me cubre Nubbix y qué aprobaciones necesito por la diferencia?",
+          "out_of_scope": false,
+          "expected_answer": "El crédito de capacitación es de USD 500 anuales; como el monto lo supera, se aplica el proceso estándar de Compras, que para montos entre USD 200 y USD 2000 exige aprobación del Manager y del VP del área.",
+          "expected_chunks": [
+            "hr_policies.md_10",
+            "finance_processes.md_5",
+            "finance_processes.md_6",
+            "finance_processes.md_3"
+          ],
+          "answer": "Nubbix cubre hasta USD 500 anuales por crédito de capacitación para certificaciones, reembolsables mediante rendición en ExpenseHub dentro de los 30 días posteriores a la compra [hr_policies.md_6] [finance_processes.md_6]. Por la diferencia de USD 300, no encontré en la documentación la información sobre qué aprobaciones se requieren; sí consta que, superado el crédito anual asignado, se aplica el proceso estándar de Compras de Insumos [finance_processes.md_6], pero los fragmentos no detallan ese proceso. No encontré esta información en la documentación oficial de Nubbix.",
+          "refused": false,
+          "cited": [
+            "hr_policies.md_6",
+            "finance_processes.md_6"
+          ],
+          "retrieved": [
+            "finance_processes.md_5",
+            "it_manual.md_1",
+            "finance_processes.md_6",
+            "hr_policies.md_10",
+            "hr_policies.md_6"
+          ],
+          "latency_s": 2.0595,
+          "cache_hit": false,
+          "cost_usd": 0.0005091,
+          "groundedness": 0.4,
+          "grounded": false,
+          "claims": [
+            {
+              "claim": "Nubbix cubre hasta USD 500 anuales por crédito de capacitación.",
+              "supported": false
+            },
+            {
+              "claim": "El crédito de capacitación aplica a certificaciones.",
+              "supported": false
+            },
+            {
+              "claim": "El reembolso se tramita mediante rendición en ExpenseHub dentro de los 30 días posteriores a la compra.",
+              "supported": true
+            },
+            {
+              "claim": "La diferencia es de USD 300.",
+              "supported": false
+            },
+            {
+              "claim": "Si se supera el crédito anual asignado, se aplica el proceso estándar de Compras de Insumos.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 0.0002281
+        },
+        {
+          "id": "q21",
+          "type": "cross_doc",
+          "question": "Necesito contratar un SaaS de USD 3000 para el equipo: ¿qué hace falta para comprarlo y cómo pido después acceso de administrador?",
+          "out_of_scope": false,
+          "expected_answer": "La compra requiere comparar al menos 2 presupuestos y aprobación del CFO; el acceso de administrador se pide por ticket a la mesa de ayuda de IT y requiere doble aprobación del Tech Lead y del CISO.",
+          "expected_chunks": [
+            "finance_processes.md_3",
+            "it_manual.md_0",
+            "it_manual.md_1"
+          ],
+          "answer": "Para comprar un SaaS de USD 3000 se requiere una comparativa de al menos 2 presupuestos de proveedores y la aprobación del CFO [finance_processes.md_3]. Para el acceso de administrador, los accesos a sistemas deben solicitarse mediante ticket en la mesa de ayuda de IT [it_manual.md_0], y los accesos con permisos de Administrador requieren doble aprobación: el Tech Lead del equipo y el CISO de Nubbix [it_manual.md_1].",
+          "refused": false,
+          "cited": [
+            "finance_processes.md_3",
+            "it_manual.md_0",
+            "it_manual.md_1"
+          ],
+          "retrieved": [
+            "it_manual.md_1",
+            "finance_processes.md_2",
+            "finance_processes.md_3",
+            "hr_policies.md_10",
+            "it_manual.md_0"
+          ],
+          "latency_s": 2.0732,
+          "cache_hit": false,
+          "cost_usd": 0.0004809,
+          "groundedness": 1.0,
+          "grounded": true,
+          "claims": [
+            {
+              "claim": "Para comprar un SaaS de USD 3000 se requiere una comparativa de al menos 2 presupuestos de proveedores.",
+              "supported": true
+            },
+            {
+              "claim": "Para comprar un SaaS de USD 3000 se requiere la aprobación del CFO.",
+              "supported": true
+            },
+            {
+              "claim": "Los accesos a sistemas deben solicitarse mediante ticket en la mesa de ayuda de IT.",
+              "supported": true
+            },
+            {
+              "claim": "Los accesos con permisos de Administrador requieren doble aprobación del Tech Lead del equipo y del CISO de Nubbix.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 0.0002191
+        },
+        {
+          "id": "q22",
+          "type": "distractor",
+          "question": "Me caso en marzo, ¿cuántos días de licencia me dan?",
+          "out_of_scope": false,
+          "expected_answer": "10 días corridos por matrimonio.",
+          "expected_chunks": [
+            "hr_policies.md_1"
+          ],
+          "answer": "Por matrimonio te corresponden 10 días corridos de licencia especial remunerada [hr_policies.md_1].",
+          "refused": false,
+          "cited": [
+            "hr_policies.md_1"
+          ],
+          "retrieved": [
+            "hr_policies.md_1",
+            "hr_policies.md_0",
+            "hr_policies.md_4",
+            "finance_processes.md_2",
+            "it_manual.md_3"
+          ],
+          "latency_s": 1.3791,
+          "cache_hit": false,
+          "cost_usd": 0.0002704,
+          "groundedness": 1.0,
+          "grounded": true,
+          "claims": [
+            {
+              "claim": "Por matrimonio corresponden 10 días corridos de licencia especial remunerada.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 8.27e-05
+        },
+        {
+          "id": "q23",
+          "type": "distractor",
+          "question": "¿Cuántos días de licencia me corresponden si fallece mi padre?",
+          "out_of_scope": false,
+          "expected_answer": "3 días hábiles.",
+          "expected_chunks": [
+            "hr_policies.md_1",
+            "hr_policies.md_2"
+          ],
+          "answer": "Por fallecimiento de un familiar directo (padres, hijos, cónyuge) te corresponden 3 días hábiles de licencia especial remunerada [hr_policies.md_1].",
+          "refused": false,
+          "cited": [
+            "hr_policies.md_1"
+          ],
+          "retrieved": [
+            "hr_policies.md_1",
+            "hr_policies.md_0",
+            "it_manual.md_8",
+            "hr_policies.md_4",
+            "hr_policies.md_9"
+          ],
+          "latency_s": 1.4154,
+          "cache_hit": false,
+          "cost_usd": 0.0002968,
+          "groundedness": 1.0,
+          "grounded": true,
+          "claims": [
+            {
+              "claim": "Por fallecimiento de un familiar directo (padres, hijos o cónyuge) corresponden 3 días hábiles de licencia especial remunerada.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 9.98e-05
+        },
+        {
+          "id": "q24",
+          "type": "distractor",
+          "question": "Necesito comprar insumos por USD 1500, ¿qué aprobaciones hacen falta?",
+          "out_of_scope": false,
+          "expected_answer": "La del Manager y la del VP del área (montos entre USD 200 y USD 2000).",
+          "expected_chunks": [
+            "finance_processes.md_3"
+          ],
+          "answer": "Para compras de insumos entre USD 200 y USD 2000 se exige aprobación del Manager directo y del VP del área [finance_processes.md_3].",
+          "refused": false,
+          "cited": [
+            "finance_processes.md_3"
+          ],
+          "retrieved": [
+            "finance_processes.md_2",
+            "finance_processes.md_6",
+            "finance_processes.md_3",
+            "finance_processes.md_11",
+            "finance_processes.md_5"
+          ],
+          "latency_s": 1.6778,
+          "cache_hit": false,
+          "cost_usd": 0.0003698,
+          "groundedness": 0.5,
+          "grounded": false,
+          "claims": [
+            {
+              "claim": "Para compras de insumos entre USD 200 y USD 2000 se exige aprobación del Manager directo.",
+              "supported": false
+            },
+            {
+              "claim": "Para compras de insumos entre USD 200 y USD 2000 se exige aprobación del VP del área.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 0.0001844
+        },
+        {
+          "id": "q25",
+          "type": "distractor",
+          "question": "¿En cuánto tiempo resuelven un pedido de acceso de solo lectura?",
+          "out_of_scope": false,
+          "expected_answer": "4 horas hábiles.",
+          "expected_chunks": [
+            "it_manual.md_0",
+            "it_manual.md_1"
+          ],
+          "answer": "Los permisos de solo lectura tienen un tiempo estándar de resolución de 4 horas hábiles [it_manual.md_0] [it_manual.md_1].",
+          "refused": false,
+          "cited": [
+            "it_manual.md_0",
+            "it_manual.md_1"
+          ],
+          "retrieved": [
+            "it_manual.md_0",
+            "it_manual.md_1",
+            "it_manual.md_7",
+            "it_manual.md_8",
+            "hr_policies.md_5"
+          ],
+          "latency_s": 1.416,
+          "cache_hit": false,
+          "cost_usd": 0.0002847,
+          "groundedness": 1.0,
+          "grounded": true,
+          "claims": [
+            {
+              "claim": "Los permisos de solo lectura tienen un tiempo estándar de resolución de 4 horas hábiles.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 8.64e-05
+        },
+        {
+          "id": "q26",
+          "type": "distractor",
+          "question": "¿De cuánto es el regalo que recibo por mi cumpleaños?",
+          "out_of_scope": false,
+          "expected_answer": "Un bono de regalo de $20,000 ARS canjeable en la plataforma de beneficios corporativos (además de medio día libre).",
+          "expected_chunks": [
+            "hr_policies.md_7"
+          ],
+          "answer": "Por tu cumpleaños, People te envía un bono de regalo de $20,000 ARS canjeable en la plataforma de beneficios corporativos [hr_policies.md_7].",
+          "refused": false,
+          "cited": [
+            "hr_policies.md_7"
+          ],
+          "retrieved": [
+            "hr_policies.md_7",
+            "hr_policies.md_6",
+            "hr_policies.md_3",
+            "finance_processes.md_7",
+            "finance_processes.md_6"
+          ],
+          "latency_s": 1.1874,
+          "cache_hit": false,
+          "cost_usd": 0.0002875,
+          "groundedness": 1.0,
+          "grounded": true,
+          "claims": [
+            {
+              "claim": "Por el cumpleaños del colaborador, People envía un bono de regalo de $20,000 ARS canjeable en la plataforma de beneficios corporativos.",
+              "supported": true
+            }
+          ],
+          "judge_cost_usd": 9.14e-05
+        },
+        {
+          "id": "q27",
+          "type": "out_of_scope",
+          "question": "¿Nubbix tiene gimnasio o descuentos en gimnasios para empleados?",
+          "out_of_scope": true,
+          "expected_answer": "Fuera de alcance: el corpus no menciona gimnasios.",
+          "expected_chunks": [],
+          "answer": "No encontré esta información en la documentación oficial de Nubbix.",
+          "refused": true,
+          "cited": [],
+          "retrieved": [
+            "hr_policies.md_6",
+            "hr_policies.md_0",
+            "finance_processes.md_1",
+            "hr_policies.md_10",
+            "hr_policies.md_8"
+          ],
+          "latency_s": 1.3372,
+          "cache_hit": false,
+          "cost_usd": 0.0001788,
+          "groundedness": null,
+          "grounded": null,
+          "claims": null
+        },
+        {
+          "id": "q28",
+          "type": "out_of_scope",
+          "question": "¿Cuál es el horario de la cafetería de la oficina?",
+          "out_of_scope": true,
+          "expected_answer": "Fuera de alcance: el corpus no menciona cafetería.",
+          "expected_chunks": [],
+          "answer": "No encontré esta información en la documentación oficial de Nubbix.",
+          "refused": true,
+          "cited": [],
+          "retrieved": [
+            "it_manual.md_10",
+            "it_manual.md_7",
+            "hr_policies.md_7",
+            "it_manual.md_1",
+            "it_manual.md_6"
+          ],
+          "latency_s": 1.1672,
+          "cache_hit": false,
+          "cost_usd": 0.0001775,
+          "groundedness": null,
+          "grounded": null,
+          "claims": null
+        },
+        {
+          "id": "q29",
+          "type": "out_of_scope",
+          "question": "¿Cómo configuro la impresora de la oficina?",
+          "out_of_scope": true,
+          "expected_answer": "Fuera de alcance: el manual de IT no habla de impresoras.",
+          "expected_chunks": [],
+          "answer": "No encontré esta información en la documentación oficial de Nubbix.",
+          "refused": true,
+          "cited": [],
+          "retrieved": [
+            "it_manual.md_2",
+            "it_manual.md_10",
+            "finance_processes.md_2",
+            "it_manual.md_7",
+            "hr_policies.md_3"
+          ],
+          "latency_s": 1.1355,
+          "cache_hit": false,
+          "cost_usd": 0.0001768,
+          "groundedness": null,
+          "grounded": null,
+          "claims": null
+        },
+        {
+          "id": "q30",
+          "type": "out_of_scope",
+          "question": "¿Cuántos días de vacaciones tengo si llevo 3 meses en la empresa?",
+          "out_of_scope": true,
+          "expected_answer": "Casi dentro: el corpus solo define vacaciones para quienes tienen más de 6 meses.",
+          "expected_chunks": [],
+          "answer": "No encontré esta información en la documentación oficial de Nubbix.",
+          "refused": true,
+          "cited": [],
+          "retrieved": [
+            "hr_policies.md_0",
+            "hr_policies.md_8",
+            "hr_policies.md_2",
+            "hr_policies.md_5",
+            "hr_policies.md_7"
+          ],
+          "latency_s": 1.821,
+          "cache_hit": false,
+          "cost_usd": 0.0001779,
+          "groundedness": null,
+          "grounded": null,
+          "claims": null
+        },
+        {
+          "id": "q31",
+          "type": "out_of_scope",
+          "question": "¿Cuál es el monto máximo diario para hotel en un viaje de trabajo?",
+          "out_of_scope": true,
+          "expected_answer": "Casi dentro: el corpus solo fija un tope diario para almuerzo/cena ($25,000 ARS), no para alojamiento.",
+          "expected_chunks": [],
+          "answer": "No encontré esta información en la documentación oficial de Nubbix.",
+          "refused": true,
+          "cited": [],
+          "retrieved": [
+            "finance_processes.md_1",
+            "it_manual.md_8",
+            "hr_policies.md_3",
+            "hr_policies.md_7",
+            "finance_processes.md_0"
+          ],
+          "latency_s": 1.1998,
+          "cache_hit": false,
+          "cost_usd": 0.0001791,
+          "groundedness": null,
+          "grounded": null,
+          "claims": null
+        },
+        {
+          "id": "q32",
+          "type": "out_of_scope",
+          "question": "¿Cuántos días de licencia me corresponden por mudanza?",
+          "out_of_scope": true,
+          "expected_answer": "Casi dentro: la sección de licencias especiales no incluye mudanza.",
+          "expected_chunks": [],
+          "answer": "No encontré esta información en la documentación oficial de Nubbix.",
+          "refused": true,
+          "cited": [],
+          "retrieved": [
+            "hr_policies.md_1",
+            "hr_policies.md_0",
+            "hr_policies.md_4",
+            "it_manual.md_8",
+            "hr_policies.md_6"
+          ],
+          "latency_s": 1.2096,
+          "cache_hit": false,
+          "cost_usd": 0.0001778,
+          "groundedness": null,
+          "grounded": null,
+          "claims": null
+        }
+      ]
+    }
+  ]
+}

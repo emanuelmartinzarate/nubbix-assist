@@ -1,0 +1,5846 @@
+{
+  "kind": "retrieval",
+  "timestamp": "20261130-032416",
+  "dataset": "/home/emanu/repo/ai-engineering/M2/evals/dataset.jsonl",
+  "k": 5,
+  "ks": [
+    1,
+    3,
+    5
+  ],
+  "n_questions": 26,
+  "rrf_k": 60,
+  "manifests": {
+    "headers__local": {
+      "collection": "headers__local",
+      "strategy": "headers",
+      "strategy_params": {
+        "max_chars": 1200
+      },
+      "embedder": "local",
+      "embedding_model": "intfloat/multilingual-e5-small",
+      "dims": 384,
+      "corpus_sha256": "4bdff74f98449533374435f110f83e63bc2883fdbcad59ba93f1d476bfe6dfe0",
+      "chunk_count": 18,
+      "created_at": "2026-11-28T19:13:07+00:00",
+      "distance": "cosine"
+    },
+    "fixed__local": {
+      "collection": "fixed__local",
+      "strategy": "fixed",
+      "strategy_params": {
+        "size": 300,
+        "overlap": 60
+      },
+      "embedder": "local",
+      "embedding_model": "intfloat/multilingual-e5-small",
+      "dims": 384,
+      "corpus_sha256": "4bdff74f98449533374435f110f83e63bc2883fdbcad59ba93f1d476bfe6dfe0",
+      "chunk_count": 35,
+      "created_at": "2026-11-28T19:13:12+00:00",
+      "distance": "cosine"
+    },
+    "headers__openai": {
+      "collection": "headers__openai",
+      "strategy": "headers",
+      "strategy_params": {
+        "max_chars": 1200
+      },
+      "embedder": "openai",
+      "embedding_model": "text-embedding-3-small",
+      "dims": 1536,
+      "corpus_sha256": "4bdff74f98449533374435f110f83e63bc2883fdbcad59ba93f1d476bfe6dfe0",
+      "chunk_count": 18,
+      "created_at": "2026-11-30T03:23:25+00:00",
+      "distance": "cosine"
+    },
+    "fixed__openai": {
+      "collection": "fixed__openai",
+      "strategy": "fixed",
+      "strategy_params": {
+        "size": 300,
+        "overlap": 60
+      },
+      "embedder": "openai",
+      "embedding_model": "text-embedding-3-small",
+      "dims": 1536,
+      "corpus_sha256": "4bdff74f98449533374435f110f83e63bc2883fdbcad59ba93f1d476bfe6dfe0",
+      "chunk_count": 35,
+      "created_at": "2026-11-30T03:23:28+00:00",
+      "distance": "cosine"
+    }
+  },
+  "rescues": {
+    "headers · local": {
+      "bm25_only": [],
+      "vector_only": [
+        "q09",
+        "q12"
+      ]
+    },
+    "fixed · local": {
+      "bm25_only": [
+        "q10",
+        "q20"
+      ],
+      "vector_only": [
+        "q12",
+        "q13",
+        "q14",
+        "q15"
+      ]
+    },
+    "headers · openai": {
+      "bm25_only": [],
+      "vector_only": [
+        "q09",
+        "q12"
+      ]
+    },
+    "fixed · openai": {
+      "bm25_only": [
+        "q10",
+        "q20"
+      ],
+      "vector_only": [
+        "q11",
+        "q12",
+        "q13",
+        "q14",
+        "q15"
+      ]
+    }
+  },
+  "runs": [
+    {
+      "strategy": "headers",
+      "embedder": "local",
+      "mode": "vector",
+      "summary": {
+        "overall": {
+          "n": 26,
+          "precision@1": 0.8077,
+          "recall@1": 0.6987,
+          "hit@1": 0.8077,
+          "precision@3": 0.4103,
+          "recall@3": 0.9679,
+          "hit@3": 1.0,
+          "precision@5": 0.2538,
+          "recall@5": 0.9808,
+          "hit@5": 1.0,
+          "mrr": 0.8974
+        },
+        "by_type": {
+          "cross_doc": {
+            "n": 6,
+            "precision@1": 0.8333,
+            "recall@1": 0.3611,
+            "hit@1": 0.8333,
+            "precision@3": 0.6667,
+            "recall@3": 0.8611,
+            "hit@3": 1.0,
+            "precision@5": 0.4333,
+            "recall@5": 0.9167,
+            "hit@5": 1.0,
+            "mrr": 0.8889
+          },
+          "direct": {
+            "n": 8,
+            "precision@1": 1.0,
+            "recall@1": 1.0,
+            "hit@1": 1.0,
+            "precision@3": 0.3333,
+            "recall@3": 1.0,
+            "hit@3": 1.0,
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "hit@5": 1.0,
+            "mrr": 1.0
+          },
+          "distractor": {
+            "n": 5,
+            "precision@1": 1.0,
+            "recall@1": 1.0,
+            "hit@1": 1.0,
+            "precision@3": 0.3333,
+            "recall@3": 1.0,
+            "hit@3": 1.0,
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "hit@5": 1.0,
+            "mrr": 1.0
+          },
+          "synonym": {
+            "n": 7,
+            "precision@1": 0.4286,
+            "recall@1": 0.4286,
+            "hit@1": 0.4286,
+            "precision@3": 0.3333,
+            "recall@3": 1.0,
+            "hit@3": 1.0,
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "hit@5": 1.0,
+            "mrr": 0.7143
+          }
+        }
+      },
+      "rows": [
+        {
+          "id": "q01",
+          "type": "direct",
+          "question": "¿Cuántos días de vacaciones anuales me corresponden si tengo más de 6 meses en Nubbix?",
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "retrieved": [
+            "hr_policies.md_0",
+            "hr_policies.md_1",
+            "hr_policies.md_3",
+            "finance_processes.md_0",
+            "hr_policies.md_4"
+          ]
+        },
+        {
+          "id": "q02",
+          "type": "direct",
+          "question": "¿Qué tipo de comprobante necesito para que me reintegren un gasto?",
+          "expected": [
+            "finance_processes.md_0"
+          ],
+          "retrieved": [
+            "finance_processes.md_0",
+            "finance_processes.md_5",
+            "finance_processes.md_1",
+            "finance_processes.md_3",
+            "finance_processes.md_2"
+          ]
+        },
+        {
+          "id": "q03",
+          "type": "direct",
+          "question": "¿Cada cuántos años se renuevan los equipos de cómputo?",
+          "expected": [
+            "it_manual.md_1"
+          ],
+          "retrieved": [
+            "it_manual.md_1",
+            "finance_processes.md_5",
+            "it_manual.md_5",
+            "hr_policies.md_1",
+            "it_manual.md_3"
+          ]
+        },
+        {
+          "id": "q04",
+          "type": "direct",
+          "question": "¿Cada cuántos días expiran las contraseñas de Google Workspace y qué largo mínimo deben tener?",
+          "expected": [
+            "it_manual.md_2"
+          ],
+          "retrieved": [
+            "it_manual.md_2",
+            "it_manual.md_3",
+            "it_manual.md_5",
+            "it_manual.md_1",
+            "hr_policies.md_2"
+          ]
+        },
+        {
+          "id": "q05",
+          "type": "direct",
+          "question": "¿Qué día se paga el sueldo?",
+          "expected": [
+            "finance_processes.md_2"
+          ],
+          "retrieved": [
+            "finance_processes.md_2",
+            "hr_policies.md_4",
+            "hr_policies.md_3",
+            "finance_processes.md_4",
+            "hr_policies.md_1"
+          ]
+        },
+        {
+          "id": "q06",
+          "type": "direct",
+          "question": "¿Qué tengo que presentar si falto 4 días o más por enfermedad?",
+          "expected": [
+            "hr_policies.md_2"
+          ],
+          "retrieved": [
+            "hr_policies.md_2",
+            "hr_policies.md_0",
+            "it_manual.md_4",
+            "it_manual.md_2",
+            "hr_policies.md_5"
+          ]
+        },
+        {
+          "id": "q07",
+          "type": "direct",
+          "question": "¿Cuál es el SLA de primera respuesta para incidentes técnicos críticos?",
+          "expected": [
+            "it_manual.md_4"
+          ],
+          "retrieved": [
+            "it_manual.md_4",
+            "it_manual.md_0",
+            "it_manual.md_1",
+            "hr_policies.md_2",
+            "it_manual.md_5"
+          ]
+        },
+        {
+          "id": "q08",
+          "type": "direct",
+          "question": "¿Durante cuántos años se archivan los comprobantes fiscales?",
+          "expected": [
+            "finance_processes.md_5"
+          ],
+          "retrieved": [
+            "finance_processes.md_5",
+            "it_manual.md_2",
+            "it_manual.md_3",
+            "finance_processes.md_3",
+            "finance_processes.md_0"
+          ]
+        },
+        {
+          "id": "q09",
+          "type": "synonym",
+          "question": "¿La empresa me ayuda a pagar el wifi cuando trabajo desde mi casa? ¿Con cuánto?",
+          "expected": [
+            "hr_policies.md_1"
+          ],
+          "retrieved": [
+            "hr_policies.md_1",
+            "it_manual.md_4",
+            "it_manual.md_1",
+            "it_manual.md_3",
+            "it_manual.md_5"
+          ]
+        },
+        {
+          "id": "q10",
+          "type": "synonym",
+          "question": "¿Qué porcentaje de la obra social de mi familia paga Nubbix?",
+          "expected": [
+            "hr_policies.md_5"
+          ],
+          "retrieved": [
+            "hr_policies.md_1",
+            "hr_policies.md_5",
+            "hr_policies.md_0",
+            "finance_processes.md_0",
+            "hr_policies.md_3"
+          ]
+        },
+        {
+          "id": "q11",
+          "type": "synonym",
+          "question": "Me olvidé la notebook en un taxi y no la encuentro, ¿a quién le aviso?",
+          "expected": [
+            "it_manual.md_1"
+          ],
+          "retrieved": [
+            "it_manual.md_5",
+            "it_manual.md_1",
+            "it_manual.md_4",
+            "it_manual.md_3",
+            "it_manual.md_0"
+          ]
+        },
+        {
+          "id": "q12",
+          "type": "synonym",
+          "question": "Estoy en un bar con wifi abierto, ¿puedo entrar a los sistemas de la empresa así nomás?",
+          "expected": [
+            "it_manual.md_3"
+          ],
+          "retrieved": [
+            "it_manual.md_0",
+            "it_manual.md_3",
+            "it_manual.md_5",
+            "it_manual.md_4",
+            "it_manual.md_1"
+          ]
+        },
+        {
+          "id": "q13",
+          "type": "synonym",
+          "question": "¿Cuándo me pagan el plus por rendimiento?",
+          "expected": [
+            "finance_processes.md_4"
+          ],
+          "retrieved": [
+            "finance_processes.md_3",
+            "finance_processes.md_4",
+            "finance_processes.md_2",
+            "hr_policies.md_5",
+            "finance_processes.md_0"
+          ]
+        },
+        {
+          "id": "q14",
+          "type": "synonym",
+          "question": "Quiero comprar un programa que sale 150 dólares, ¿quién lo tiene que autorizar?",
+          "expected": [
+            "finance_processes.md_1"
+          ],
+          "retrieved": [
+            "finance_processes.md_1",
+            "finance_processes.md_3",
+            "finance_processes.md_5",
+            "it_manual.md_0",
+            "it_manual.md_1"
+          ]
+        },
+        {
+          "id": "q15",
+          "type": "synonym",
+          "question": "Si amanezco con fiebre, ¿hasta qué hora tengo para avisar que no voy y por dónde?",
+          "expected": [
+            "hr_policies.md_2"
+          ],
+          "retrieved": [
+            "hr_policies.md_2",
+            "hr_policies.md_4",
+            "it_manual.md_4",
+            "it_manual.md_0",
+            "it_manual.md_5"
+          ]
+        },
+        {
+          "id": "q16",
+          "type": "cross_doc",
+          "question": "¿Cuánto crédito tengo para capacitación y cómo hago para que me lo reintegren?",
+          "expected": [
+            "hr_policies.md_5",
+            "finance_processes.md_3"
+          ],
+          "retrieved": [
+            "finance_processes.md_3",
+            "hr_policies.md_5",
+            "finance_processes.md_0",
+            "finance_processes.md_5",
+            "finance_processes.md_1"
+          ]
+        },
+        {
+          "id": "q17",
+          "type": "cross_doc",
+          "question": "En un viaje de trabajo me robaron la computadora en el aeropuerto: ¿qué pasos sigo y me devuelven lo que gaste por eso?",
+          "expected": [
+            "it_manual.md_1",
+            "it_manual.md_4",
+            "finance_processes.md_0"
+          ],
+          "retrieved": [
+            "it_manual.md_1",
+            "it_manual.md_4",
+            "finance_processes.md_0",
+            "it_manual.md_5",
+            "it_manual.md_3"
+          ]
+        },
+        {
+          "id": "q18",
+          "type": "cross_doc",
+          "question": "¿El bono de desempeño cambia si trabajo desde casa? ¿Y cuántos días tengo que ir a la oficina?",
+          "expected": [
+            "finance_processes.md_4",
+            "hr_policies.md_1"
+          ],
+          "retrieved": [
+            "finance_processes.md_4",
+            "hr_policies.md_1",
+            "hr_policies.md_4",
+            "hr_policies.md_3",
+            "it_manual.md_5"
+          ]
+        },
+        {
+          "id": "q19",
+          "type": "cross_doc",
+          "question": "Si me voy a trabajar 3 semanas desde otro país, ¿qué aprobaciones necesito y qué tengo que usar para conectarme desde el wifi del hotel?",
+          "expected": [
+            "hr_policies.md_1",
+            "it_manual.md_3"
+          ],
+          "retrieved": [
+            "it_manual.md_0",
+            "hr_policies.md_2",
+            "hr_policies.md_1",
+            "hr_policies.md_4",
+            "it_manual.md_4"
+          ]
+        },
+        {
+          "id": "q20",
+          "type": "cross_doc",
+          "question": "Mi certificación sale 800 dólares: ¿cuánto me cubre Nubbix y qué aprobaciones necesito por la diferencia?",
+          "expected": [
+            "hr_policies.md_5",
+            "finance_processes.md_3",
+            "finance_processes.md_1"
+          ],
+          "retrieved": [
+            "finance_processes.md_1",
+            "finance_processes.md_5",
+            "finance_processes.md_3",
+            "hr_policies.md_5",
+            "it_manual.md_0"
+          ]
+        },
+        {
+          "id": "q21",
+          "type": "cross_doc",
+          "question": "Necesito contratar un SaaS de USD 3000 para el equipo: ¿qué hace falta para comprarlo y cómo pido después acceso de administrador?",
+          "expected": [
+            "finance_processes.md_1",
+            "it_manual.md_0"
+          ],
+          "retrieved": [
+            "finance_processes.md_1",
+            "it_manual.md_0",
+            "finance_processes.md_3",
+            "it_manual.md_1",
+            "finance_processes.md_5"
+          ]
+        },
+        {
+          "id": "q22",
+          "type": "distractor",
+          "question": "Me caso en marzo, ¿cuántos días de licencia me dan?",
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "retrieved": [
+            "hr_policies.md_0",
+            "hr_policies.md_2",
+            "finance_processes.md_1",
+            "it_manual.md_4",
+            "it_manual.md_1"
+          ]
+        },
+        {
+          "id": "q23",
+          "type": "distractor",
+          "question": "¿Cuántos días de licencia me corresponden si fallece mi padre?",
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "retrieved": [
+            "hr_policies.md_0",
+            "hr_policies.md_2",
+            "hr_policies.md_3",
+            "it_manual.md_4",
+            "it_manual.md_2"
+          ]
+        },
+        {
+          "id": "q24",
+          "type": "distractor",
+          "question": "Necesito comprar insumos por USD 1500, ¿qué aprobaciones hacen falta?",
+          "expected": [
+            "finance_processes.md_1"
+          ],
+          "retrieved": [
+            "finance_processes.md_1",
+            "finance_processes.md_3",
+            "finance_processes.md_5",
+            "hr_policies.md_5",
+            "finance_processes.md_0"
+          ]
+        },
+        {
+          "id": "q25",
+          "type": "distractor",
+          "question": "¿En cuánto tiempo resuelven un pedido de acceso de solo lectura?",
+          "expected": [
+            "it_manual.md_0"
+          ],
+          "retrieved": [
+            "it_manual.md_0",
+            "it_manual.md_4",
+            "hr_policies.md_2",
+            "finance_processes.md_5",
+            "it_manual.md_1"
+          ]
+        },
+        {
+          "id": "q26",
+          "type": "distractor",
+          "question": "¿De cuánto es el regalo que recibo por mi cumpleaños?",
+          "expected": [
+            "hr_policies.md_3"
+          ],
+          "retrieved": [
+            "hr_policies.md_3",
+            "finance_processes.md_3",
+            "finance_processes.md_0",
+            "hr_policies.md_1",
+            "finance_processes.md_4"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "headers",
+      "embedder": "local",
+      "mode": "bm25",
+      "summary": {
+        "overall": {
+          "n": 26,
+          "precision@1": 0.6923,
+          "recall@1": 0.5641,
+          "hit@1": 0.6923,
+          "precision@3": 0.3718,
+          "recall@3": 0.8333,
+          "hit@3": 0.8462,
+          "precision@5": 0.2462,
+          "recall@5": 0.9231,
+          "hit@5": 0.9231,
+          "mrr": 0.7865
+        },
+        "by_type": {
+          "cross_doc": {
+            "n": 6,
+            "precision@1": 1.0,
+            "recall@1": 0.4444,
+            "hit@1": 1.0,
+            "precision@3": 0.7222,
+            "recall@3": 0.9444,
+            "hit@3": 1.0,
+            "precision@5": 0.4667,
+            "recall@5": 1.0,
+            "hit@5": 1.0,
+            "mrr": 1.0
+          },
+          "direct": {
+            "n": 8,
+            "precision@1": 0.875,
+            "recall@1": 0.875,
+            "hit@1": 0.875,
+            "precision@3": 0.3333,
+            "recall@3": 1.0,
+            "hit@3": 1.0,
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "hit@5": 1.0,
+            "mrr": 0.9375
+          },
+          "distractor": {
+            "n": 5,
+            "precision@1": 0.8,
+            "recall@1": 0.8,
+            "hit@1": 0.8,
+            "precision@3": 0.3333,
+            "recall@3": 1.0,
+            "hit@3": 1.0,
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "hit@5": 1.0,
+            "mrr": 0.9
+          },
+          "synonym": {
+            "n": 7,
+            "precision@1": 0.1429,
+            "recall@1": 0.1429,
+            "hit@1": 0.1429,
+            "precision@3": 0.1429,
+            "recall@3": 0.4286,
+            "hit@3": 0.4286,
+            "precision@5": 0.1429,
+            "recall@5": 0.7143,
+            "hit@5": 0.7143,
+            "mrr": 0.35
+          }
+        }
+      },
+      "rows": [
+        {
+          "id": "q01",
+          "type": "direct",
+          "question": "¿Cuántos días de vacaciones anuales me corresponden si tengo más de 6 meses en Nubbix?",
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "retrieved": [
+            "hr_policies.md_0",
+            "it_manual.md_4",
+            "finance_processes.md_3",
+            "hr_policies.md_1",
+            "hr_policies.md_4"
+          ]
+        },
+        {
+          "id": "q02",
+          "type": "direct",
+          "question": "¿Qué tipo de comprobante necesito para que me reintegren un gasto?",
+          "expected": [
+            "finance_processes.md_0"
+          ],
+          "retrieved": [
+            "finance_processes.md_5",
+            "finance_processes.md_0",
+            "finance_processes.md_4",
+            "finance_processes.md_3",
+            "it_manual.md_4"
+          ]
+        },
+        {
+          "id": "q03",
+          "type": "direct",
+          "question": "¿Cada cuántos años se renuevan los equipos de cómputo?",
+          "expected": [
+            "it_manual.md_1"
+          ],
+          "retrieved": [
+            "it_manual.md_1",
+            "finance_processes.md_5",
+            "hr_policies.md_3",
+            "finance_processes.md_4",
+            "it_manual.md_3"
+          ]
+        },
+        {
+          "id": "q04",
+          "type": "direct",
+          "question": "¿Cada cuántos días expiran las contraseñas de Google Workspace y qué largo mínimo deben tener?",
+          "expected": [
+            "it_manual.md_2"
+          ],
+          "retrieved": [
+            "it_manual.md_2",
+            "finance_processes.md_5",
+            "it_manual.md_5",
+            "it_manual.md_3",
+            "hr_policies.md_1"
+          ]
+        },
+        {
+          "id": "q05",
+          "type": "direct",
+          "question": "¿Qué día se paga el sueldo?",
+          "expected": [
+            "finance_processes.md_2"
+          ],
+          "retrieved": [
+            "finance_processes.md_2",
+            "finance_processes.md_4",
+            "finance_processes.md_0",
+            "finance_processes.md_3",
+            "finance_processes.md_5"
+          ]
+        },
+        {
+          "id": "q06",
+          "type": "direct",
+          "question": "¿Qué tengo que presentar si falto 4 días o más por enfermedad?",
+          "expected": [
+            "hr_policies.md_2"
+          ],
+          "retrieved": [
+            "hr_policies.md_2",
+            "finance_processes.md_3",
+            "finance_processes.md_4",
+            "finance_processes.md_5",
+            "hr_policies.md_0"
+          ]
+        },
+        {
+          "id": "q07",
+          "type": "direct",
+          "question": "¿Cuál es el SLA de primera respuesta para incidentes técnicos críticos?",
+          "expected": [
+            "it_manual.md_4"
+          ],
+          "retrieved": [
+            "it_manual.md_4",
+            "finance_processes.md_3",
+            "it_manual.md_0",
+            "hr_policies.md_1",
+            "hr_policies.md_3"
+          ]
+        },
+        {
+          "id": "q08",
+          "type": "direct",
+          "question": "¿Durante cuántos años se archivan los comprobantes fiscales?",
+          "expected": [
+            "finance_processes.md_5"
+          ],
+          "retrieved": [
+            "finance_processes.md_5",
+            "finance_processes.md_4",
+            "finance_processes.md_0",
+            "hr_policies.md_3",
+            "it_manual.md_4"
+          ]
+        },
+        {
+          "id": "q09",
+          "type": "synonym",
+          "question": "¿La empresa me ayuda a pagar el wifi cuando trabajo desde mi casa? ¿Con cuánto?",
+          "expected": [
+            "hr_policies.md_1"
+          ],
+          "retrieved": [
+            "it_manual.md_1",
+            "hr_policies.md_3",
+            "it_manual.md_4",
+            "it_manual.md_5",
+            "it_manual.md_0"
+          ]
+        },
+        {
+          "id": "q10",
+          "type": "synonym",
+          "question": "¿Qué porcentaje de la obra social de mi familia paga Nubbix?",
+          "expected": [
+            "hr_policies.md_5"
+          ],
+          "retrieved": [
+            "hr_policies.md_5",
+            "finance_processes.md_2",
+            "finance_processes.md_5",
+            "finance_processes.md_0",
+            "finance_processes.md_3"
+          ]
+        },
+        {
+          "id": "q11",
+          "type": "synonym",
+          "question": "Me olvidé la notebook en un taxi y no la encuentro, ¿a quién le aviso?",
+          "expected": [
+            "it_manual.md_1"
+          ],
+          "retrieved": [
+            "hr_policies.md_2",
+            "it_manual.md_1",
+            "finance_processes.md_3",
+            "hr_policies.md_3",
+            "finance_processes.md_5"
+          ]
+        },
+        {
+          "id": "q12",
+          "type": "synonym",
+          "question": "Estoy en un bar con wifi abierto, ¿puedo entrar a los sistemas de la empresa así nomás?",
+          "expected": [
+            "it_manual.md_3"
+          ],
+          "retrieved": [
+            "hr_policies.md_3",
+            "it_manual.md_0",
+            "finance_processes.md_0",
+            "finance_processes.md_5",
+            "it_manual.md_4"
+          ]
+        },
+        {
+          "id": "q13",
+          "type": "synonym",
+          "question": "¿Cuándo me pagan el plus por rendimiento?",
+          "expected": [
+            "finance_processes.md_4"
+          ],
+          "retrieved": [
+            "finance_processes.md_2",
+            "it_manual.md_5",
+            "finance_processes.md_0",
+            "finance_processes.md_4",
+            "hr_policies.md_4"
+          ]
+        },
+        {
+          "id": "q14",
+          "type": "synonym",
+          "question": "Quiero comprar un programa que sale 150 dólares, ¿quién lo tiene que autorizar?",
+          "expected": [
+            "finance_processes.md_1"
+          ],
+          "retrieved": [
+            "finance_processes.md_3",
+            "finance_processes.md_5",
+            "finance_processes.md_4",
+            "hr_policies.md_4",
+            "finance_processes.md_1"
+          ]
+        },
+        {
+          "id": "q15",
+          "type": "synonym",
+          "question": "Si amanezco con fiebre, ¿hasta qué hora tengo para avisar que no voy y por dónde?",
+          "expected": [
+            "hr_policies.md_2"
+          ],
+          "retrieved": [
+            "finance_processes.md_3",
+            "hr_policies.md_2",
+            "finance_processes.md_4",
+            "finance_processes.md_5",
+            "hr_policies.md_4"
+          ]
+        },
+        {
+          "id": "q16",
+          "type": "cross_doc",
+          "question": "¿Cuánto crédito tengo para capacitación y cómo hago para que me lo reintegren?",
+          "expected": [
+            "hr_policies.md_5",
+            "finance_processes.md_3"
+          ],
+          "retrieved": [
+            "finance_processes.md_3",
+            "hr_policies.md_5",
+            "hr_policies.md_4",
+            "finance_processes.md_5",
+            "finance_processes.md_4"
+          ]
+        },
+        {
+          "id": "q17",
+          "type": "cross_doc",
+          "question": "En un viaje de trabajo me robaron la computadora en el aeropuerto: ¿qué pasos sigo y me devuelven lo que gaste por eso?",
+          "expected": [
+            "it_manual.md_1",
+            "it_manual.md_4",
+            "finance_processes.md_0"
+          ],
+          "retrieved": [
+            "it_manual.md_1",
+            "finance_processes.md_0",
+            "it_manual.md_4",
+            "finance_processes.md_4",
+            "finance_processes.md_5"
+          ]
+        },
+        {
+          "id": "q18",
+          "type": "cross_doc",
+          "question": "¿El bono de desempeño cambia si trabajo desde casa? ¿Y cuántos días tengo que ir a la oficina?",
+          "expected": [
+            "finance_processes.md_4",
+            "hr_policies.md_1"
+          ],
+          "retrieved": [
+            "finance_processes.md_4",
+            "hr_policies.md_1",
+            "it_manual.md_1",
+            "finance_processes.md_3",
+            "hr_policies.md_3"
+          ]
+        },
+        {
+          "id": "q19",
+          "type": "cross_doc",
+          "question": "Si me voy a trabajar 3 semanas desde otro país, ¿qué aprobaciones necesito y qué tengo que usar para conectarme desde el wifi del hotel?",
+          "expected": [
+            "hr_policies.md_1",
+            "it_manual.md_3"
+          ],
+          "retrieved": [
+            "hr_policies.md_1",
+            "finance_processes.md_3",
+            "it_manual.md_3",
+            "finance_processes.md_4",
+            "finance_processes.md_5"
+          ]
+        },
+        {
+          "id": "q20",
+          "type": "cross_doc",
+          "question": "Mi certificación sale 800 dólares: ¿cuánto me cubre Nubbix y qué aprobaciones necesito por la diferencia?",
+          "expected": [
+            "hr_policies.md_5",
+            "finance_processes.md_3",
+            "finance_processes.md_1"
+          ],
+          "retrieved": [
+            "finance_processes.md_3",
+            "finance_processes.md_5",
+            "hr_policies.md_5",
+            "finance_processes.md_4",
+            "finance_processes.md_1"
+          ]
+        },
+        {
+          "id": "q21",
+          "type": "cross_doc",
+          "question": "Necesito contratar un SaaS de USD 3000 para el equipo: ¿qué hace falta para comprarlo y cómo pido después acceso de administrador?",
+          "expected": [
+            "finance_processes.md_1",
+            "it_manual.md_0"
+          ],
+          "retrieved": [
+            "finance_processes.md_1",
+            "it_manual.md_0",
+            "finance_processes.md_3",
+            "finance_processes.md_0",
+            "finance_processes.md_5"
+          ]
+        },
+        {
+          "id": "q22",
+          "type": "distractor",
+          "question": "Me caso en marzo, ¿cuántos días de licencia me dan?",
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "retrieved": [
+            "it_manual.md_1",
+            "hr_policies.md_0",
+            "hr_policies.md_2",
+            "finance_processes.md_1",
+            "hr_policies.md_1"
+          ]
+        },
+        {
+          "id": "q23",
+          "type": "distractor",
+          "question": "¿Cuántos días de licencia me corresponden si fallece mi padre?",
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "retrieved": [
+            "hr_policies.md_0",
+            "it_manual.md_4",
+            "hr_policies.md_4",
+            "hr_policies.md_2",
+            "finance_processes.md_1"
+          ]
+        },
+        {
+          "id": "q24",
+          "type": "distractor",
+          "question": "Necesito comprar insumos por USD 1500, ¿qué aprobaciones hacen falta?",
+          "expected": [
+            "finance_processes.md_1"
+          ],
+          "retrieved": [
+            "finance_processes.md_1",
+            "finance_processes.md_3",
+            "finance_processes.md_5",
+            "hr_policies.md_1",
+            "finance_processes.md_4"
+          ]
+        },
+        {
+          "id": "q25",
+          "type": "distractor",
+          "question": "¿En cuánto tiempo resuelven un pedido de acceso de solo lectura?",
+          "expected": [
+            "it_manual.md_0"
+          ],
+          "retrieved": [
+            "it_manual.md_0",
+            "it_manual.md_4",
+            "it_manual.md_5",
+            "hr_policies.md_3",
+            "hr_policies.md_1"
+          ]
+        },
+        {
+          "id": "q26",
+          "type": "distractor",
+          "question": "¿De cuánto es el regalo que recibo por mi cumpleaños?",
+          "expected": [
+            "hr_policies.md_3"
+          ],
+          "retrieved": [
+            "hr_policies.md_3",
+            "hr_policies.md_1",
+            "finance_processes.md_2",
+            "finance_processes.md_4",
+            "finance_processes.md_5"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "headers",
+      "embedder": "local",
+      "mode": "hybrid",
+      "summary": {
+        "overall": {
+          "n": 26,
+          "precision@1": 0.8462,
+          "recall@1": 0.7179,
+          "hit@1": 0.8462,
+          "precision@3": 0.4103,
+          "recall@3": 0.9487,
+          "hit@3": 0.9615,
+          "precision@5": 0.2615,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "mrr": 0.9006
+        },
+        "by_type": {
+          "cross_doc": {
+            "n": 6,
+            "precision@1": 1.0,
+            "recall@1": 0.4444,
+            "hit@1": 1.0,
+            "precision@3": 0.7222,
+            "recall@3": 0.9444,
+            "hit@3": 1.0,
+            "precision@5": 0.4667,
+            "recall@5": 1.0,
+            "hit@5": 1.0,
+            "mrr": 1.0
+          },
+          "direct": {
+            "n": 8,
+            "precision@1": 1.0,
+            "recall@1": 1.0,
+            "hit@1": 1.0,
+            "precision@3": 0.3333,
+            "recall@3": 1.0,
+            "hit@3": 1.0,
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "hit@5": 1.0,
+            "mrr": 1.0
+          },
+          "distractor": {
+            "n": 5,
+            "precision@1": 1.0,
+            "recall@1": 1.0,
+            "hit@1": 1.0,
+            "precision@3": 0.3333,
+            "recall@3": 1.0,
+            "hit@3": 1.0,
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "hit@5": 1.0,
+            "mrr": 1.0
+          },
+          "synonym": {
+            "n": 7,
+            "precision@1": 0.4286,
+            "recall@1": 0.4286,
+            "hit@1": 0.4286,
+            "precision@3": 0.2857,
+            "recall@3": 0.8571,
+            "hit@3": 0.8571,
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "hit@5": 1.0,
+            "mrr": 0.631
+          }
+        }
+      },
+      "rows": [
+        {
+          "id": "q01",
+          "type": "direct",
+          "question": "¿Cuántos días de vacaciones anuales me corresponden si tengo más de 6 meses en Nubbix?",
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "retrieved": [
+            "hr_policies.md_0",
+            "hr_policies.md_1",
+            "hr_policies.md_4",
+            "finance_processes.md_0",
+            "hr_policies.md_2"
+          ]
+        },
+        {
+          "id": "q02",
+          "type": "direct",
+          "question": "¿Qué tipo de comprobante necesito para que me reintegren un gasto?",
+          "expected": [
+            "finance_processes.md_0"
+          ],
+          "retrieved": [
+            "finance_processes.md_0",
+            "finance_processes.md_5",
+            "finance_processes.md_3",
+            "finance_processes.md_1",
+            "finance_processes.md_4"
+          ]
+        },
+        {
+          "id": "q03",
+          "type": "direct",
+          "question": "¿Cada cuántos años se renuevan los equipos de cómputo?",
+          "expected": [
+            "it_manual.md_1"
+          ],
+          "retrieved": [
+            "it_manual.md_1",
+            "finance_processes.md_5",
+            "hr_policies.md_3",
+            "finance_processes.md_4",
+            "it_manual.md_3"
+          ]
+        },
+        {
+          "id": "q04",
+          "type": "direct",
+          "question": "¿Cada cuántos días expiran las contraseñas de Google Workspace y qué largo mínimo deben tener?",
+          "expected": [
+            "it_manual.md_2"
+          ],
+          "retrieved": [
+            "it_manual.md_2",
+            "it_manual.md_3",
+            "it_manual.md_5",
+            "finance_processes.md_5",
+            "hr_policies.md_2"
+          ]
+        },
+        {
+          "id": "q05",
+          "type": "direct",
+          "question": "¿Qué día se paga el sueldo?",
+          "expected": [
+            "finance_processes.md_2"
+          ],
+          "retrieved": [
+            "finance_processes.md_2",
+            "finance_processes.md_4",
+            "hr_policies.md_4",
+            "hr_policies.md_3",
+            "finance_processes.md_3"
+          ]
+        },
+        {
+          "id": "q06",
+          "type": "direct",
+          "question": "¿Qué tengo que presentar si falto 4 días o más por enfermedad?",
+          "expected": [
+            "hr_policies.md_2"
+          ],
+          "retrieved": [
+            "hr_policies.md_2",
+            "hr_policies.md_0",
+            "finance_processes.md_3",
+            "it_manual.md_4",
+            "hr_policies.md_4"
+          ]
+        },
+        {
+          "id": "q07",
+          "type": "direct",
+          "question": "¿Cuál es el SLA de primera respuesta para incidentes técnicos críticos?",
+          "expected": [
+            "it_manual.md_4"
+          ],
+          "retrieved": [
+            "it_manual.md_4",
+            "it_manual.md_0",
+            "hr_policies.md_3",
+            "hr_policies.md_1",
+            "hr_policies.md_2"
+          ]
+        },
+        {
+          "id": "q08",
+          "type": "direct",
+          "question": "¿Durante cuántos años se archivan los comprobantes fiscales?",
+          "expected": [
+            "finance_processes.md_5"
+          ],
+          "retrieved": [
+            "finance_processes.md_5",
+            "finance_processes.md_0",
+            "it_manual.md_3",
+            "finance_processes.md_3",
+            "it_manual.md_1"
+          ]
+        },
+        {
+          "id": "q09",
+          "type": "synonym",
+          "question": "¿La empresa me ayuda a pagar el wifi cuando trabajo desde mi casa? ¿Con cuánto?",
+          "expected": [
+            "hr_policies.md_1"
+          ],
+          "retrieved": [
+            "it_manual.md_1",
+            "it_manual.md_4",
+            "hr_policies.md_1",
+            "it_manual.md_5",
+            "it_manual.md_0"
+          ]
+        },
+        {
+          "id": "q10",
+          "type": "synonym",
+          "question": "¿Qué porcentaje de la obra social de mi familia paga Nubbix?",
+          "expected": [
+            "hr_policies.md_5"
+          ],
+          "retrieved": [
+            "hr_policies.md_5",
+            "finance_processes.md_0",
+            "hr_policies.md_0",
+            "finance_processes.md_5",
+            "hr_policies.md_1"
+          ]
+        },
+        {
+          "id": "q11",
+          "type": "synonym",
+          "question": "Me olvidé la notebook en un taxi y no la encuentro, ¿a quién le aviso?",
+          "expected": [
+            "it_manual.md_1"
+          ],
+          "retrieved": [
+            "it_manual.md_1",
+            "hr_policies.md_2",
+            "it_manual.md_5",
+            "finance_processes.md_5",
+            "it_manual.md_3"
+          ]
+        },
+        {
+          "id": "q12",
+          "type": "synonym",
+          "question": "Estoy en un bar con wifi abierto, ¿puedo entrar a los sistemas de la empresa así nomás?",
+          "expected": [
+            "it_manual.md_3"
+          ],
+          "retrieved": [
+            "it_manual.md_0",
+            "it_manual.md_4",
+            "it_manual.md_1",
+            "it_manual.md_3",
+            "finance_processes.md_0"
+          ]
+        },
+        {
+          "id": "q13",
+          "type": "synonym",
+          "question": "¿Cuándo me pagan el plus por rendimiento?",
+          "expected": [
+            "finance_processes.md_4"
+          ],
+          "retrieved": [
+            "finance_processes.md_2",
+            "finance_processes.md_4",
+            "finance_processes.md_0",
+            "finance_processes.md_3",
+            "it_manual.md_5"
+          ]
+        },
+        {
+          "id": "q14",
+          "type": "synonym",
+          "question": "Quiero comprar un programa que sale 150 dólares, ¿quién lo tiene que autorizar?",
+          "expected": [
+            "finance_processes.md_1"
+          ],
+          "retrieved": [
+            "finance_processes.md_3",
+            "finance_processes.md_5",
+            "finance_processes.md_1",
+            "it_manual.md_1",
+            "it_manual.md_3"
+          ]
+        },
+        {
+          "id": "q15",
+          "type": "synonym",
+          "question": "Si amanezco con fiebre, ¿hasta qué hora tengo para avisar que no voy y por dónde?",
+          "expected": [
+            "hr_policies.md_2"
+          ],
+          "retrieved": [
+            "hr_policies.md_2",
+            "hr_policies.md_4",
+            "it_manual.md_4",
+            "it_manual.md_0",
+            "it_manual.md_5"
+          ]
+        },
+        {
+          "id": "q16",
+          "type": "cross_doc",
+          "question": "¿Cuánto crédito tengo para capacitación y cómo hago para que me lo reintegren?",
+          "expected": [
+            "hr_policies.md_5",
+            "finance_processes.md_3"
+          ],
+          "retrieved": [
+            "finance_processes.md_3",
+            "hr_policies.md_5",
+            "finance_processes.md_5",
+            "finance_processes.md_0",
+            "finance_processes.md_4"
+          ]
+        },
+        {
+          "id": "q17",
+          "type": "cross_doc",
+          "question": "En un viaje de trabajo me robaron la computadora en el aeropuerto: ¿qué pasos sigo y me devuelven lo que gaste por eso?",
+          "expected": [
+            "it_manual.md_1",
+            "it_manual.md_4",
+            "finance_processes.md_0"
+          ],
+          "retrieved": [
+            "it_manual.md_1",
+            "it_manual.md_4",
+            "finance_processes.md_0",
+            "it_manual.md_3",
+            "finance_processes.md_5"
+          ]
+        },
+        {
+          "id": "q18",
+          "type": "cross_doc",
+          "question": "¿El bono de desempeño cambia si trabajo desde casa? ¿Y cuántos días tengo que ir a la oficina?",
+          "expected": [
+            "finance_processes.md_4",
+            "hr_policies.md_1"
+          ],
+          "retrieved": [
+            "finance_processes.md_4",
+            "hr_policies.md_1",
+            "hr_policies.md_3",
+            "hr_policies.md_4",
+            "finance_processes.md_3"
+          ]
+        },
+        {
+          "id": "q19",
+          "type": "cross_doc",
+          "question": "Si me voy a trabajar 3 semanas desde otro país, ¿qué aprobaciones necesito y qué tengo que usar para conectarme desde el wifi del hotel?",
+          "expected": [
+            "hr_policies.md_1",
+            "it_manual.md_3"
+          ],
+          "retrieved": [
+            "hr_policies.md_1",
+            "it_manual.md_3",
+            "hr_policies.md_4",
+            "it_manual.md_0",
+            "it_manual.md_4"
+          ]
+        },
+        {
+          "id": "q20",
+          "type": "cross_doc",
+          "question": "Mi certificación sale 800 dólares: ¿cuánto me cubre Nubbix y qué aprobaciones necesito por la diferencia?",
+          "expected": [
+            "hr_policies.md_5",
+            "finance_processes.md_3",
+            "finance_processes.md_1"
+          ],
+          "retrieved": [
+            "finance_processes.md_3",
+            "finance_processes.md_5",
+            "finance_processes.md_1",
+            "hr_policies.md_5",
+            "it_manual.md_0"
+          ]
+        },
+        {
+          "id": "q21",
+          "type": "cross_doc",
+          "question": "Necesito contratar un SaaS de USD 3000 para el equipo: ¿qué hace falta para comprarlo y cómo pido después acceso de administrador?",
+          "expected": [
+            "finance_processes.md_1",
+            "it_manual.md_0"
+          ],
+          "retrieved": [
+            "finance_processes.md_1",
+            "it_manual.md_0",
+            "finance_processes.md_3",
+            "finance_processes.md_5",
+            "hr_policies.md_5"
+          ]
+        },
+        {
+          "id": "q22",
+          "type": "distractor",
+          "question": "Me caso en marzo, ¿cuántos días de licencia me dan?",
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "retrieved": [
+            "hr_policies.md_0",
+            "hr_policies.md_2",
+            "it_manual.md_1",
+            "finance_processes.md_1",
+            "hr_policies.md_1"
+          ]
+        },
+        {
+          "id": "q23",
+          "type": "distractor",
+          "question": "¿Cuántos días de licencia me corresponden si fallece mi padre?",
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "retrieved": [
+            "hr_policies.md_0",
+            "hr_policies.md_2",
+            "it_manual.md_4",
+            "it_manual.md_2",
+            "hr_policies.md_4"
+          ]
+        },
+        {
+          "id": "q24",
+          "type": "distractor",
+          "question": "Necesito comprar insumos por USD 1500, ¿qué aprobaciones hacen falta?",
+          "expected": [
+            "finance_processes.md_1"
+          ],
+          "retrieved": [
+            "finance_processes.md_1",
+            "finance_processes.md_3",
+            "finance_processes.md_5",
+            "hr_policies.md_5",
+            "hr_policies.md_1"
+          ]
+        },
+        {
+          "id": "q25",
+          "type": "distractor",
+          "question": "¿En cuánto tiempo resuelven un pedido de acceso de solo lectura?",
+          "expected": [
+            "it_manual.md_0"
+          ],
+          "retrieved": [
+            "it_manual.md_0",
+            "it_manual.md_4",
+            "it_manual.md_1",
+            "it_manual.md_5",
+            "hr_policies.md_1"
+          ]
+        },
+        {
+          "id": "q26",
+          "type": "distractor",
+          "question": "¿De cuánto es el regalo que recibo por mi cumpleaños?",
+          "expected": [
+            "hr_policies.md_3"
+          ],
+          "retrieved": [
+            "hr_policies.md_3",
+            "hr_policies.md_1",
+            "finance_processes.md_3",
+            "finance_processes.md_4",
+            "finance_processes.md_5"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "fixed",
+      "embedder": "local",
+      "mode": "vector",
+      "summary": {
+        "overall": {
+          "n": 26,
+          "precision@1": 0.6154,
+          "recall@1": 0.5256,
+          "hit@1": 0.6154,
+          "precision@3": 0.3205,
+          "recall@3": 0.7321,
+          "hit@3": 0.8462,
+          "precision@5": 0.2385,
+          "recall@5": 0.8372,
+          "hit@5": 0.8846,
+          "mrr": 0.7256
+        },
+        "by_type": {
+          "cross_doc": {
+            "n": 6,
+            "precision@1": 0.3333,
+            "recall@1": 0.1111,
+            "hit@1": 0.3333,
+            "precision@3": 0.3889,
+            "recall@3": 0.4222,
+            "hit@3": 0.8333,
+            "precision@5": 0.4,
+            "recall@5": 0.7111,
+            "hit@5": 0.8333,
+            "mrr": 0.5556
+          },
+          "direct": {
+            "n": 8,
+            "precision@1": 1.0,
+            "recall@1": 0.9375,
+            "hit@1": 1.0,
+            "precision@3": 0.3333,
+            "recall@3": 0.9375,
+            "hit@3": 1.0,
+            "precision@5": 0.2,
+            "recall@5": 0.9375,
+            "hit@5": 1.0,
+            "mrr": 1.0
+          },
+          "distractor": {
+            "n": 5,
+            "precision@1": 0.8,
+            "recall@1": 0.8,
+            "hit@1": 0.8,
+            "precision@3": 0.3333,
+            "recall@3": 1.0,
+            "hit@3": 1.0,
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "hit@5": 1.0,
+            "mrr": 0.8667
+          },
+          "synonym": {
+            "n": 7,
+            "precision@1": 0.2857,
+            "recall@1": 0.2143,
+            "hit@1": 0.2857,
+            "precision@3": 0.2381,
+            "recall@3": 0.5714,
+            "hit@3": 0.5714,
+            "precision@5": 0.1714,
+            "recall@5": 0.7143,
+            "hit@5": 0.7143,
+            "mrr": 0.4571
+          }
+        }
+      },
+      "rows": [
+        {
+          "id": "q01",
+          "type": "direct",
+          "question": "¿Cuántos días de vacaciones anuales me corresponden si tengo más de 6 meses en Nubbix?",
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "retrieved": [
+            "hr_policies.md_0",
+            "hr_policies.md_8",
+            "hr_policies.md_2",
+            "finance_processes.md_1",
+            "hr_policies.md_6"
+          ]
+        },
+        {
+          "id": "q02",
+          "type": "direct",
+          "question": "¿Qué tipo de comprobante necesito para que me reintegren un gasto?",
+          "expected": [
+            "finance_processes.md_0"
+          ],
+          "retrieved": [
+            "finance_processes.md_0",
+            "finance_processes.md_10",
+            "finance_processes.md_2",
+            "finance_processes.md_11",
+            "finance_processes.md_1"
+          ]
+        },
+        {
+          "id": "q03",
+          "type": "direct",
+          "question": "¿Cada cuántos años se renuevan los equipos de cómputo?",
+          "expected": [
+            "it_manual.md_2"
+          ],
+          "retrieved": [
+            "it_manual.md_2",
+            "it_manual.md_1",
+            "hr_policies.md_6",
+            "it_manual.md_6",
+            "it_manual.md_10"
+          ]
+        },
+        {
+          "id": "q04",
+          "type": "direct",
+          "question": "¿Cada cuántos días expiran las contraseñas de Google Workspace y qué largo mínimo deben tener?",
+          "expected": [
+            "it_manual.md_4"
+          ],
+          "retrieved": [
+            "it_manual.md_4",
+            "it_manual.md_3",
+            "hr_policies.md_5",
+            "it_manual.md_10",
+            "it_manual.md_9"
+          ]
+        },
+        {
+          "id": "q05",
+          "type": "direct",
+          "question": "¿Qué día se paga el sueldo?",
+          "expected": [
+            "finance_processes.md_4"
+          ],
+          "retrieved": [
+            "finance_processes.md_4",
+            "hr_policies.md_9",
+            "finance_processes.md_7",
+            "hr_policies.md_8",
+            "hr_policies.md_3"
+          ]
+        },
+        {
+          "id": "q06",
+          "type": "direct",
+          "question": "¿Qué tengo que presentar si falto 4 días o más por enfermedad?",
+          "expected": [
+            "hr_policies.md_5",
+            "hr_policies.md_6"
+          ],
+          "retrieved": [
+            "hr_policies.md_5",
+            "hr_policies.md_4",
+            "hr_policies.md_1",
+            "hr_policies.md_10",
+            "it_manual.md_3"
+          ]
+        },
+        {
+          "id": "q07",
+          "type": "direct",
+          "question": "¿Cuál es el SLA de primera respuesta para incidentes técnicos críticos?",
+          "expected": [
+            "it_manual.md_8"
+          ],
+          "retrieved": [
+            "it_manual.md_8",
+            "it_manual.md_7",
+            "it_manual.md_1",
+            "it_manual.md_0",
+            "hr_policies.md_5"
+          ]
+        },
+        {
+          "id": "q08",
+          "type": "direct",
+          "question": "¿Durante cuántos años se archivan los comprobantes fiscales?",
+          "expected": [
+            "finance_processes.md_10"
+          ],
+          "retrieved": [
+            "finance_processes.md_10",
+            "it_manual.md_4",
+            "it_manual.md_6",
+            "finance_processes.md_5",
+            "hr_policies.md_1"
+          ]
+        },
+        {
+          "id": "q09",
+          "type": "synonym",
+          "question": "¿La empresa me ayuda a pagar el wifi cuando trabajo desde mi casa? ¿Con cuánto?",
+          "expected": [
+            "hr_policies.md_3"
+          ],
+          "retrieved": [
+            "hr_policies.md_3",
+            "it_manual.md_7",
+            "it_manual.md_6",
+            "it_manual.md_3",
+            "hr_policies.md_9"
+          ]
+        },
+        {
+          "id": "q10",
+          "type": "synonym",
+          "question": "¿Qué porcentaje de la obra social de mi familia paga Nubbix?",
+          "expected": [
+            "hr_policies.md_10"
+          ],
+          "retrieved": [
+            "finance_processes.md_1",
+            "hr_policies.md_6",
+            "it_manual.md_9",
+            "hr_policies.md_0",
+            "hr_policies.md_8"
+          ]
+        },
+        {
+          "id": "q11",
+          "type": "synonym",
+          "question": "Me olvidé la notebook en un taxi y no la encuentro, ¿a quién le aviso?",
+          "expected": [
+            "it_manual.md_2"
+          ],
+          "retrieved": [
+            "it_manual.md_3",
+            "it_manual.md_10",
+            "it_manual.md_7",
+            "finance_processes.md_11",
+            "it_manual.md_9"
+          ]
+        },
+        {
+          "id": "q12",
+          "type": "synonym",
+          "question": "Estoy en un bar con wifi abierto, ¿puedo entrar a los sistemas de la empresa así nomás?",
+          "expected": [
+            "it_manual.md_6"
+          ],
+          "retrieved": [
+            "it_manual.md_7",
+            "it_manual.md_6",
+            "it_manual.md_0",
+            "it_manual.md_1",
+            "it_manual.md_3"
+          ]
+        },
+        {
+          "id": "q13",
+          "type": "synonym",
+          "question": "¿Cuándo me pagan el plus por rendimiento?",
+          "expected": [
+            "finance_processes.md_7"
+          ],
+          "retrieved": [
+            "finance_processes.md_5",
+            "finance_processes.md_8",
+            "hr_policies.md_10",
+            "hr_policies.md_11",
+            "finance_processes.md_7"
+          ]
+        },
+        {
+          "id": "q14",
+          "type": "synonym",
+          "question": "Quiero comprar un programa que sale 150 dólares, ¿quién lo tiene que autorizar?",
+          "expected": [
+            "finance_processes.md_2"
+          ],
+          "retrieved": [
+            "finance_processes.md_11",
+            "finance_processes.md_2",
+            "hr_policies.md_10",
+            "hr_policies.md_4",
+            "finance_processes.md_5"
+          ]
+        },
+        {
+          "id": "q15",
+          "type": "synonym",
+          "question": "Si amanezco con fiebre, ¿hasta qué hora tengo para avisar que no voy y por dónde?",
+          "expected": [
+            "hr_policies.md_4",
+            "hr_policies.md_5"
+          ],
+          "retrieved": [
+            "hr_policies.md_5",
+            "hr_policies.md_4",
+            "it_manual.md_8",
+            "it_manual.md_7",
+            "it_manual.md_0"
+          ]
+        },
+        {
+          "id": "q16",
+          "type": "cross_doc",
+          "question": "¿Cuánto crédito tengo para capacitación y cómo hago para que me lo reintegren?",
+          "expected": [
+            "hr_policies.md_10",
+            "finance_processes.md_5",
+            "finance_processes.md_6"
+          ],
+          "retrieved": [
+            "finance_processes.md_5",
+            "hr_policies.md_10",
+            "finance_processes.md_11",
+            "finance_processes.md_6",
+            "finance_processes.md_2"
+          ]
+        },
+        {
+          "id": "q17",
+          "type": "cross_doc",
+          "question": "En un viaje de trabajo me robaron la computadora en el aeropuerto: ¿qué pasos sigo y me devuelven lo que gaste por eso?",
+          "expected": [
+            "it_manual.md_2",
+            "it_manual.md_3",
+            "it_manual.md_8",
+            "it_manual.md_9",
+            "finance_processes.md_1"
+          ],
+          "retrieved": [
+            "it_manual.md_7",
+            "it_manual.md_8",
+            "it_manual.md_10",
+            "it_manual.md_3",
+            "it_manual.md_2"
+          ]
+        },
+        {
+          "id": "q18",
+          "type": "cross_doc",
+          "question": "¿El bono de desempeño cambia si trabajo desde casa? ¿Y cuántos días tengo que ir a la oficina?",
+          "expected": [
+            "finance_processes.md_8",
+            "hr_policies.md_2"
+          ],
+          "retrieved": [
+            "hr_policies.md_3",
+            "finance_processes.md_7",
+            "finance_processes.md_8",
+            "hr_policies.md_9",
+            "hr_policies.md_2"
+          ]
+        },
+        {
+          "id": "q19",
+          "type": "cross_doc",
+          "question": "Si me voy a trabajar 3 semanas desde otro país, ¿qué aprobaciones necesito y qué tengo que usar para conectarme desde el wifi del hotel?",
+          "expected": [
+            "hr_policies.md_4",
+            "it_manual.md_6"
+          ],
+          "retrieved": [
+            "it_manual.md_7",
+            "hr_policies.md_4",
+            "hr_policies.md_3",
+            "hr_policies.md_5",
+            "it_manual.md_6"
+          ]
+        },
+        {
+          "id": "q20",
+          "type": "cross_doc",
+          "question": "Mi certificación sale 800 dólares: ¿cuánto me cubre Nubbix y qué aprobaciones necesito por la diferencia?",
+          "expected": [
+            "hr_policies.md_10",
+            "finance_processes.md_5",
+            "finance_processes.md_6",
+            "finance_processes.md_3"
+          ],
+          "retrieved": [
+            "finance_processes.md_1",
+            "finance_processes.md_9",
+            "hr_policies.md_6",
+            "it_manual.md_1",
+            "it_manual.md_3"
+          ]
+        },
+        {
+          "id": "q21",
+          "type": "cross_doc",
+          "question": "Necesito contratar un SaaS de USD 3000 para el equipo: ¿qué hace falta para comprarlo y cómo pido después acceso de administrador?",
+          "expected": [
+            "finance_processes.md_3",
+            "it_manual.md_0",
+            "it_manual.md_1"
+          ],
+          "retrieved": [
+            "it_manual.md_1",
+            "finance_processes.md_2",
+            "finance_processes.md_3",
+            "hr_policies.md_10",
+            "it_manual.md_2"
+          ]
+        },
+        {
+          "id": "q22",
+          "type": "distractor",
+          "question": "Me caso en marzo, ¿cuántos días de licencia me dan?",
+          "expected": [
+            "hr_policies.md_1"
+          ],
+          "retrieved": [
+            "hr_policies.md_1",
+            "hr_policies.md_4",
+            "hr_policies.md_5",
+            "hr_policies.md_0",
+            "finance_processes.md_2"
+          ]
+        },
+        {
+          "id": "q23",
+          "type": "distractor",
+          "question": "¿Cuántos días de licencia me corresponden si fallece mi padre?",
+          "expected": [
+            "hr_policies.md_1"
+          ],
+          "retrieved": [
+            "hr_policies.md_1",
+            "hr_policies.md_4",
+            "hr_policies.md_5",
+            "hr_policies.md_6",
+            "hr_policies.md_0"
+          ]
+        },
+        {
+          "id": "q24",
+          "type": "distractor",
+          "question": "Necesito comprar insumos por USD 1500, ¿qué aprobaciones hacen falta?",
+          "expected": [
+            "finance_processes.md_3"
+          ],
+          "retrieved": [
+            "finance_processes.md_2",
+            "finance_processes.md_6",
+            "finance_processes.md_3",
+            "finance_processes.md_11",
+            "finance_processes.md_10"
+          ]
+        },
+        {
+          "id": "q25",
+          "type": "distractor",
+          "question": "¿En cuánto tiempo resuelven un pedido de acceso de solo lectura?",
+          "expected": [
+            "it_manual.md_0"
+          ],
+          "retrieved": [
+            "it_manual.md_0",
+            "it_manual.md_8",
+            "it_manual.md_1",
+            "hr_policies.md_5",
+            "it_manual.md_7"
+          ]
+        },
+        {
+          "id": "q26",
+          "type": "distractor",
+          "question": "¿De cuánto es el regalo que recibo por mi cumpleaños?",
+          "expected": [
+            "hr_policies.md_7"
+          ],
+          "retrieved": [
+            "hr_policies.md_7",
+            "hr_policies.md_3",
+            "hr_policies.md_6",
+            "hr_policies.md_8",
+            "finance_processes.md_7"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "fixed",
+      "embedder": "local",
+      "mode": "bm25",
+      "summary": {
+        "overall": {
+          "n": 26,
+          "precision@1": 0.3846,
+          "recall@1": 0.3282,
+          "hit@1": 0.3846,
+          "precision@3": 0.2692,
+          "recall@3": 0.5782,
+          "hit@3": 0.6923,
+          "precision@5": 0.2,
+          "recall@5": 0.6968,
+          "hit@5": 0.8077,
+          "mrr": 0.559
+        },
+        "by_type": {
+          "cross_doc": {
+            "n": 6,
+            "precision@1": 0.3333,
+            "recall@1": 0.0889,
+            "hit@1": 0.3333,
+            "precision@3": 0.5,
+            "recall@3": 0.5056,
+            "hit@3": 1.0,
+            "precision@5": 0.3667,
+            "recall@5": 0.6028,
+            "hit@5": 1.0,
+            "mrr": 0.6667
+          },
+          "direct": {
+            "n": 8,
+            "precision@1": 0.75,
+            "recall@1": 0.75,
+            "hit@1": 0.75,
+            "precision@3": 0.2917,
+            "recall@3": 0.875,
+            "hit@3": 0.875,
+            "precision@5": 0.2,
+            "recall@5": 0.9375,
+            "hit@5": 1.0,
+            "mrr": 0.8438
+          },
+          "distractor": {
+            "n": 5,
+            "precision@1": 0.4,
+            "recall@1": 0.4,
+            "hit@1": 0.4,
+            "precision@3": 0.2667,
+            "recall@3": 0.8,
+            "hit@3": 0.8,
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "hit@5": 1.0,
+            "mrr": 0.6067
+          },
+          "synonym": {
+            "n": 7,
+            "precision@1": 0.0,
+            "recall@1": 0.0,
+            "hit@1": 0.0,
+            "precision@3": 0.0476,
+            "recall@3": 0.1429,
+            "hit@3": 0.1429,
+            "precision@5": 0.0571,
+            "recall@5": 0.2857,
+            "hit@5": 0.2857,
+            "mrr": 0.1071
+          }
+        }
+      },
+      "rows": [
+        {
+          "id": "q01",
+          "type": "direct",
+          "question": "¿Cuántos días de vacaciones anuales me corresponden si tengo más de 6 meses en Nubbix?",
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "retrieved": [
+            "hr_policies.md_0",
+            "hr_policies.md_3",
+            "it_manual.md_8",
+            "finance_processes.md_6",
+            "finance_processes.md_5"
+          ]
+        },
+        {
+          "id": "q02",
+          "type": "direct",
+          "question": "¿Qué tipo de comprobante necesito para que me reintegren un gasto?",
+          "expected": [
+            "finance_processes.md_0"
+          ],
+          "retrieved": [
+            "finance_processes.md_11",
+            "finance_processes.md_0",
+            "finance_processes.md_10",
+            "it_manual.md_9",
+            "finance_processes.md_7"
+          ]
+        },
+        {
+          "id": "q03",
+          "type": "direct",
+          "question": "¿Cada cuántos años se renuevan los equipos de cómputo?",
+          "expected": [
+            "it_manual.md_2"
+          ],
+          "retrieved": [
+            "it_manual.md_2",
+            "hr_policies.md_8",
+            "finance_processes.md_10",
+            "hr_policies.md_7",
+            "hr_policies.md_9"
+          ]
+        },
+        {
+          "id": "q04",
+          "type": "direct",
+          "question": "¿Cada cuántos días expiran las contraseñas de Google Workspace y qué largo mínimo deben tener?",
+          "expected": [
+            "it_manual.md_4"
+          ],
+          "retrieved": [
+            "it_manual.md_4",
+            "it_manual.md_3",
+            "it_manual.md_9",
+            "finance_processes.md_10",
+            "hr_policies.md_3"
+          ]
+        },
+        {
+          "id": "q05",
+          "type": "direct",
+          "question": "¿Qué día se paga el sueldo?",
+          "expected": [
+            "finance_processes.md_4"
+          ],
+          "retrieved": [
+            "finance_processes.md_4",
+            "finance_processes.md_8",
+            "finance_processes.md_7",
+            "finance_processes.md_3",
+            "finance_processes.md_11"
+          ]
+        },
+        {
+          "id": "q06",
+          "type": "direct",
+          "question": "¿Qué tengo que presentar si falto 4 días o más por enfermedad?",
+          "expected": [
+            "hr_policies.md_5",
+            "hr_policies.md_6"
+          ],
+          "retrieved": [
+            "hr_policies.md_4",
+            "finance_processes.md_6",
+            "finance_processes.md_11",
+            "hr_policies.md_5",
+            "finance_processes.md_7"
+          ]
+        },
+        {
+          "id": "q07",
+          "type": "direct",
+          "question": "¿Cuál es el SLA de primera respuesta para incidentes técnicos críticos?",
+          "expected": [
+            "it_manual.md_8"
+          ],
+          "retrieved": [
+            "it_manual.md_8",
+            "it_manual.md_7",
+            "it_manual.md_6",
+            "hr_policies.md_3",
+            "finance_processes.md_7"
+          ]
+        },
+        {
+          "id": "q08",
+          "type": "direct",
+          "question": "¿Durante cuántos años se archivan los comprobantes fiscales?",
+          "expected": [
+            "finance_processes.md_10"
+          ],
+          "retrieved": [
+            "finance_processes.md_10",
+            "finance_processes.md_9",
+            "finance_processes.md_8",
+            "finance_processes.md_0",
+            "hr_policies.md_8"
+          ]
+        },
+        {
+          "id": "q09",
+          "type": "synonym",
+          "question": "¿La empresa me ayuda a pagar el wifi cuando trabajo desde mi casa? ¿Con cuánto?",
+          "expected": [
+            "hr_policies.md_3"
+          ],
+          "retrieved": [
+            "it_manual.md_7",
+            "it_manual.md_9",
+            "hr_policies.md_8",
+            "hr_policies.md_3",
+            "finance_processes.md_4"
+          ]
+        },
+        {
+          "id": "q10",
+          "type": "synonym",
+          "question": "¿Qué porcentaje de la obra social de mi familia paga Nubbix?",
+          "expected": [
+            "hr_policies.md_10"
+          ],
+          "retrieved": [
+            "finance_processes.md_11",
+            "hr_policies.md_10",
+            "finance_processes.md_4",
+            "finance_processes.md_2",
+            "finance_processes.md_6"
+          ]
+        },
+        {
+          "id": "q11",
+          "type": "synonym",
+          "question": "Me olvidé la notebook en un taxi y no la encuentro, ¿a quién le aviso?",
+          "expected": [
+            "it_manual.md_2"
+          ],
+          "retrieved": [
+            "hr_policies.md_4",
+            "it_manual.md_1",
+            "finance_processes.md_7",
+            "finance_processes.md_6",
+            "hr_policies.md_8"
+          ]
+        },
+        {
+          "id": "q12",
+          "type": "synonym",
+          "question": "Estoy en un bar con wifi abierto, ¿puedo entrar a los sistemas de la empresa así nomás?",
+          "expected": [
+            "it_manual.md_6"
+          ],
+          "retrieved": [
+            "hr_policies.md_8",
+            "it_manual.md_0",
+            "finance_processes.md_10",
+            "hr_policies.md_7",
+            "finance_processes.md_0"
+          ]
+        },
+        {
+          "id": "q13",
+          "type": "synonym",
+          "question": "¿Cuándo me pagan el plus por rendimiento?",
+          "expected": [
+            "finance_processes.md_7"
+          ],
+          "retrieved": [
+            "it_manual.md_9",
+            "finance_processes.md_4",
+            "finance_processes.md_2",
+            "finance_processes.md_3",
+            "finance_processes.md_8"
+          ]
+        },
+        {
+          "id": "q14",
+          "type": "synonym",
+          "question": "Quiero comprar un programa que sale 150 dólares, ¿quién lo tiene que autorizar?",
+          "expected": [
+            "finance_processes.md_2"
+          ],
+          "retrieved": [
+            "finance_processes.md_11",
+            "finance_processes.md_6",
+            "finance_processes.md_7",
+            "finance_processes.md_8",
+            "hr_policies.md_9"
+          ]
+        },
+        {
+          "id": "q15",
+          "type": "synonym",
+          "question": "Si amanezco con fiebre, ¿hasta qué hora tengo para avisar que no voy y por dónde?",
+          "expected": [
+            "hr_policies.md_4",
+            "hr_policies.md_5"
+          ],
+          "retrieved": [
+            "finance_processes.md_11",
+            "finance_processes.md_6",
+            "finance_processes.md_7",
+            "finance_processes.md_8",
+            "hr_policies.md_9"
+          ]
+        },
+        {
+          "id": "q16",
+          "type": "cross_doc",
+          "question": "¿Cuánto crédito tengo para capacitación y cómo hago para que me lo reintegren?",
+          "expected": [
+            "hr_policies.md_10",
+            "finance_processes.md_5",
+            "finance_processes.md_6"
+          ],
+          "retrieved": [
+            "hr_policies.md_10",
+            "finance_processes.md_5",
+            "finance_processes.md_11",
+            "it_manual.md_8",
+            "finance_processes.md_2"
+          ]
+        },
+        {
+          "id": "q17",
+          "type": "cross_doc",
+          "question": "En un viaje de trabajo me robaron la computadora en el aeropuerto: ¿qué pasos sigo y me devuelven lo que gaste por eso?",
+          "expected": [
+            "it_manual.md_2",
+            "it_manual.md_3",
+            "it_manual.md_8",
+            "it_manual.md_9",
+            "finance_processes.md_1"
+          ],
+          "retrieved": [
+            "it_manual.md_2",
+            "finance_processes.md_8",
+            "finance_processes.md_7",
+            "finance_processes.md_11",
+            "finance_processes.md_0"
+          ]
+        },
+        {
+          "id": "q18",
+          "type": "cross_doc",
+          "question": "¿El bono de desempeño cambia si trabajo desde casa? ¿Y cuántos días tengo que ir a la oficina?",
+          "expected": [
+            "finance_processes.md_8",
+            "hr_policies.md_2"
+          ],
+          "retrieved": [
+            "finance_processes.md_7",
+            "finance_processes.md_8",
+            "hr_policies.md_3",
+            "hr_policies.md_7",
+            "finance_processes.md_6"
+          ]
+        },
+        {
+          "id": "q19",
+          "type": "cross_doc",
+          "question": "Si me voy a trabajar 3 semanas desde otro país, ¿qué aprobaciones necesito y qué tengo que usar para conectarme desde el wifi del hotel?",
+          "expected": [
+            "hr_policies.md_4",
+            "it_manual.md_6"
+          ],
+          "retrieved": [
+            "hr_policies.md_3",
+            "it_manual.md_6",
+            "finance_processes.md_6",
+            "finance_processes.md_8",
+            "finance_processes.md_11"
+          ]
+        },
+        {
+          "id": "q20",
+          "type": "cross_doc",
+          "question": "Mi certificación sale 800 dólares: ¿cuánto me cubre Nubbix y qué aprobaciones necesito por la diferencia?",
+          "expected": [
+            "hr_policies.md_10",
+            "finance_processes.md_5",
+            "finance_processes.md_6",
+            "finance_processes.md_3"
+          ],
+          "retrieved": [
+            "hr_policies.md_11",
+            "finance_processes.md_6",
+            "finance_processes.md_5",
+            "hr_policies.md_10",
+            "finance_processes.md_7"
+          ]
+        },
+        {
+          "id": "q21",
+          "type": "cross_doc",
+          "question": "Necesito contratar un SaaS de USD 3000 para el equipo: ¿qué hace falta para comprarlo y cómo pido después acceso de administrador?",
+          "expected": [
+            "finance_processes.md_3",
+            "it_manual.md_0",
+            "it_manual.md_1"
+          ],
+          "retrieved": [
+            "finance_processes.md_2",
+            "it_manual.md_1",
+            "finance_processes.md_3",
+            "hr_policies.md_10",
+            "it_manual.md_0"
+          ]
+        },
+        {
+          "id": "q22",
+          "type": "distractor",
+          "question": "Me caso en marzo, ¿cuántos días de licencia me dan?",
+          "expected": [
+            "hr_policies.md_1"
+          ],
+          "retrieved": [
+            "it_manual.md_2",
+            "hr_policies.md_0",
+            "it_manual.md_3",
+            "finance_processes.md_2",
+            "hr_policies.md_1"
+          ]
+        },
+        {
+          "id": "q23",
+          "type": "distractor",
+          "question": "¿Cuántos días de licencia me corresponden si fallece mi padre?",
+          "expected": [
+            "hr_policies.md_1"
+          ],
+          "retrieved": [
+            "hr_policies.md_1",
+            "it_manual.md_8",
+            "hr_policies.md_0",
+            "hr_policies.md_9",
+            "it_manual.md_9"
+          ]
+        },
+        {
+          "id": "q24",
+          "type": "distractor",
+          "question": "Necesito comprar insumos por USD 1500, ¿qué aprobaciones hacen falta?",
+          "expected": [
+            "finance_processes.md_3"
+          ],
+          "retrieved": [
+            "finance_processes.md_2",
+            "finance_processes.md_6",
+            "finance_processes.md_3",
+            "finance_processes.md_11",
+            "hr_policies.md_3"
+          ]
+        },
+        {
+          "id": "q25",
+          "type": "distractor",
+          "question": "¿En cuánto tiempo resuelven un pedido de acceso de solo lectura?",
+          "expected": [
+            "it_manual.md_0"
+          ],
+          "retrieved": [
+            "it_manual.md_0",
+            "it_manual.md_1",
+            "it_manual.md_7",
+            "it_manual.md_9",
+            "hr_policies.md_8"
+          ]
+        },
+        {
+          "id": "q26",
+          "type": "distractor",
+          "question": "¿De cuánto es el regalo que recibo por mi cumpleaños?",
+          "expected": [
+            "hr_policies.md_7"
+          ],
+          "retrieved": [
+            "hr_policies.md_6",
+            "hr_policies.md_7",
+            "hr_policies.md_3",
+            "finance_processes.md_4",
+            "finance_processes.md_11"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "fixed",
+      "embedder": "local",
+      "mode": "hybrid",
+      "summary": {
+        "overall": {
+          "n": 26,
+          "precision@1": 0.6154,
+          "recall@1": 0.4853,
+          "hit@1": 0.6154,
+          "precision@3": 0.3462,
+          "recall@3": 0.7397,
+          "hit@3": 0.8846,
+          "precision@5": 0.2692,
+          "recall@5": 0.8788,
+          "hit@5": 0.9231,
+          "mrr": 0.7404
+        },
+        "by_type": {
+          "cross_doc": {
+            "n": 6,
+            "precision@1": 0.6667,
+            "recall@1": 0.1861,
+            "hit@1": 0.6667,
+            "precision@3": 0.5556,
+            "recall@3": 0.5389,
+            "hit@3": 1.0,
+            "precision@5": 0.5333,
+            "recall@5": 0.8917,
+            "hit@5": 1.0,
+            "mrr": 0.8056
+          },
+          "direct": {
+            "n": 8,
+            "precision@1": 0.875,
+            "recall@1": 0.875,
+            "hit@1": 0.875,
+            "precision@3": 0.3333,
+            "recall@3": 0.9375,
+            "hit@3": 1.0,
+            "precision@5": 0.2,
+            "recall@5": 0.9375,
+            "hit@5": 1.0,
+            "mrr": 0.9375
+          },
+          "distractor": {
+            "n": 5,
+            "precision@1": 0.8,
+            "recall@1": 0.8,
+            "hit@1": 0.8,
+            "precision@3": 0.3333,
+            "recall@3": 1.0,
+            "hit@3": 1.0,
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "hit@5": 1.0,
+            "mrr": 0.8667
+          },
+          "synonym": {
+            "n": 7,
+            "precision@1": 0.1429,
+            "recall@1": 0.0714,
+            "hit@1": 0.1429,
+            "precision@3": 0.1905,
+            "recall@3": 0.5,
+            "hit@3": 0.5714,
+            "precision@5": 0.1714,
+            "recall@5": 0.7143,
+            "hit@5": 0.7143,
+            "mrr": 0.369
+          }
+        }
+      },
+      "rows": [
+        {
+          "id": "q01",
+          "type": "direct",
+          "question": "¿Cuántos días de vacaciones anuales me corresponden si tengo más de 6 meses en Nubbix?",
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "retrieved": [
+            "hr_policies.md_0",
+            "hr_policies.md_8",
+            "hr_policies.md_3",
+            "it_manual.md_9",
+            "finance_processes.md_1"
+          ]
+        },
+        {
+          "id": "q02",
+          "type": "direct",
+          "question": "¿Qué tipo de comprobante necesito para que me reintegren un gasto?",
+          "expected": [
+            "finance_processes.md_0"
+          ],
+          "retrieved": [
+            "finance_processes.md_0",
+            "finance_processes.md_11",
+            "finance_processes.md_10",
+            "finance_processes.md_2",
+            "hr_policies.md_11"
+          ]
+        },
+        {
+          "id": "q03",
+          "type": "direct",
+          "question": "¿Cada cuántos años se renuevan los equipos de cómputo?",
+          "expected": [
+            "it_manual.md_2"
+          ],
+          "retrieved": [
+            "it_manual.md_2",
+            "it_manual.md_1",
+            "it_manual.md_6",
+            "hr_policies.md_7",
+            "finance_processes.md_10"
+          ]
+        },
+        {
+          "id": "q04",
+          "type": "direct",
+          "question": "¿Cada cuántos días expiran las contraseñas de Google Workspace y qué largo mínimo deben tener?",
+          "expected": [
+            "it_manual.md_4"
+          ],
+          "retrieved": [
+            "it_manual.md_4",
+            "it_manual.md_3",
+            "it_manual.md_9",
+            "it_manual.md_5",
+            "hr_policies.md_3"
+          ]
+        },
+        {
+          "id": "q05",
+          "type": "direct",
+          "question": "¿Qué día se paga el sueldo?",
+          "expected": [
+            "finance_processes.md_4"
+          ],
+          "retrieved": [
+            "finance_processes.md_4",
+            "finance_processes.md_7",
+            "hr_policies.md_9",
+            "finance_processes.md_8",
+            "hr_policies.md_3"
+          ]
+        },
+        {
+          "id": "q06",
+          "type": "direct",
+          "question": "¿Qué tengo que presentar si falto 4 días o más por enfermedad?",
+          "expected": [
+            "hr_policies.md_5",
+            "hr_policies.md_6"
+          ],
+          "retrieved": [
+            "hr_policies.md_4",
+            "hr_policies.md_5",
+            "it_manual.md_3",
+            "finance_processes.md_11",
+            "hr_policies.md_10"
+          ]
+        },
+        {
+          "id": "q07",
+          "type": "direct",
+          "question": "¿Cuál es el SLA de primera respuesta para incidentes técnicos críticos?",
+          "expected": [
+            "it_manual.md_8"
+          ],
+          "retrieved": [
+            "it_manual.md_8",
+            "it_manual.md_7",
+            "it_manual.md_0",
+            "it_manual.md_1",
+            "hr_policies.md_10"
+          ]
+        },
+        {
+          "id": "q08",
+          "type": "direct",
+          "question": "¿Durante cuántos años se archivan los comprobantes fiscales?",
+          "expected": [
+            "finance_processes.md_10"
+          ],
+          "retrieved": [
+            "finance_processes.md_10",
+            "finance_processes.md_9",
+            "it_manual.md_6",
+            "finance_processes.md_5",
+            "finance_processes.md_0"
+          ]
+        },
+        {
+          "id": "q09",
+          "type": "synonym",
+          "question": "¿La empresa me ayuda a pagar el wifi cuando trabajo desde mi casa? ¿Con cuánto?",
+          "expected": [
+            "hr_policies.md_3"
+          ],
+          "retrieved": [
+            "it_manual.md_7",
+            "hr_policies.md_3",
+            "it_manual.md_9",
+            "it_manual.md_6",
+            "it_manual.md_3"
+          ]
+        },
+        {
+          "id": "q10",
+          "type": "synonym",
+          "question": "¿Qué porcentaje de la obra social de mi familia paga Nubbix?",
+          "expected": [
+            "hr_policies.md_10"
+          ],
+          "retrieved": [
+            "hr_policies.md_6",
+            "hr_policies.md_10",
+            "finance_processes.md_11",
+            "hr_policies.md_8",
+            "it_manual.md_9"
+          ]
+        },
+        {
+          "id": "q11",
+          "type": "synonym",
+          "question": "Me olvidé la notebook en un taxi y no la encuentro, ¿a quién le aviso?",
+          "expected": [
+            "it_manual.md_2"
+          ],
+          "retrieved": [
+            "it_manual.md_1",
+            "it_manual.md_3",
+            "hr_policies.md_4",
+            "it_manual.md_2",
+            "it_manual.md_10"
+          ]
+        },
+        {
+          "id": "q12",
+          "type": "synonym",
+          "question": "Estoy en un bar con wifi abierto, ¿puedo entrar a los sistemas de la empresa así nomás?",
+          "expected": [
+            "it_manual.md_6"
+          ],
+          "retrieved": [
+            "it_manual.md_0",
+            "it_manual.md_3",
+            "it_manual.md_5",
+            "hr_policies.md_8",
+            "it_manual.md_7"
+          ]
+        },
+        {
+          "id": "q13",
+          "type": "synonym",
+          "question": "¿Cuándo me pagan el plus por rendimiento?",
+          "expected": [
+            "finance_processes.md_7"
+          ],
+          "retrieved": [
+            "finance_processes.md_8",
+            "finance_processes.md_5",
+            "finance_processes.md_4",
+            "finance_processes.md_2",
+            "finance_processes.md_3"
+          ]
+        },
+        {
+          "id": "q14",
+          "type": "synonym",
+          "question": "Quiero comprar un programa que sale 150 dólares, ¿quién lo tiene que autorizar?",
+          "expected": [
+            "finance_processes.md_2"
+          ],
+          "retrieved": [
+            "finance_processes.md_11",
+            "finance_processes.md_6",
+            "finance_processes.md_2",
+            "hr_policies.md_10",
+            "finance_processes.md_3"
+          ]
+        },
+        {
+          "id": "q15",
+          "type": "synonym",
+          "question": "Si amanezco con fiebre, ¿hasta qué hora tengo para avisar que no voy y por dónde?",
+          "expected": [
+            "hr_policies.md_4",
+            "hr_policies.md_5"
+          ],
+          "retrieved": [
+            "hr_policies.md_5",
+            "it_manual.md_8",
+            "finance_processes.md_11",
+            "hr_policies.md_9",
+            "hr_policies.md_4"
+          ]
+        },
+        {
+          "id": "q16",
+          "type": "cross_doc",
+          "question": "¿Cuánto crédito tengo para capacitación y cómo hago para que me lo reintegren?",
+          "expected": [
+            "hr_policies.md_10",
+            "finance_processes.md_5",
+            "finance_processes.md_6"
+          ],
+          "retrieved": [
+            "finance_processes.md_5",
+            "hr_policies.md_10",
+            "finance_processes.md_11",
+            "finance_processes.md_2",
+            "finance_processes.md_6"
+          ]
+        },
+        {
+          "id": "q17",
+          "type": "cross_doc",
+          "question": "En un viaje de trabajo me robaron la computadora en el aeropuerto: ¿qué pasos sigo y me devuelven lo que gaste por eso?",
+          "expected": [
+            "it_manual.md_2",
+            "it_manual.md_3",
+            "it_manual.md_8",
+            "it_manual.md_9",
+            "finance_processes.md_1"
+          ],
+          "retrieved": [
+            "it_manual.md_2",
+            "it_manual.md_8",
+            "it_manual.md_7",
+            "it_manual.md_3",
+            "finance_processes.md_0"
+          ]
+        },
+        {
+          "id": "q18",
+          "type": "cross_doc",
+          "question": "¿El bono de desempeño cambia si trabajo desde casa? ¿Y cuántos días tengo que ir a la oficina?",
+          "expected": [
+            "finance_processes.md_8",
+            "hr_policies.md_2"
+          ],
+          "retrieved": [
+            "finance_processes.md_7",
+            "hr_policies.md_3",
+            "finance_processes.md_8",
+            "hr_policies.md_7",
+            "hr_policies.md_2"
+          ]
+        },
+        {
+          "id": "q19",
+          "type": "cross_doc",
+          "question": "Si me voy a trabajar 3 semanas desde otro país, ¿qué aprobaciones necesito y qué tengo que usar para conectarme desde el wifi del hotel?",
+          "expected": [
+            "hr_policies.md_4",
+            "it_manual.md_6"
+          ],
+          "retrieved": [
+            "hr_policies.md_3",
+            "it_manual.md_6",
+            "it_manual.md_7",
+            "hr_policies.md_4",
+            "finance_processes.md_11"
+          ]
+        },
+        {
+          "id": "q20",
+          "type": "cross_doc",
+          "question": "Mi certificación sale 800 dólares: ¿cuánto me cubre Nubbix y qué aprobaciones necesito por la diferencia?",
+          "expected": [
+            "hr_policies.md_10",
+            "finance_processes.md_5",
+            "finance_processes.md_6",
+            "finance_processes.md_3"
+          ],
+          "retrieved": [
+            "finance_processes.md_5",
+            "it_manual.md_1",
+            "finance_processes.md_6",
+            "hr_policies.md_10",
+            "hr_policies.md_6"
+          ]
+        },
+        {
+          "id": "q21",
+          "type": "cross_doc",
+          "question": "Necesito contratar un SaaS de USD 3000 para el equipo: ¿qué hace falta para comprarlo y cómo pido después acceso de administrador?",
+          "expected": [
+            "finance_processes.md_3",
+            "it_manual.md_0",
+            "it_manual.md_1"
+          ],
+          "retrieved": [
+            "it_manual.md_1",
+            "finance_processes.md_2",
+            "finance_processes.md_3",
+            "hr_policies.md_10",
+            "it_manual.md_0"
+          ]
+        },
+        {
+          "id": "q22",
+          "type": "distractor",
+          "question": "Me caso en marzo, ¿cuántos días de licencia me dan?",
+          "expected": [
+            "hr_policies.md_1"
+          ],
+          "retrieved": [
+            "hr_policies.md_1",
+            "hr_policies.md_0",
+            "hr_policies.md_4",
+            "finance_processes.md_2",
+            "it_manual.md_3"
+          ]
+        },
+        {
+          "id": "q23",
+          "type": "distractor",
+          "question": "¿Cuántos días de licencia me corresponden si fallece mi padre?",
+          "expected": [
+            "hr_policies.md_1"
+          ],
+          "retrieved": [
+            "hr_policies.md_1",
+            "hr_policies.md_0",
+            "it_manual.md_8",
+            "hr_policies.md_4",
+            "hr_policies.md_9"
+          ]
+        },
+        {
+          "id": "q24",
+          "type": "distractor",
+          "question": "Necesito comprar insumos por USD 1500, ¿qué aprobaciones hacen falta?",
+          "expected": [
+            "finance_processes.md_3"
+          ],
+          "retrieved": [
+            "finance_processes.md_2",
+            "finance_processes.md_6",
+            "finance_processes.md_3",
+            "finance_processes.md_11",
+            "finance_processes.md_5"
+          ]
+        },
+        {
+          "id": "q25",
+          "type": "distractor",
+          "question": "¿En cuánto tiempo resuelven un pedido de acceso de solo lectura?",
+          "expected": [
+            "it_manual.md_0"
+          ],
+          "retrieved": [
+            "it_manual.md_0",
+            "it_manual.md_1",
+            "it_manual.md_7",
+            "it_manual.md_8",
+            "hr_policies.md_5"
+          ]
+        },
+        {
+          "id": "q26",
+          "type": "distractor",
+          "question": "¿De cuánto es el regalo que recibo por mi cumpleaños?",
+          "expected": [
+            "hr_policies.md_7"
+          ],
+          "retrieved": [
+            "hr_policies.md_7",
+            "hr_policies.md_6",
+            "hr_policies.md_3",
+            "finance_processes.md_7",
+            "finance_processes.md_6"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "headers",
+      "embedder": "openai",
+      "mode": "vector",
+      "summary": {
+        "overall": {
+          "n": 26,
+          "precision@1": 0.9615,
+          "recall@1": 0.8333,
+          "hit@1": 0.9615,
+          "precision@3": 0.4231,
+          "recall@3": 0.9872,
+          "hit@3": 1.0,
+          "precision@5": 0.2615,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "mrr": 0.9808
+        },
+        "by_type": {
+          "cross_doc": {
+            "n": 6,
+            "precision@1": 1.0,
+            "recall@1": 0.4444,
+            "hit@1": 1.0,
+            "precision@3": 0.7222,
+            "recall@3": 0.9444,
+            "hit@3": 1.0,
+            "precision@5": 0.4667,
+            "recall@5": 1.0,
+            "hit@5": 1.0,
+            "mrr": 1.0
+          },
+          "direct": {
+            "n": 8,
+            "precision@1": 1.0,
+            "recall@1": 1.0,
+            "hit@1": 1.0,
+            "precision@3": 0.3333,
+            "recall@3": 1.0,
+            "hit@3": 1.0,
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "hit@5": 1.0,
+            "mrr": 1.0
+          },
+          "distractor": {
+            "n": 5,
+            "precision@1": 1.0,
+            "recall@1": 1.0,
+            "hit@1": 1.0,
+            "precision@3": 0.3333,
+            "recall@3": 1.0,
+            "hit@3": 1.0,
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "hit@5": 1.0,
+            "mrr": 1.0
+          },
+          "synonym": {
+            "n": 7,
+            "precision@1": 0.8571,
+            "recall@1": 0.8571,
+            "hit@1": 0.8571,
+            "precision@3": 0.3333,
+            "recall@3": 1.0,
+            "hit@3": 1.0,
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "hit@5": 1.0,
+            "mrr": 0.9286
+          }
+        }
+      },
+      "rows": [
+        {
+          "id": "q01",
+          "type": "direct",
+          "question": "¿Cuántos días de vacaciones anuales me corresponden si tengo más de 6 meses en Nubbix?",
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "retrieved": [
+            "hr_policies.md_0",
+            "hr_policies.md_4",
+            "hr_policies.md_2",
+            "hr_policies.md_3",
+            "hr_policies.md_1"
+          ]
+        },
+        {
+          "id": "q02",
+          "type": "direct",
+          "question": "¿Qué tipo de comprobante necesito para que me reintegren un gasto?",
+          "expected": [
+            "finance_processes.md_0"
+          ],
+          "retrieved": [
+            "finance_processes.md_0",
+            "finance_processes.md_5",
+            "finance_processes.md_3",
+            "finance_processes.md_1",
+            "finance_processes.md_2"
+          ]
+        },
+        {
+          "id": "q03",
+          "type": "direct",
+          "question": "¿Cada cuántos años se renuevan los equipos de cómputo?",
+          "expected": [
+            "it_manual.md_1"
+          ],
+          "retrieved": [
+            "it_manual.md_1",
+            "it_manual.md_5",
+            "it_manual.md_4",
+            "hr_policies.md_3",
+            "it_manual.md_0"
+          ]
+        },
+        {
+          "id": "q04",
+          "type": "direct",
+          "question": "¿Cada cuántos días expiran las contraseñas de Google Workspace y qué largo mínimo deben tener?",
+          "expected": [
+            "it_manual.md_2"
+          ],
+          "retrieved": [
+            "it_manual.md_2",
+            "it_manual.md_3",
+            "it_manual.md_5",
+            "it_manual.md_1",
+            "it_manual.md_0"
+          ]
+        },
+        {
+          "id": "q05",
+          "type": "direct",
+          "question": "¿Qué día se paga el sueldo?",
+          "expected": [
+            "finance_processes.md_2"
+          ],
+          "retrieved": [
+            "finance_processes.md_2",
+            "hr_policies.md_3",
+            "hr_policies.md_4",
+            "finance_processes.md_4",
+            "hr_policies.md_1"
+          ]
+        },
+        {
+          "id": "q06",
+          "type": "direct",
+          "question": "¿Qué tengo que presentar si falto 4 días o más por enfermedad?",
+          "expected": [
+            "hr_policies.md_2"
+          ],
+          "retrieved": [
+            "hr_policies.md_2",
+            "hr_policies.md_0",
+            "hr_policies.md_4",
+            "it_manual.md_4",
+            "it_manual.md_5"
+          ]
+        },
+        {
+          "id": "q07",
+          "type": "direct",
+          "question": "¿Cuál es el SLA de primera respuesta para incidentes técnicos críticos?",
+          "expected": [
+            "it_manual.md_4"
+          ],
+          "retrieved": [
+            "it_manual.md_4",
+            "it_manual.md_0",
+            "it_manual.md_1",
+            "it_manual.md_3",
+            "it_manual.md_2"
+          ]
+        },
+        {
+          "id": "q08",
+          "type": "direct",
+          "question": "¿Durante cuántos años se archivan los comprobantes fiscales?",
+          "expected": [
+            "finance_processes.md_5"
+          ],
+          "retrieved": [
+            "finance_processes.md_5",
+            "finance_processes.md_2",
+            "finance_processes.md_0",
+            "finance_processes.md_1",
+            "finance_processes.md_3"
+          ]
+        },
+        {
+          "id": "q09",
+          "type": "synonym",
+          "question": "¿La empresa me ayuda a pagar el wifi cuando trabajo desde mi casa? ¿Con cuánto?",
+          "expected": [
+            "hr_policies.md_1"
+          ],
+          "retrieved": [
+            "hr_policies.md_1",
+            "hr_policies.md_5",
+            "it_manual.md_4",
+            "finance_processes.md_3",
+            "hr_policies.md_2"
+          ]
+        },
+        {
+          "id": "q10",
+          "type": "synonym",
+          "question": "¿Qué porcentaje de la obra social de mi familia paga Nubbix?",
+          "expected": [
+            "hr_policies.md_5"
+          ],
+          "retrieved": [
+            "hr_policies.md_5",
+            "hr_policies.md_1",
+            "finance_processes.md_0",
+            "hr_policies.md_0",
+            "finance_processes.md_5"
+          ]
+        },
+        {
+          "id": "q11",
+          "type": "synonym",
+          "question": "Me olvidé la notebook en un taxi y no la encuentro, ¿a quién le aviso?",
+          "expected": [
+            "it_manual.md_1"
+          ],
+          "retrieved": [
+            "it_manual.md_4",
+            "it_manual.md_1",
+            "it_manual.md_5",
+            "it_manual.md_3",
+            "hr_policies.md_2"
+          ]
+        },
+        {
+          "id": "q12",
+          "type": "synonym",
+          "question": "Estoy en un bar con wifi abierto, ¿puedo entrar a los sistemas de la empresa así nomás?",
+          "expected": [
+            "it_manual.md_3"
+          ],
+          "retrieved": [
+            "it_manual.md_3",
+            "it_manual.md_0",
+            "it_manual.md_4",
+            "it_manual.md_5",
+            "it_manual.md_1"
+          ]
+        },
+        {
+          "id": "q13",
+          "type": "synonym",
+          "question": "¿Cuándo me pagan el plus por rendimiento?",
+          "expected": [
+            "finance_processes.md_4"
+          ],
+          "retrieved": [
+            "finance_processes.md_4",
+            "finance_processes.md_2",
+            "hr_policies.md_3",
+            "hr_policies.md_5",
+            "hr_policies.md_1"
+          ]
+        },
+        {
+          "id": "q14",
+          "type": "synonym",
+          "question": "Quiero comprar un programa que sale 150 dólares, ¿quién lo tiene que autorizar?",
+          "expected": [
+            "finance_processes.md_1"
+          ],
+          "retrieved": [
+            "finance_processes.md_1",
+            "finance_processes.md_3",
+            "it_manual.md_0",
+            "finance_processes.md_0",
+            "it_manual.md_1"
+          ]
+        },
+        {
+          "id": "q15",
+          "type": "synonym",
+          "question": "Si amanezco con fiebre, ¿hasta qué hora tengo para avisar que no voy y por dónde?",
+          "expected": [
+            "hr_policies.md_2"
+          ],
+          "retrieved": [
+            "hr_policies.md_2",
+            "it_manual.md_4",
+            "hr_policies.md_4",
+            "it_manual.md_5",
+            "it_manual.md_0"
+          ]
+        },
+        {
+          "id": "q16",
+          "type": "cross_doc",
+          "question": "¿Cuánto crédito tengo para capacitación y cómo hago para que me lo reintegren?",
+          "expected": [
+            "hr_policies.md_5",
+            "finance_processes.md_3"
+          ],
+          "retrieved": [
+            "finance_processes.md_3",
+            "finance_processes.md_0",
+            "hr_policies.md_5",
+            "finance_processes.md_4",
+            "finance_processes.md_2"
+          ]
+        },
+        {
+          "id": "q17",
+          "type": "cross_doc",
+          "question": "En un viaje de trabajo me robaron la computadora en el aeropuerto: ¿qué pasos sigo y me devuelven lo que gaste por eso?",
+          "expected": [
+            "it_manual.md_1",
+            "it_manual.md_4",
+            "finance_processes.md_0"
+          ],
+          "retrieved": [
+            "it_manual.md_1",
+            "it_manual.md_4",
+            "it_manual.md_5",
+            "finance_processes.md_0",
+            "it_manual.md_3"
+          ]
+        },
+        {
+          "id": "q18",
+          "type": "cross_doc",
+          "question": "¿El bono de desempeño cambia si trabajo desde casa? ¿Y cuántos días tengo que ir a la oficina?",
+          "expected": [
+            "finance_processes.md_4",
+            "hr_policies.md_1"
+          ],
+          "retrieved": [
+            "finance_processes.md_4",
+            "hr_policies.md_1",
+            "hr_policies.md_4",
+            "hr_policies.md_0",
+            "hr_policies.md_2"
+          ]
+        },
+        {
+          "id": "q19",
+          "type": "cross_doc",
+          "question": "Si me voy a trabajar 3 semanas desde otro país, ¿qué aprobaciones necesito y qué tengo que usar para conectarme desde el wifi del hotel?",
+          "expected": [
+            "hr_policies.md_1",
+            "it_manual.md_3"
+          ],
+          "retrieved": [
+            "hr_policies.md_1",
+            "it_manual.md_3",
+            "it_manual.md_4",
+            "it_manual.md_5",
+            "hr_policies.md_2"
+          ]
+        },
+        {
+          "id": "q20",
+          "type": "cross_doc",
+          "question": "Mi certificación sale 800 dólares: ¿cuánto me cubre Nubbix y qué aprobaciones necesito por la diferencia?",
+          "expected": [
+            "hr_policies.md_5",
+            "finance_processes.md_3",
+            "finance_processes.md_1"
+          ],
+          "retrieved": [
+            "finance_processes.md_1",
+            "hr_policies.md_5",
+            "finance_processes.md_3",
+            "finance_processes.md_5",
+            "it_manual.md_0"
+          ]
+        },
+        {
+          "id": "q21",
+          "type": "cross_doc",
+          "question": "Necesito contratar un SaaS de USD 3000 para el equipo: ¿qué hace falta para comprarlo y cómo pido después acceso de administrador?",
+          "expected": [
+            "finance_processes.md_1",
+            "it_manual.md_0"
+          ],
+          "retrieved": [
+            "finance_processes.md_1",
+            "it_manual.md_0",
+            "finance_processes.md_3",
+            "it_manual.md_1",
+            "it_manual.md_4"
+          ]
+        },
+        {
+          "id": "q22",
+          "type": "distractor",
+          "question": "Me caso en marzo, ¿cuántos días de licencia me dan?",
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "retrieved": [
+            "hr_policies.md_0",
+            "hr_policies.md_2",
+            "hr_policies.md_4",
+            "hr_policies.md_1",
+            "hr_policies.md_3"
+          ]
+        },
+        {
+          "id": "q23",
+          "type": "distractor",
+          "question": "¿Cuántos días de licencia me corresponden si fallece mi padre?",
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "retrieved": [
+            "hr_policies.md_0",
+            "hr_policies.md_2",
+            "hr_policies.md_4",
+            "it_manual.md_5",
+            "hr_policies.md_3"
+          ]
+        },
+        {
+          "id": "q24",
+          "type": "distractor",
+          "question": "Necesito comprar insumos por USD 1500, ¿qué aprobaciones hacen falta?",
+          "expected": [
+            "finance_processes.md_1"
+          ],
+          "retrieved": [
+            "finance_processes.md_1",
+            "finance_processes.md_3",
+            "it_manual.md_0",
+            "finance_processes.md_0",
+            "finance_processes.md_5"
+          ]
+        },
+        {
+          "id": "q25",
+          "type": "distractor",
+          "question": "¿En cuánto tiempo resuelven un pedido de acceso de solo lectura?",
+          "expected": [
+            "it_manual.md_0"
+          ],
+          "retrieved": [
+            "it_manual.md_0",
+            "it_manual.md_4",
+            "it_manual.md_5",
+            "finance_processes.md_1",
+            "it_manual.md_3"
+          ]
+        },
+        {
+          "id": "q26",
+          "type": "distractor",
+          "question": "¿De cuánto es el regalo que recibo por mi cumpleaños?",
+          "expected": [
+            "hr_policies.md_3"
+          ],
+          "retrieved": [
+            "hr_policies.md_3",
+            "finance_processes.md_4",
+            "hr_policies.md_5",
+            "hr_policies.md_0",
+            "finance_processes.md_2"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "headers",
+      "embedder": "openai",
+      "mode": "bm25",
+      "summary": {
+        "overall": {
+          "n": 26,
+          "precision@1": 0.6923,
+          "recall@1": 0.5641,
+          "hit@1": 0.6923,
+          "precision@3": 0.3718,
+          "recall@3": 0.8333,
+          "hit@3": 0.8462,
+          "precision@5": 0.2462,
+          "recall@5": 0.9231,
+          "hit@5": 0.9231,
+          "mrr": 0.7865
+        },
+        "by_type": {
+          "cross_doc": {
+            "n": 6,
+            "precision@1": 1.0,
+            "recall@1": 0.4444,
+            "hit@1": 1.0,
+            "precision@3": 0.7222,
+            "recall@3": 0.9444,
+            "hit@3": 1.0,
+            "precision@5": 0.4667,
+            "recall@5": 1.0,
+            "hit@5": 1.0,
+            "mrr": 1.0
+          },
+          "direct": {
+            "n": 8,
+            "precision@1": 0.875,
+            "recall@1": 0.875,
+            "hit@1": 0.875,
+            "precision@3": 0.3333,
+            "recall@3": 1.0,
+            "hit@3": 1.0,
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "hit@5": 1.0,
+            "mrr": 0.9375
+          },
+          "distractor": {
+            "n": 5,
+            "precision@1": 0.8,
+            "recall@1": 0.8,
+            "hit@1": 0.8,
+            "precision@3": 0.3333,
+            "recall@3": 1.0,
+            "hit@3": 1.0,
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "hit@5": 1.0,
+            "mrr": 0.9
+          },
+          "synonym": {
+            "n": 7,
+            "precision@1": 0.1429,
+            "recall@1": 0.1429,
+            "hit@1": 0.1429,
+            "precision@3": 0.1429,
+            "recall@3": 0.4286,
+            "hit@3": 0.4286,
+            "precision@5": 0.1429,
+            "recall@5": 0.7143,
+            "hit@5": 0.7143,
+            "mrr": 0.35
+          }
+        }
+      },
+      "rows": [
+        {
+          "id": "q01",
+          "type": "direct",
+          "question": "¿Cuántos días de vacaciones anuales me corresponden si tengo más de 6 meses en Nubbix?",
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "retrieved": [
+            "hr_policies.md_0",
+            "it_manual.md_4",
+            "finance_processes.md_3",
+            "hr_policies.md_1",
+            "hr_policies.md_4"
+          ]
+        },
+        {
+          "id": "q02",
+          "type": "direct",
+          "question": "¿Qué tipo de comprobante necesito para que me reintegren un gasto?",
+          "expected": [
+            "finance_processes.md_0"
+          ],
+          "retrieved": [
+            "finance_processes.md_5",
+            "finance_processes.md_0",
+            "finance_processes.md_4",
+            "finance_processes.md_3",
+            "it_manual.md_4"
+          ]
+        },
+        {
+          "id": "q03",
+          "type": "direct",
+          "question": "¿Cada cuántos años se renuevan los equipos de cómputo?",
+          "expected": [
+            "it_manual.md_1"
+          ],
+          "retrieved": [
+            "it_manual.md_1",
+            "finance_processes.md_5",
+            "hr_policies.md_3",
+            "finance_processes.md_4",
+            "it_manual.md_3"
+          ]
+        },
+        {
+          "id": "q04",
+          "type": "direct",
+          "question": "¿Cada cuántos días expiran las contraseñas de Google Workspace y qué largo mínimo deben tener?",
+          "expected": [
+            "it_manual.md_2"
+          ],
+          "retrieved": [
+            "it_manual.md_2",
+            "finance_processes.md_5",
+            "it_manual.md_5",
+            "it_manual.md_3",
+            "hr_policies.md_1"
+          ]
+        },
+        {
+          "id": "q05",
+          "type": "direct",
+          "question": "¿Qué día se paga el sueldo?",
+          "expected": [
+            "finance_processes.md_2"
+          ],
+          "retrieved": [
+            "finance_processes.md_2",
+            "finance_processes.md_4",
+            "finance_processes.md_0",
+            "finance_processes.md_3",
+            "finance_processes.md_5"
+          ]
+        },
+        {
+          "id": "q06",
+          "type": "direct",
+          "question": "¿Qué tengo que presentar si falto 4 días o más por enfermedad?",
+          "expected": [
+            "hr_policies.md_2"
+          ],
+          "retrieved": [
+            "hr_policies.md_2",
+            "finance_processes.md_3",
+            "finance_processes.md_4",
+            "finance_processes.md_5",
+            "hr_policies.md_0"
+          ]
+        },
+        {
+          "id": "q07",
+          "type": "direct",
+          "question": "¿Cuál es el SLA de primera respuesta para incidentes técnicos críticos?",
+          "expected": [
+            "it_manual.md_4"
+          ],
+          "retrieved": [
+            "it_manual.md_4",
+            "finance_processes.md_3",
+            "it_manual.md_0",
+            "hr_policies.md_1",
+            "hr_policies.md_3"
+          ]
+        },
+        {
+          "id": "q08",
+          "type": "direct",
+          "question": "¿Durante cuántos años se archivan los comprobantes fiscales?",
+          "expected": [
+            "finance_processes.md_5"
+          ],
+          "retrieved": [
+            "finance_processes.md_5",
+            "finance_processes.md_4",
+            "finance_processes.md_0",
+            "hr_policies.md_3",
+            "it_manual.md_4"
+          ]
+        },
+        {
+          "id": "q09",
+          "type": "synonym",
+          "question": "¿La empresa me ayuda a pagar el wifi cuando trabajo desde mi casa? ¿Con cuánto?",
+          "expected": [
+            "hr_policies.md_1"
+          ],
+          "retrieved": [
+            "it_manual.md_1",
+            "hr_policies.md_3",
+            "it_manual.md_4",
+            "it_manual.md_5",
+            "it_manual.md_0"
+          ]
+        },
+        {
+          "id": "q10",
+          "type": "synonym",
+          "question": "¿Qué porcentaje de la obra social de mi familia paga Nubbix?",
+          "expected": [
+            "hr_policies.md_5"
+          ],
+          "retrieved": [
+            "hr_policies.md_5",
+            "finance_processes.md_2",
+            "finance_processes.md_5",
+            "finance_processes.md_0",
+            "finance_processes.md_3"
+          ]
+        },
+        {
+          "id": "q11",
+          "type": "synonym",
+          "question": "Me olvidé la notebook en un taxi y no la encuentro, ¿a quién le aviso?",
+          "expected": [
+            "it_manual.md_1"
+          ],
+          "retrieved": [
+            "hr_policies.md_2",
+            "it_manual.md_1",
+            "finance_processes.md_3",
+            "hr_policies.md_3",
+            "finance_processes.md_5"
+          ]
+        },
+        {
+          "id": "q12",
+          "type": "synonym",
+          "question": "Estoy en un bar con wifi abierto, ¿puedo entrar a los sistemas de la empresa así nomás?",
+          "expected": [
+            "it_manual.md_3"
+          ],
+          "retrieved": [
+            "hr_policies.md_3",
+            "it_manual.md_0",
+            "finance_processes.md_0",
+            "finance_processes.md_5",
+            "it_manual.md_4"
+          ]
+        },
+        {
+          "id": "q13",
+          "type": "synonym",
+          "question": "¿Cuándo me pagan el plus por rendimiento?",
+          "expected": [
+            "finance_processes.md_4"
+          ],
+          "retrieved": [
+            "finance_processes.md_2",
+            "it_manual.md_5",
+            "finance_processes.md_0",
+            "finance_processes.md_4",
+            "hr_policies.md_4"
+          ]
+        },
+        {
+          "id": "q14",
+          "type": "synonym",
+          "question": "Quiero comprar un programa que sale 150 dólares, ¿quién lo tiene que autorizar?",
+          "expected": [
+            "finance_processes.md_1"
+          ],
+          "retrieved": [
+            "finance_processes.md_3",
+            "finance_processes.md_5",
+            "finance_processes.md_4",
+            "hr_policies.md_4",
+            "finance_processes.md_1"
+          ]
+        },
+        {
+          "id": "q15",
+          "type": "synonym",
+          "question": "Si amanezco con fiebre, ¿hasta qué hora tengo para avisar que no voy y por dónde?",
+          "expected": [
+            "hr_policies.md_2"
+          ],
+          "retrieved": [
+            "finance_processes.md_3",
+            "hr_policies.md_2",
+            "finance_processes.md_4",
+            "finance_processes.md_5",
+            "hr_policies.md_4"
+          ]
+        },
+        {
+          "id": "q16",
+          "type": "cross_doc",
+          "question": "¿Cuánto crédito tengo para capacitación y cómo hago para que me lo reintegren?",
+          "expected": [
+            "hr_policies.md_5",
+            "finance_processes.md_3"
+          ],
+          "retrieved": [
+            "finance_processes.md_3",
+            "hr_policies.md_5",
+            "hr_policies.md_4",
+            "finance_processes.md_5",
+            "finance_processes.md_4"
+          ]
+        },
+        {
+          "id": "q17",
+          "type": "cross_doc",
+          "question": "En un viaje de trabajo me robaron la computadora en el aeropuerto: ¿qué pasos sigo y me devuelven lo que gaste por eso?",
+          "expected": [
+            "it_manual.md_1",
+            "it_manual.md_4",
+            "finance_processes.md_0"
+          ],
+          "retrieved": [
+            "it_manual.md_1",
+            "finance_processes.md_0",
+            "it_manual.md_4",
+            "finance_processes.md_4",
+            "finance_processes.md_5"
+          ]
+        },
+        {
+          "id": "q18",
+          "type": "cross_doc",
+          "question": "¿El bono de desempeño cambia si trabajo desde casa? ¿Y cuántos días tengo que ir a la oficina?",
+          "expected": [
+            "finance_processes.md_4",
+            "hr_policies.md_1"
+          ],
+          "retrieved": [
+            "finance_processes.md_4",
+            "hr_policies.md_1",
+            "it_manual.md_1",
+            "finance_processes.md_3",
+            "hr_policies.md_3"
+          ]
+        },
+        {
+          "id": "q19",
+          "type": "cross_doc",
+          "question": "Si me voy a trabajar 3 semanas desde otro país, ¿qué aprobaciones necesito y qué tengo que usar para conectarme desde el wifi del hotel?",
+          "expected": [
+            "hr_policies.md_1",
+            "it_manual.md_3"
+          ],
+          "retrieved": [
+            "hr_policies.md_1",
+            "finance_processes.md_3",
+            "it_manual.md_3",
+            "finance_processes.md_4",
+            "finance_processes.md_5"
+          ]
+        },
+        {
+          "id": "q20",
+          "type": "cross_doc",
+          "question": "Mi certificación sale 800 dólares: ¿cuánto me cubre Nubbix y qué aprobaciones necesito por la diferencia?",
+          "expected": [
+            "hr_policies.md_5",
+            "finance_processes.md_3",
+            "finance_processes.md_1"
+          ],
+          "retrieved": [
+            "finance_processes.md_3",
+            "finance_processes.md_5",
+            "hr_policies.md_5",
+            "finance_processes.md_4",
+            "finance_processes.md_1"
+          ]
+        },
+        {
+          "id": "q21",
+          "type": "cross_doc",
+          "question": "Necesito contratar un SaaS de USD 3000 para el equipo: ¿qué hace falta para comprarlo y cómo pido después acceso de administrador?",
+          "expected": [
+            "finance_processes.md_1",
+            "it_manual.md_0"
+          ],
+          "retrieved": [
+            "finance_processes.md_1",
+            "it_manual.md_0",
+            "finance_processes.md_3",
+            "finance_processes.md_0",
+            "finance_processes.md_5"
+          ]
+        },
+        {
+          "id": "q22",
+          "type": "distractor",
+          "question": "Me caso en marzo, ¿cuántos días de licencia me dan?",
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "retrieved": [
+            "it_manual.md_1",
+            "hr_policies.md_0",
+            "hr_policies.md_2",
+            "finance_processes.md_1",
+            "hr_policies.md_1"
+          ]
+        },
+        {
+          "id": "q23",
+          "type": "distractor",
+          "question": "¿Cuántos días de licencia me corresponden si fallece mi padre?",
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "retrieved": [
+            "hr_policies.md_0",
+            "it_manual.md_4",
+            "hr_policies.md_4",
+            "hr_policies.md_2",
+            "finance_processes.md_1"
+          ]
+        },
+        {
+          "id": "q24",
+          "type": "distractor",
+          "question": "Necesito comprar insumos por USD 1500, ¿qué aprobaciones hacen falta?",
+          "expected": [
+            "finance_processes.md_1"
+          ],
+          "retrieved": [
+            "finance_processes.md_1",
+            "finance_processes.md_3",
+            "finance_processes.md_5",
+            "hr_policies.md_1",
+            "finance_processes.md_4"
+          ]
+        },
+        {
+          "id": "q25",
+          "type": "distractor",
+          "question": "¿En cuánto tiempo resuelven un pedido de acceso de solo lectura?",
+          "expected": [
+            "it_manual.md_0"
+          ],
+          "retrieved": [
+            "it_manual.md_0",
+            "it_manual.md_4",
+            "it_manual.md_5",
+            "hr_policies.md_3",
+            "hr_policies.md_1"
+          ]
+        },
+        {
+          "id": "q26",
+          "type": "distractor",
+          "question": "¿De cuánto es el regalo que recibo por mi cumpleaños?",
+          "expected": [
+            "hr_policies.md_3"
+          ],
+          "retrieved": [
+            "hr_policies.md_3",
+            "hr_policies.md_1",
+            "finance_processes.md_2",
+            "finance_processes.md_4",
+            "finance_processes.md_5"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "headers",
+      "embedder": "openai",
+      "mode": "hybrid",
+      "summary": {
+        "overall": {
+          "n": 26,
+          "precision@1": 0.8462,
+          "recall@1": 0.7179,
+          "hit@1": 0.8462,
+          "precision@3": 0.4359,
+          "recall@3": 1.0,
+          "hit@3": 1.0,
+          "precision@5": 0.2615,
+          "recall@5": 1.0,
+          "hit@5": 1.0,
+          "mrr": 0.9167
+        },
+        "by_type": {
+          "cross_doc": {
+            "n": 6,
+            "precision@1": 1.0,
+            "recall@1": 0.4444,
+            "hit@1": 1.0,
+            "precision@3": 0.7778,
+            "recall@3": 1.0,
+            "hit@3": 1.0,
+            "precision@5": 0.4667,
+            "recall@5": 1.0,
+            "hit@5": 1.0,
+            "mrr": 1.0
+          },
+          "direct": {
+            "n": 8,
+            "precision@1": 1.0,
+            "recall@1": 1.0,
+            "hit@1": 1.0,
+            "precision@3": 0.3333,
+            "recall@3": 1.0,
+            "hit@3": 1.0,
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "hit@5": 1.0,
+            "mrr": 1.0
+          },
+          "distractor": {
+            "n": 5,
+            "precision@1": 1.0,
+            "recall@1": 1.0,
+            "hit@1": 1.0,
+            "precision@3": 0.3333,
+            "recall@3": 1.0,
+            "hit@3": 1.0,
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "hit@5": 1.0,
+            "mrr": 1.0
+          },
+          "synonym": {
+            "n": 7,
+            "precision@1": 0.4286,
+            "recall@1": 0.4286,
+            "hit@1": 0.4286,
+            "precision@3": 0.3333,
+            "recall@3": 1.0,
+            "hit@3": 1.0,
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "hit@5": 1.0,
+            "mrr": 0.6905
+          }
+        }
+      },
+      "rows": [
+        {
+          "id": "q01",
+          "type": "direct",
+          "question": "¿Cuántos días de vacaciones anuales me corresponden si tengo más de 6 meses en Nubbix?",
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "retrieved": [
+            "hr_policies.md_0",
+            "hr_policies.md_4",
+            "hr_policies.md_1",
+            "hr_policies.md_2",
+            "it_manual.md_4"
+          ]
+        },
+        {
+          "id": "q02",
+          "type": "direct",
+          "question": "¿Qué tipo de comprobante necesito para que me reintegren un gasto?",
+          "expected": [
+            "finance_processes.md_0"
+          ],
+          "retrieved": [
+            "finance_processes.md_0",
+            "finance_processes.md_5",
+            "finance_processes.md_3",
+            "finance_processes.md_4",
+            "finance_processes.md_1"
+          ]
+        },
+        {
+          "id": "q03",
+          "type": "direct",
+          "question": "¿Cada cuántos años se renuevan los equipos de cómputo?",
+          "expected": [
+            "it_manual.md_1"
+          ],
+          "retrieved": [
+            "it_manual.md_1",
+            "hr_policies.md_3",
+            "it_manual.md_4",
+            "it_manual.md_3",
+            "finance_processes.md_4"
+          ]
+        },
+        {
+          "id": "q04",
+          "type": "direct",
+          "question": "¿Cada cuántos días expiran las contraseñas de Google Workspace y qué largo mínimo deben tener?",
+          "expected": [
+            "it_manual.md_2"
+          ],
+          "retrieved": [
+            "it_manual.md_2",
+            "it_manual.md_3",
+            "it_manual.md_5",
+            "finance_processes.md_5",
+            "hr_policies.md_2"
+          ]
+        },
+        {
+          "id": "q05",
+          "type": "direct",
+          "question": "¿Qué día se paga el sueldo?",
+          "expected": [
+            "finance_processes.md_2"
+          ],
+          "retrieved": [
+            "finance_processes.md_2",
+            "finance_processes.md_4",
+            "hr_policies.md_3",
+            "hr_policies.md_4",
+            "finance_processes.md_0"
+          ]
+        },
+        {
+          "id": "q06",
+          "type": "direct",
+          "question": "¿Qué tengo que presentar si falto 4 días o más por enfermedad?",
+          "expected": [
+            "hr_policies.md_2"
+          ],
+          "retrieved": [
+            "hr_policies.md_2",
+            "hr_policies.md_0",
+            "hr_policies.md_4",
+            "finance_processes.md_3",
+            "it_manual.md_4"
+          ]
+        },
+        {
+          "id": "q07",
+          "type": "direct",
+          "question": "¿Cuál es el SLA de primera respuesta para incidentes técnicos críticos?",
+          "expected": [
+            "it_manual.md_4"
+          ],
+          "retrieved": [
+            "it_manual.md_4",
+            "it_manual.md_0",
+            "finance_processes.md_3",
+            "it_manual.md_3",
+            "hr_policies.md_1"
+          ]
+        },
+        {
+          "id": "q08",
+          "type": "direct",
+          "question": "¿Durante cuántos años se archivan los comprobantes fiscales?",
+          "expected": [
+            "finance_processes.md_5"
+          ],
+          "retrieved": [
+            "finance_processes.md_5",
+            "finance_processes.md_0",
+            "finance_processes.md_4",
+            "finance_processes.md_2",
+            "finance_processes.md_3"
+          ]
+        },
+        {
+          "id": "q09",
+          "type": "synonym",
+          "question": "¿La empresa me ayuda a pagar el wifi cuando trabajo desde mi casa? ¿Con cuánto?",
+          "expected": [
+            "hr_policies.md_1"
+          ],
+          "retrieved": [
+            "it_manual.md_4",
+            "hr_policies.md_1",
+            "it_manual.md_1",
+            "hr_policies.md_3",
+            "finance_processes.md_2"
+          ]
+        },
+        {
+          "id": "q10",
+          "type": "synonym",
+          "question": "¿Qué porcentaje de la obra social de mi familia paga Nubbix?",
+          "expected": [
+            "hr_policies.md_5"
+          ],
+          "retrieved": [
+            "hr_policies.md_5",
+            "finance_processes.md_0",
+            "finance_processes.md_2",
+            "finance_processes.md_5",
+            "hr_policies.md_0"
+          ]
+        },
+        {
+          "id": "q11",
+          "type": "synonym",
+          "question": "Me olvidé la notebook en un taxi y no la encuentro, ¿a quién le aviso?",
+          "expected": [
+            "it_manual.md_1"
+          ],
+          "retrieved": [
+            "it_manual.md_1",
+            "hr_policies.md_2",
+            "it_manual.md_5",
+            "it_manual.md_3",
+            "finance_processes.md_3"
+          ]
+        },
+        {
+          "id": "q12",
+          "type": "synonym",
+          "question": "Estoy en un bar con wifi abierto, ¿puedo entrar a los sistemas de la empresa así nomás?",
+          "expected": [
+            "it_manual.md_3"
+          ],
+          "retrieved": [
+            "it_manual.md_0",
+            "it_manual.md_4",
+            "it_manual.md_3",
+            "hr_policies.md_3",
+            "it_manual.md_1"
+          ]
+        },
+        {
+          "id": "q13",
+          "type": "synonym",
+          "question": "¿Cuándo me pagan el plus por rendimiento?",
+          "expected": [
+            "finance_processes.md_4"
+          ],
+          "retrieved": [
+            "finance_processes.md_2",
+            "finance_processes.md_4",
+            "finance_processes.md_0",
+            "hr_policies.md_1",
+            "hr_policies.md_2"
+          ]
+        },
+        {
+          "id": "q14",
+          "type": "synonym",
+          "question": "Quiero comprar un programa que sale 150 dólares, ¿quién lo tiene que autorizar?",
+          "expected": [
+            "finance_processes.md_1"
+          ],
+          "retrieved": [
+            "finance_processes.md_3",
+            "finance_processes.md_1",
+            "finance_processes.md_5",
+            "it_manual.md_1",
+            "it_manual.md_3"
+          ]
+        },
+        {
+          "id": "q15",
+          "type": "synonym",
+          "question": "Si amanezco con fiebre, ¿hasta qué hora tengo para avisar que no voy y por dónde?",
+          "expected": [
+            "hr_policies.md_2"
+          ],
+          "retrieved": [
+            "hr_policies.md_2",
+            "hr_policies.md_4",
+            "it_manual.md_4",
+            "it_manual.md_5",
+            "it_manual.md_0"
+          ]
+        },
+        {
+          "id": "q16",
+          "type": "cross_doc",
+          "question": "¿Cuánto crédito tengo para capacitación y cómo hago para que me lo reintegren?",
+          "expected": [
+            "hr_policies.md_5",
+            "finance_processes.md_3"
+          ],
+          "retrieved": [
+            "finance_processes.md_3",
+            "hr_policies.md_5",
+            "finance_processes.md_0",
+            "finance_processes.md_4",
+            "finance_processes.md_5"
+          ]
+        },
+        {
+          "id": "q17",
+          "type": "cross_doc",
+          "question": "En un viaje de trabajo me robaron la computadora en el aeropuerto: ¿qué pasos sigo y me devuelven lo que gaste por eso?",
+          "expected": [
+            "it_manual.md_1",
+            "it_manual.md_4",
+            "finance_processes.md_0"
+          ],
+          "retrieved": [
+            "it_manual.md_1",
+            "it_manual.md_4",
+            "finance_processes.md_0",
+            "it_manual.md_3",
+            "finance_processes.md_5"
+          ]
+        },
+        {
+          "id": "q18",
+          "type": "cross_doc",
+          "question": "¿El bono de desempeño cambia si trabajo desde casa? ¿Y cuántos días tengo que ir a la oficina?",
+          "expected": [
+            "finance_processes.md_4",
+            "hr_policies.md_1"
+          ],
+          "retrieved": [
+            "finance_processes.md_4",
+            "hr_policies.md_1",
+            "hr_policies.md_3",
+            "hr_policies.md_4",
+            "it_manual.md_1"
+          ]
+        },
+        {
+          "id": "q19",
+          "type": "cross_doc",
+          "question": "Si me voy a trabajar 3 semanas desde otro país, ¿qué aprobaciones necesito y qué tengo que usar para conectarme desde el wifi del hotel?",
+          "expected": [
+            "hr_policies.md_1",
+            "it_manual.md_3"
+          ],
+          "retrieved": [
+            "hr_policies.md_1",
+            "it_manual.md_3",
+            "it_manual.md_4",
+            "hr_policies.md_4",
+            "finance_processes.md_3"
+          ]
+        },
+        {
+          "id": "q20",
+          "type": "cross_doc",
+          "question": "Mi certificación sale 800 dólares: ¿cuánto me cubre Nubbix y qué aprobaciones necesito por la diferencia?",
+          "expected": [
+            "hr_policies.md_5",
+            "finance_processes.md_3",
+            "finance_processes.md_1"
+          ],
+          "retrieved": [
+            "finance_processes.md_3",
+            "hr_policies.md_5",
+            "finance_processes.md_1",
+            "finance_processes.md_5",
+            "it_manual.md_0"
+          ]
+        },
+        {
+          "id": "q21",
+          "type": "cross_doc",
+          "question": "Necesito contratar un SaaS de USD 3000 para el equipo: ¿qué hace falta para comprarlo y cómo pido después acceso de administrador?",
+          "expected": [
+            "finance_processes.md_1",
+            "it_manual.md_0"
+          ],
+          "retrieved": [
+            "finance_processes.md_1",
+            "it_manual.md_0",
+            "finance_processes.md_3",
+            "it_manual.md_4",
+            "hr_policies.md_5"
+          ]
+        },
+        {
+          "id": "q22",
+          "type": "distractor",
+          "question": "Me caso en marzo, ¿cuántos días de licencia me dan?",
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "retrieved": [
+            "hr_policies.md_0",
+            "hr_policies.md_2",
+            "hr_policies.md_1",
+            "hr_policies.md_4",
+            "it_manual.md_1"
+          ]
+        },
+        {
+          "id": "q23",
+          "type": "distractor",
+          "question": "¿Cuántos días de licencia me corresponden si fallece mi padre?",
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "retrieved": [
+            "hr_policies.md_0",
+            "hr_policies.md_2",
+            "hr_policies.md_4",
+            "it_manual.md_4",
+            "hr_policies.md_1"
+          ]
+        },
+        {
+          "id": "q24",
+          "type": "distractor",
+          "question": "Necesito comprar insumos por USD 1500, ¿qué aprobaciones hacen falta?",
+          "expected": [
+            "finance_processes.md_1"
+          ],
+          "retrieved": [
+            "finance_processes.md_1",
+            "finance_processes.md_3",
+            "finance_processes.md_5",
+            "it_manual.md_0",
+            "hr_policies.md_1"
+          ]
+        },
+        {
+          "id": "q25",
+          "type": "distractor",
+          "question": "¿En cuánto tiempo resuelven un pedido de acceso de solo lectura?",
+          "expected": [
+            "it_manual.md_0"
+          ],
+          "retrieved": [
+            "it_manual.md_0",
+            "it_manual.md_4",
+            "it_manual.md_5",
+            "it_manual.md_3",
+            "it_manual.md_1"
+          ]
+        },
+        {
+          "id": "q26",
+          "type": "distractor",
+          "question": "¿De cuánto es el regalo que recibo por mi cumpleaños?",
+          "expected": [
+            "hr_policies.md_3"
+          ],
+          "retrieved": [
+            "hr_policies.md_3",
+            "finance_processes.md_4",
+            "finance_processes.md_2",
+            "hr_policies.md_1",
+            "finance_processes.md_3"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "fixed",
+      "embedder": "openai",
+      "mode": "vector",
+      "summary": {
+        "overall": {
+          "n": 26,
+          "precision@1": 0.8077,
+          "recall@1": 0.6487,
+          "hit@1": 0.8077,
+          "precision@3": 0.3974,
+          "recall@3": 0.8679,
+          "hit@3": 0.9231,
+          "precision@5": 0.2615,
+          "recall@5": 0.9077,
+          "hit@5": 0.9231,
+          "mrr": 0.859
+        },
+        "by_type": {
+          "cross_doc": {
+            "n": 6,
+            "precision@1": 0.8333,
+            "recall@1": 0.3111,
+            "hit@1": 0.8333,
+            "precision@3": 0.6111,
+            "recall@3": 0.6778,
+            "hit@3": 0.8333,
+            "precision@5": 0.4333,
+            "recall@5": 0.7667,
+            "hit@5": 0.8333,
+            "mrr": 0.8333
+          },
+          "direct": {
+            "n": 8,
+            "precision@1": 1.0,
+            "recall@1": 0.9375,
+            "hit@1": 1.0,
+            "precision@3": 0.3333,
+            "recall@3": 0.9375,
+            "hit@3": 1.0,
+            "precision@5": 0.225,
+            "recall@5": 1.0,
+            "hit@5": 1.0,
+            "mrr": 1.0
+          },
+          "distractor": {
+            "n": 5,
+            "precision@1": 1.0,
+            "recall@1": 1.0,
+            "hit@1": 1.0,
+            "precision@3": 0.3333,
+            "recall@3": 1.0,
+            "hit@3": 1.0,
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "hit@5": 1.0,
+            "mrr": 1.0
+          },
+          "synonym": {
+            "n": 7,
+            "precision@1": 0.4286,
+            "recall@1": 0.3571,
+            "hit@1": 0.4286,
+            "precision@3": 0.3333,
+            "recall@3": 0.8571,
+            "hit@3": 0.8571,
+            "precision@5": 0.2,
+            "recall@5": 0.8571,
+            "hit@5": 0.8571,
+            "mrr": 0.619
+          }
+        }
+      },
+      "rows": [
+        {
+          "id": "q01",
+          "type": "direct",
+          "question": "¿Cuántos días de vacaciones anuales me corresponden si tengo más de 6 meses en Nubbix?",
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "retrieved": [
+            "hr_policies.md_0",
+            "hr_policies.md_2",
+            "hr_policies.md_8",
+            "hr_policies.md_6",
+            "finance_processes.md_0"
+          ]
+        },
+        {
+          "id": "q02",
+          "type": "direct",
+          "question": "¿Qué tipo de comprobante necesito para que me reintegren un gasto?",
+          "expected": [
+            "finance_processes.md_0"
+          ],
+          "retrieved": [
+            "finance_processes.md_0",
+            "finance_processes.md_10",
+            "finance_processes.md_2",
+            "finance_processes.md_6",
+            "finance_processes.md_11"
+          ]
+        },
+        {
+          "id": "q03",
+          "type": "direct",
+          "question": "¿Cada cuántos años se renuevan los equipos de cómputo?",
+          "expected": [
+            "it_manual.md_2"
+          ],
+          "retrieved": [
+            "it_manual.md_2",
+            "it_manual.md_1",
+            "it_manual.md_10",
+            "it_manual.md_6",
+            "hr_policies.md_10"
+          ]
+        },
+        {
+          "id": "q04",
+          "type": "direct",
+          "question": "¿Cada cuántos días expiran las contraseñas de Google Workspace y qué largo mínimo deben tener?",
+          "expected": [
+            "it_manual.md_4"
+          ],
+          "retrieved": [
+            "it_manual.md_4",
+            "it_manual.md_5",
+            "it_manual.md_3",
+            "it_manual.md_6",
+            "it_manual.md_10"
+          ]
+        },
+        {
+          "id": "q05",
+          "type": "direct",
+          "question": "¿Qué día se paga el sueldo?",
+          "expected": [
+            "finance_processes.md_4"
+          ],
+          "retrieved": [
+            "finance_processes.md_4",
+            "hr_policies.md_7",
+            "finance_processes.md_8",
+            "finance_processes.md_3",
+            "finance_processes.md_5"
+          ]
+        },
+        {
+          "id": "q06",
+          "type": "direct",
+          "question": "¿Qué tengo que presentar si falto 4 días o más por enfermedad?",
+          "expected": [
+            "hr_policies.md_5",
+            "hr_policies.md_6"
+          ],
+          "retrieved": [
+            "hr_policies.md_5",
+            "hr_policies.md_4",
+            "hr_policies.md_10",
+            "hr_policies.md_6",
+            "hr_policies.md_1"
+          ]
+        },
+        {
+          "id": "q07",
+          "type": "direct",
+          "question": "¿Cuál es el SLA de primera respuesta para incidentes técnicos críticos?",
+          "expected": [
+            "it_manual.md_8"
+          ],
+          "retrieved": [
+            "it_manual.md_8",
+            "it_manual.md_7",
+            "it_manual.md_0",
+            "it_manual.md_2",
+            "it_manual.md_5"
+          ]
+        },
+        {
+          "id": "q08",
+          "type": "direct",
+          "question": "¿Durante cuántos años se archivan los comprobantes fiscales?",
+          "expected": [
+            "finance_processes.md_10"
+          ],
+          "retrieved": [
+            "finance_processes.md_10",
+            "finance_processes.md_9",
+            "finance_processes.md_2",
+            "finance_processes.md_11",
+            "finance_processes.md_1"
+          ]
+        },
+        {
+          "id": "q09",
+          "type": "synonym",
+          "question": "¿La empresa me ayuda a pagar el wifi cuando trabajo desde mi casa? ¿Con cuánto?",
+          "expected": [
+            "hr_policies.md_3"
+          ],
+          "retrieved": [
+            "hr_policies.md_3",
+            "it_manual.md_6",
+            "hr_policies.md_10",
+            "hr_policies.md_2",
+            "hr_policies.md_7"
+          ]
+        },
+        {
+          "id": "q10",
+          "type": "synonym",
+          "question": "¿Qué porcentaje de la obra social de mi familia paga Nubbix?",
+          "expected": [
+            "hr_policies.md_10"
+          ],
+          "retrieved": [
+            "hr_policies.md_0",
+            "finance_processes.md_0",
+            "hr_policies.md_6",
+            "hr_policies.md_2",
+            "finance_processes.md_1"
+          ]
+        },
+        {
+          "id": "q11",
+          "type": "synonym",
+          "question": "Me olvidé la notebook en un taxi y no la encuentro, ¿a quién le aviso?",
+          "expected": [
+            "it_manual.md_2"
+          ],
+          "retrieved": [
+            "it_manual.md_3",
+            "it_manual.md_10",
+            "it_manual.md_2",
+            "it_manual.md_7",
+            "hr_policies.md_5"
+          ]
+        },
+        {
+          "id": "q12",
+          "type": "synonym",
+          "question": "Estoy en un bar con wifi abierto, ¿puedo entrar a los sistemas de la empresa así nomás?",
+          "expected": [
+            "it_manual.md_6"
+          ],
+          "retrieved": [
+            "it_manual.md_6",
+            "it_manual.md_0",
+            "it_manual.md_7",
+            "it_manual.md_1",
+            "it_manual.md_10"
+          ]
+        },
+        {
+          "id": "q13",
+          "type": "synonym",
+          "question": "¿Cuándo me pagan el plus por rendimiento?",
+          "expected": [
+            "finance_processes.md_7"
+          ],
+          "retrieved": [
+            "finance_processes.md_8",
+            "finance_processes.md_7",
+            "hr_policies.md_7",
+            "hr_policies.md_10",
+            "finance_processes.md_9"
+          ]
+        },
+        {
+          "id": "q14",
+          "type": "synonym",
+          "question": "Quiero comprar un programa que sale 150 dólares, ¿quién lo tiene que autorizar?",
+          "expected": [
+            "finance_processes.md_2"
+          ],
+          "retrieved": [
+            "finance_processes.md_3",
+            "finance_processes.md_2",
+            "finance_processes.md_6",
+            "hr_policies.md_11",
+            "finance_processes.md_11"
+          ]
+        },
+        {
+          "id": "q15",
+          "type": "synonym",
+          "question": "Si amanezco con fiebre, ¿hasta qué hora tengo para avisar que no voy y por dónde?",
+          "expected": [
+            "hr_policies.md_4",
+            "hr_policies.md_5"
+          ],
+          "retrieved": [
+            "hr_policies.md_5",
+            "hr_policies.md_4",
+            "it_manual.md_10",
+            "it_manual.md_8",
+            "hr_policies.md_10"
+          ]
+        },
+        {
+          "id": "q16",
+          "type": "cross_doc",
+          "question": "¿Cuánto crédito tengo para capacitación y cómo hago para que me lo reintegren?",
+          "expected": [
+            "hr_policies.md_10",
+            "finance_processes.md_5",
+            "finance_processes.md_6"
+          ],
+          "retrieved": [
+            "finance_processes.md_5",
+            "finance_processes.md_6",
+            "hr_policies.md_10",
+            "finance_processes.md_7",
+            "finance_processes.md_2"
+          ]
+        },
+        {
+          "id": "q17",
+          "type": "cross_doc",
+          "question": "En un viaje de trabajo me robaron la computadora en el aeropuerto: ¿qué pasos sigo y me devuelven lo que gaste por eso?",
+          "expected": [
+            "it_manual.md_2",
+            "it_manual.md_3",
+            "it_manual.md_8",
+            "it_manual.md_9",
+            "finance_processes.md_1"
+          ],
+          "retrieved": [
+            "it_manual.md_3",
+            "it_manual.md_10",
+            "it_manual.md_8",
+            "it_manual.md_2",
+            "it_manual.md_7"
+          ]
+        },
+        {
+          "id": "q18",
+          "type": "cross_doc",
+          "question": "¿El bono de desempeño cambia si trabajo desde casa? ¿Y cuántos días tengo que ir a la oficina?",
+          "expected": [
+            "finance_processes.md_8",
+            "hr_policies.md_2"
+          ],
+          "retrieved": [
+            "finance_processes.md_8",
+            "hr_policies.md_2",
+            "hr_policies.md_3",
+            "finance_processes.md_7",
+            "hr_policies.md_9"
+          ]
+        },
+        {
+          "id": "q19",
+          "type": "cross_doc",
+          "question": "Si me voy a trabajar 3 semanas desde otro país, ¿qué aprobaciones necesito y qué tengo que usar para conectarme desde el wifi del hotel?",
+          "expected": [
+            "hr_policies.md_4",
+            "it_manual.md_6"
+          ],
+          "retrieved": [
+            "it_manual.md_6",
+            "hr_policies.md_3",
+            "hr_policies.md_4",
+            "hr_policies.md_5",
+            "it_manual.md_10"
+          ]
+        },
+        {
+          "id": "q20",
+          "type": "cross_doc",
+          "question": "Mi certificación sale 800 dólares: ¿cuánto me cubre Nubbix y qué aprobaciones necesito por la diferencia?",
+          "expected": [
+            "hr_policies.md_10",
+            "finance_processes.md_5",
+            "finance_processes.md_6",
+            "finance_processes.md_3"
+          ],
+          "retrieved": [
+            "finance_processes.md_0",
+            "hr_policies.md_2",
+            "hr_policies.md_6",
+            "hr_policies.md_0",
+            "finance_processes.md_9"
+          ]
+        },
+        {
+          "id": "q21",
+          "type": "cross_doc",
+          "question": "Necesito contratar un SaaS de USD 3000 para el equipo: ¿qué hace falta para comprarlo y cómo pido después acceso de administrador?",
+          "expected": [
+            "finance_processes.md_3",
+            "it_manual.md_0",
+            "it_manual.md_1"
+          ],
+          "retrieved": [
+            "finance_processes.md_3",
+            "it_manual.md_0",
+            "finance_processes.md_2",
+            "hr_policies.md_10",
+            "it_manual.md_1"
+          ]
+        },
+        {
+          "id": "q22",
+          "type": "distractor",
+          "question": "Me caso en marzo, ¿cuántos días de licencia me dan?",
+          "expected": [
+            "hr_policies.md_1"
+          ],
+          "retrieved": [
+            "hr_policies.md_1",
+            "hr_policies.md_4",
+            "hr_policies.md_5",
+            "hr_policies.md_2",
+            "hr_policies.md_6"
+          ]
+        },
+        {
+          "id": "q23",
+          "type": "distractor",
+          "question": "¿Cuántos días de licencia me corresponden si fallece mi padre?",
+          "expected": [
+            "hr_policies.md_1"
+          ],
+          "retrieved": [
+            "hr_policies.md_1",
+            "hr_policies.md_4",
+            "hr_policies.md_5",
+            "hr_policies.md_2",
+            "hr_policies.md_9"
+          ]
+        },
+        {
+          "id": "q24",
+          "type": "distractor",
+          "question": "Necesito comprar insumos por USD 1500, ¿qué aprobaciones hacen falta?",
+          "expected": [
+            "finance_processes.md_3"
+          ],
+          "retrieved": [
+            "finance_processes.md_3",
+            "finance_processes.md_2",
+            "finance_processes.md_6",
+            "finance_processes.md_11",
+            "finance_processes.md_1"
+          ]
+        },
+        {
+          "id": "q25",
+          "type": "distractor",
+          "question": "¿En cuánto tiempo resuelven un pedido de acceso de solo lectura?",
+          "expected": [
+            "it_manual.md_0"
+          ],
+          "retrieved": [
+            "it_manual.md_0",
+            "it_manual.md_1",
+            "it_manual.md_8",
+            "it_manual.md_3",
+            "it_manual.md_6"
+          ]
+        },
+        {
+          "id": "q26",
+          "type": "distractor",
+          "question": "¿De cuánto es el regalo que recibo por mi cumpleaños?",
+          "expected": [
+            "hr_policies.md_7"
+          ],
+          "retrieved": [
+            "hr_policies.md_7",
+            "hr_policies.md_6",
+            "hr_policies.md_10",
+            "hr_policies.md_8",
+            "finance_processes.md_8"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "fixed",
+      "embedder": "openai",
+      "mode": "bm25",
+      "summary": {
+        "overall": {
+          "n": 26,
+          "precision@1": 0.3846,
+          "recall@1": 0.3282,
+          "hit@1": 0.3846,
+          "precision@3": 0.2692,
+          "recall@3": 0.5782,
+          "hit@3": 0.6923,
+          "precision@5": 0.2,
+          "recall@5": 0.6968,
+          "hit@5": 0.8077,
+          "mrr": 0.559
+        },
+        "by_type": {
+          "cross_doc": {
+            "n": 6,
+            "precision@1": 0.3333,
+            "recall@1": 0.0889,
+            "hit@1": 0.3333,
+            "precision@3": 0.5,
+            "recall@3": 0.5056,
+            "hit@3": 1.0,
+            "precision@5": 0.3667,
+            "recall@5": 0.6028,
+            "hit@5": 1.0,
+            "mrr": 0.6667
+          },
+          "direct": {
+            "n": 8,
+            "precision@1": 0.75,
+            "recall@1": 0.75,
+            "hit@1": 0.75,
+            "precision@3": 0.2917,
+            "recall@3": 0.875,
+            "hit@3": 0.875,
+            "precision@5": 0.2,
+            "recall@5": 0.9375,
+            "hit@5": 1.0,
+            "mrr": 0.8438
+          },
+          "distractor": {
+            "n": 5,
+            "precision@1": 0.4,
+            "recall@1": 0.4,
+            "hit@1": 0.4,
+            "precision@3": 0.2667,
+            "recall@3": 0.8,
+            "hit@3": 0.8,
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "hit@5": 1.0,
+            "mrr": 0.6067
+          },
+          "synonym": {
+            "n": 7,
+            "precision@1": 0.0,
+            "recall@1": 0.0,
+            "hit@1": 0.0,
+            "precision@3": 0.0476,
+            "recall@3": 0.1429,
+            "hit@3": 0.1429,
+            "precision@5": 0.0571,
+            "recall@5": 0.2857,
+            "hit@5": 0.2857,
+            "mrr": 0.1071
+          }
+        }
+      },
+      "rows": [
+        {
+          "id": "q01",
+          "type": "direct",
+          "question": "¿Cuántos días de vacaciones anuales me corresponden si tengo más de 6 meses en Nubbix?",
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "retrieved": [
+            "hr_policies.md_0",
+            "hr_policies.md_3",
+            "it_manual.md_8",
+            "finance_processes.md_6",
+            "finance_processes.md_5"
+          ]
+        },
+        {
+          "id": "q02",
+          "type": "direct",
+          "question": "¿Qué tipo de comprobante necesito para que me reintegren un gasto?",
+          "expected": [
+            "finance_processes.md_0"
+          ],
+          "retrieved": [
+            "finance_processes.md_11",
+            "finance_processes.md_0",
+            "finance_processes.md_10",
+            "it_manual.md_9",
+            "finance_processes.md_7"
+          ]
+        },
+        {
+          "id": "q03",
+          "type": "direct",
+          "question": "¿Cada cuántos años se renuevan los equipos de cómputo?",
+          "expected": [
+            "it_manual.md_2"
+          ],
+          "retrieved": [
+            "it_manual.md_2",
+            "hr_policies.md_8",
+            "finance_processes.md_10",
+            "hr_policies.md_7",
+            "hr_policies.md_9"
+          ]
+        },
+        {
+          "id": "q04",
+          "type": "direct",
+          "question": "¿Cada cuántos días expiran las contraseñas de Google Workspace y qué largo mínimo deben tener?",
+          "expected": [
+            "it_manual.md_4"
+          ],
+          "retrieved": [
+            "it_manual.md_4",
+            "it_manual.md_3",
+            "it_manual.md_9",
+            "finance_processes.md_10",
+            "hr_policies.md_3"
+          ]
+        },
+        {
+          "id": "q05",
+          "type": "direct",
+          "question": "¿Qué día se paga el sueldo?",
+          "expected": [
+            "finance_processes.md_4"
+          ],
+          "retrieved": [
+            "finance_processes.md_4",
+            "finance_processes.md_8",
+            "finance_processes.md_7",
+            "finance_processes.md_3",
+            "finance_processes.md_11"
+          ]
+        },
+        {
+          "id": "q06",
+          "type": "direct",
+          "question": "¿Qué tengo que presentar si falto 4 días o más por enfermedad?",
+          "expected": [
+            "hr_policies.md_5",
+            "hr_policies.md_6"
+          ],
+          "retrieved": [
+            "hr_policies.md_4",
+            "finance_processes.md_6",
+            "finance_processes.md_11",
+            "hr_policies.md_5",
+            "finance_processes.md_7"
+          ]
+        },
+        {
+          "id": "q07",
+          "type": "direct",
+          "question": "¿Cuál es el SLA de primera respuesta para incidentes técnicos críticos?",
+          "expected": [
+            "it_manual.md_8"
+          ],
+          "retrieved": [
+            "it_manual.md_8",
+            "it_manual.md_7",
+            "it_manual.md_6",
+            "hr_policies.md_3",
+            "finance_processes.md_7"
+          ]
+        },
+        {
+          "id": "q08",
+          "type": "direct",
+          "question": "¿Durante cuántos años se archivan los comprobantes fiscales?",
+          "expected": [
+            "finance_processes.md_10"
+          ],
+          "retrieved": [
+            "finance_processes.md_10",
+            "finance_processes.md_9",
+            "finance_processes.md_8",
+            "finance_processes.md_0",
+            "hr_policies.md_8"
+          ]
+        },
+        {
+          "id": "q09",
+          "type": "synonym",
+          "question": "¿La empresa me ayuda a pagar el wifi cuando trabajo desde mi casa? ¿Con cuánto?",
+          "expected": [
+            "hr_policies.md_3"
+          ],
+          "retrieved": [
+            "it_manual.md_7",
+            "it_manual.md_9",
+            "hr_policies.md_8",
+            "hr_policies.md_3",
+            "finance_processes.md_4"
+          ]
+        },
+        {
+          "id": "q10",
+          "type": "synonym",
+          "question": "¿Qué porcentaje de la obra social de mi familia paga Nubbix?",
+          "expected": [
+            "hr_policies.md_10"
+          ],
+          "retrieved": [
+            "finance_processes.md_11",
+            "hr_policies.md_10",
+            "finance_processes.md_4",
+            "finance_processes.md_2",
+            "finance_processes.md_6"
+          ]
+        },
+        {
+          "id": "q11",
+          "type": "synonym",
+          "question": "Me olvidé la notebook en un taxi y no la encuentro, ¿a quién le aviso?",
+          "expected": [
+            "it_manual.md_2"
+          ],
+          "retrieved": [
+            "hr_policies.md_4",
+            "it_manual.md_1",
+            "finance_processes.md_7",
+            "finance_processes.md_6",
+            "hr_policies.md_8"
+          ]
+        },
+        {
+          "id": "q12",
+          "type": "synonym",
+          "question": "Estoy en un bar con wifi abierto, ¿puedo entrar a los sistemas de la empresa así nomás?",
+          "expected": [
+            "it_manual.md_6"
+          ],
+          "retrieved": [
+            "hr_policies.md_8",
+            "it_manual.md_0",
+            "finance_processes.md_10",
+            "hr_policies.md_7",
+            "finance_processes.md_0"
+          ]
+        },
+        {
+          "id": "q13",
+          "type": "synonym",
+          "question": "¿Cuándo me pagan el plus por rendimiento?",
+          "expected": [
+            "finance_processes.md_7"
+          ],
+          "retrieved": [
+            "it_manual.md_9",
+            "finance_processes.md_4",
+            "finance_processes.md_2",
+            "finance_processes.md_3",
+            "finance_processes.md_8"
+          ]
+        },
+        {
+          "id": "q14",
+          "type": "synonym",
+          "question": "Quiero comprar un programa que sale 150 dólares, ¿quién lo tiene que autorizar?",
+          "expected": [
+            "finance_processes.md_2"
+          ],
+          "retrieved": [
+            "finance_processes.md_11",
+            "finance_processes.md_6",
+            "finance_processes.md_7",
+            "finance_processes.md_8",
+            "hr_policies.md_9"
+          ]
+        },
+        {
+          "id": "q15",
+          "type": "synonym",
+          "question": "Si amanezco con fiebre, ¿hasta qué hora tengo para avisar que no voy y por dónde?",
+          "expected": [
+            "hr_policies.md_4",
+            "hr_policies.md_5"
+          ],
+          "retrieved": [
+            "finance_processes.md_11",
+            "finance_processes.md_6",
+            "finance_processes.md_7",
+            "finance_processes.md_8",
+            "hr_policies.md_9"
+          ]
+        },
+        {
+          "id": "q16",
+          "type": "cross_doc",
+          "question": "¿Cuánto crédito tengo para capacitación y cómo hago para que me lo reintegren?",
+          "expected": [
+            "hr_policies.md_10",
+            "finance_processes.md_5",
+            "finance_processes.md_6"
+          ],
+          "retrieved": [
+            "hr_policies.md_10",
+            "finance_processes.md_5",
+            "finance_processes.md_11",
+            "it_manual.md_8",
+            "finance_processes.md_2"
+          ]
+        },
+        {
+          "id": "q17",
+          "type": "cross_doc",
+          "question": "En un viaje de trabajo me robaron la computadora en el aeropuerto: ¿qué pasos sigo y me devuelven lo que gaste por eso?",
+          "expected": [
+            "it_manual.md_2",
+            "it_manual.md_3",
+            "it_manual.md_8",
+            "it_manual.md_9",
+            "finance_processes.md_1"
+          ],
+          "retrieved": [
+            "it_manual.md_2",
+            "finance_processes.md_8",
+            "finance_processes.md_7",
+            "finance_processes.md_11",
+            "finance_processes.md_0"
+          ]
+        },
+        {
+          "id": "q18",
+          "type": "cross_doc",
+          "question": "¿El bono de desempeño cambia si trabajo desde casa? ¿Y cuántos días tengo que ir a la oficina?",
+          "expected": [
+            "finance_processes.md_8",
+            "hr_policies.md_2"
+          ],
+          "retrieved": [
+            "finance_processes.md_7",
+            "finance_processes.md_8",
+            "hr_policies.md_3",
+            "hr_policies.md_7",
+            "finance_processes.md_6"
+          ]
+        },
+        {
+          "id": "q19",
+          "type": "cross_doc",
+          "question": "Si me voy a trabajar 3 semanas desde otro país, ¿qué aprobaciones necesito y qué tengo que usar para conectarme desde el wifi del hotel?",
+          "expected": [
+            "hr_policies.md_4",
+            "it_manual.md_6"
+          ],
+          "retrieved": [
+            "hr_policies.md_3",
+            "it_manual.md_6",
+            "finance_processes.md_6",
+            "finance_processes.md_8",
+            "finance_processes.md_11"
+          ]
+        },
+        {
+          "id": "q20",
+          "type": "cross_doc",
+          "question": "Mi certificación sale 800 dólares: ¿cuánto me cubre Nubbix y qué aprobaciones necesito por la diferencia?",
+          "expected": [
+            "hr_policies.md_10",
+            "finance_processes.md_5",
+            "finance_processes.md_6",
+            "finance_processes.md_3"
+          ],
+          "retrieved": [
+            "hr_policies.md_11",
+            "finance_processes.md_6",
+            "finance_processes.md_5",
+            "hr_policies.md_10",
+            "finance_processes.md_7"
+          ]
+        },
+        {
+          "id": "q21",
+          "type": "cross_doc",
+          "question": "Necesito contratar un SaaS de USD 3000 para el equipo: ¿qué hace falta para comprarlo y cómo pido después acceso de administrador?",
+          "expected": [
+            "finance_processes.md_3",
+            "it_manual.md_0",
+            "it_manual.md_1"
+          ],
+          "retrieved": [
+            "finance_processes.md_2",
+            "it_manual.md_1",
+            "finance_processes.md_3",
+            "hr_policies.md_10",
+            "it_manual.md_0"
+          ]
+        },
+        {
+          "id": "q22",
+          "type": "distractor",
+          "question": "Me caso en marzo, ¿cuántos días de licencia me dan?",
+          "expected": [
+            "hr_policies.md_1"
+          ],
+          "retrieved": [
+            "it_manual.md_2",
+            "hr_policies.md_0",
+            "it_manual.md_3",
+            "finance_processes.md_2",
+            "hr_policies.md_1"
+          ]
+        },
+        {
+          "id": "q23",
+          "type": "distractor",
+          "question": "¿Cuántos días de licencia me corresponden si fallece mi padre?",
+          "expected": [
+            "hr_policies.md_1"
+          ],
+          "retrieved": [
+            "hr_policies.md_1",
+            "it_manual.md_8",
+            "hr_policies.md_0",
+            "hr_policies.md_9",
+            "it_manual.md_9"
+          ]
+        },
+        {
+          "id": "q24",
+          "type": "distractor",
+          "question": "Necesito comprar insumos por USD 1500, ¿qué aprobaciones hacen falta?",
+          "expected": [
+            "finance_processes.md_3"
+          ],
+          "retrieved": [
+            "finance_processes.md_2",
+            "finance_processes.md_6",
+            "finance_processes.md_3",
+            "finance_processes.md_11",
+            "hr_policies.md_3"
+          ]
+        },
+        {
+          "id": "q25",
+          "type": "distractor",
+          "question": "¿En cuánto tiempo resuelven un pedido de acceso de solo lectura?",
+          "expected": [
+            "it_manual.md_0"
+          ],
+          "retrieved": [
+            "it_manual.md_0",
+            "it_manual.md_1",
+            "it_manual.md_7",
+            "it_manual.md_9",
+            "hr_policies.md_8"
+          ]
+        },
+        {
+          "id": "q26",
+          "type": "distractor",
+          "question": "¿De cuánto es el regalo que recibo por mi cumpleaños?",
+          "expected": [
+            "hr_policies.md_7"
+          ],
+          "retrieved": [
+            "hr_policies.md_6",
+            "hr_policies.md_7",
+            "hr_policies.md_3",
+            "finance_processes.md_4",
+            "finance_processes.md_11"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "fixed",
+      "embedder": "openai",
+      "mode": "hybrid",
+      "summary": {
+        "overall": {
+          "n": 26,
+          "precision@1": 0.7692,
+          "recall@1": 0.6006,
+          "hit@1": 0.7692,
+          "precision@3": 0.4103,
+          "recall@3": 0.8564,
+          "hit@3": 0.9615,
+          "precision@5": 0.2692,
+          "recall@5": 0.9077,
+          "hit@5": 0.9615,
+          "mrr": 0.8526
+        },
+        "by_type": {
+          "cross_doc": {
+            "n": 6,
+            "precision@1": 1.0,
+            "recall@1": 0.3528,
+            "hit@1": 1.0,
+            "precision@3": 0.6667,
+            "recall@3": 0.6278,
+            "hit@3": 1.0,
+            "precision@5": 0.5,
+            "recall@5": 0.85,
+            "hit@5": 1.0,
+            "mrr": 1.0
+          },
+          "direct": {
+            "n": 8,
+            "precision@1": 0.875,
+            "recall@1": 0.875,
+            "hit@1": 0.875,
+            "precision@3": 0.3333,
+            "recall@3": 0.9375,
+            "hit@3": 1.0,
+            "precision@5": 0.2,
+            "recall@5": 0.9375,
+            "hit@5": 1.0,
+            "mrr": 0.9375
+          },
+          "distractor": {
+            "n": 5,
+            "precision@1": 0.8,
+            "recall@1": 0.8,
+            "hit@1": 0.8,
+            "precision@3": 0.3333,
+            "recall@3": 1.0,
+            "hit@3": 1.0,
+            "precision@5": 0.2,
+            "recall@5": 1.0,
+            "hit@5": 1.0,
+            "mrr": 0.9
+          },
+          "synonym": {
+            "n": 7,
+            "precision@1": 0.4286,
+            "recall@1": 0.3571,
+            "hit@1": 0.4286,
+            "precision@3": 0.3333,
+            "recall@3": 0.8571,
+            "hit@3": 0.8571,
+            "precision@5": 0.2,
+            "recall@5": 0.8571,
+            "hit@5": 0.8571,
+            "mrr": 0.5952
+          }
+        }
+      },
+      "rows": [
+        {
+          "id": "q01",
+          "type": "direct",
+          "question": "¿Cuántos días de vacaciones anuales me corresponden si tengo más de 6 meses en Nubbix?",
+          "expected": [
+            "hr_policies.md_0"
+          ],
+          "retrieved": [
+            "hr_policies.md_0",
+            "hr_policies.md_8",
+            "it_manual.md_9",
+            "hr_policies.md_2",
+            "it_manual.md_0"
+          ]
+        },
+        {
+          "id": "q02",
+          "type": "direct",
+          "question": "¿Qué tipo de comprobante necesito para que me reintegren un gasto?",
+          "expected": [
+            "finance_processes.md_0"
+          ],
+          "retrieved": [
+            "finance_processes.md_0",
+            "finance_processes.md_10",
+            "finance_processes.md_11",
+            "finance_processes.md_6",
+            "finance_processes.md_2"
+          ]
+        },
+        {
+          "id": "q03",
+          "type": "direct",
+          "question": "¿Cada cuántos años se renuevan los equipos de cómputo?",
+          "expected": [
+            "it_manual.md_2"
+          ],
+          "retrieved": [
+            "it_manual.md_2",
+            "it_manual.md_1",
+            "it_manual.md_6",
+            "hr_policies.md_7",
+            "hr_policies.md_11"
+          ]
+        },
+        {
+          "id": "q04",
+          "type": "direct",
+          "question": "¿Cada cuántos días expiran las contraseñas de Google Workspace y qué largo mínimo deben tener?",
+          "expected": [
+            "it_manual.md_4"
+          ],
+          "retrieved": [
+            "it_manual.md_4",
+            "it_manual.md_3",
+            "it_manual.md_5",
+            "hr_policies.md_2",
+            "finance_processes.md_10"
+          ]
+        },
+        {
+          "id": "q05",
+          "type": "direct",
+          "question": "¿Qué día se paga el sueldo?",
+          "expected": [
+            "finance_processes.md_4"
+          ],
+          "retrieved": [
+            "finance_processes.md_4",
+            "finance_processes.md_8",
+            "finance_processes.md_3",
+            "finance_processes.md_7",
+            "finance_processes.md_2"
+          ]
+        },
+        {
+          "id": "q06",
+          "type": "direct",
+          "question": "¿Qué tengo que presentar si falto 4 días o más por enfermedad?",
+          "expected": [
+            "hr_policies.md_5",
+            "hr_policies.md_6"
+          ],
+          "retrieved": [
+            "hr_policies.md_4",
+            "hr_policies.md_5",
+            "hr_policies.md_9",
+            "hr_policies.md_10",
+            "hr_policies.md_1"
+          ]
+        },
+        {
+          "id": "q07",
+          "type": "direct",
+          "question": "¿Cuál es el SLA de primera respuesta para incidentes técnicos críticos?",
+          "expected": [
+            "it_manual.md_8"
+          ],
+          "retrieved": [
+            "it_manual.md_8",
+            "it_manual.md_7",
+            "it_manual.md_0",
+            "it_manual.md_6",
+            "it_manual.md_1"
+          ]
+        },
+        {
+          "id": "q08",
+          "type": "direct",
+          "question": "¿Durante cuántos años se archivan los comprobantes fiscales?",
+          "expected": [
+            "finance_processes.md_10"
+          ],
+          "retrieved": [
+            "finance_processes.md_10",
+            "finance_processes.md_9",
+            "finance_processes.md_0",
+            "finance_processes.md_11",
+            "finance_processes.md_6"
+          ]
+        },
+        {
+          "id": "q09",
+          "type": "synonym",
+          "question": "¿La empresa me ayuda a pagar el wifi cuando trabajo desde mi casa? ¿Con cuánto?",
+          "expected": [
+            "hr_policies.md_3"
+          ],
+          "retrieved": [
+            "hr_policies.md_3",
+            "it_manual.md_7",
+            "it_manual.md_6",
+            "it_manual.md_9",
+            "hr_policies.md_7"
+          ]
+        },
+        {
+          "id": "q10",
+          "type": "synonym",
+          "question": "¿Qué porcentaje de la obra social de mi familia paga Nubbix?",
+          "expected": [
+            "hr_policies.md_10"
+          ],
+          "retrieved": [
+            "hr_policies.md_10",
+            "hr_policies.md_6",
+            "hr_policies.md_0",
+            "hr_policies.md_8",
+            "finance_processes.md_7"
+          ]
+        },
+        {
+          "id": "q11",
+          "type": "synonym",
+          "question": "Me olvidé la notebook en un taxi y no la encuentro, ¿a quién le aviso?",
+          "expected": [
+            "it_manual.md_2"
+          ],
+          "retrieved": [
+            "it_manual.md_3",
+            "it_manual.md_2",
+            "hr_policies.md_5",
+            "it_manual.md_10",
+            "hr_policies.md_4"
+          ]
+        },
+        {
+          "id": "q12",
+          "type": "synonym",
+          "question": "Estoy en un bar con wifi abierto, ¿puedo entrar a los sistemas de la empresa así nomás?",
+          "expected": [
+            "it_manual.md_6"
+          ],
+          "retrieved": [
+            "it_manual.md_0",
+            "it_manual.md_3",
+            "it_manual.md_5",
+            "it_manual.md_2",
+            "it_manual.md_10"
+          ]
+        },
+        {
+          "id": "q13",
+          "type": "synonym",
+          "question": "¿Cuándo me pagan el plus por rendimiento?",
+          "expected": [
+            "finance_processes.md_7"
+          ],
+          "retrieved": [
+            "finance_processes.md_8",
+            "finance_processes.md_4",
+            "finance_processes.md_7",
+            "finance_processes.md_5",
+            "finance_processes.md_3"
+          ]
+        },
+        {
+          "id": "q14",
+          "type": "synonym",
+          "question": "Quiero comprar un programa que sale 150 dólares, ¿quién lo tiene que autorizar?",
+          "expected": [
+            "finance_processes.md_2"
+          ],
+          "retrieved": [
+            "finance_processes.md_6",
+            "finance_processes.md_11",
+            "finance_processes.md_2",
+            "finance_processes.md_3",
+            "hr_policies.md_10"
+          ]
+        },
+        {
+          "id": "q15",
+          "type": "synonym",
+          "question": "Si amanezco con fiebre, ¿hasta qué hora tengo para avisar que no voy y por dónde?",
+          "expected": [
+            "hr_policies.md_4",
+            "hr_policies.md_5"
+          ],
+          "retrieved": [
+            "hr_policies.md_5",
+            "it_manual.md_8",
+            "hr_policies.md_4",
+            "hr_policies.md_9",
+            "hr_policies.md_10"
+          ]
+        },
+        {
+          "id": "q16",
+          "type": "cross_doc",
+          "question": "¿Cuánto crédito tengo para capacitación y cómo hago para que me lo reintegren?",
+          "expected": [
+            "hr_policies.md_10",
+            "finance_processes.md_5",
+            "finance_processes.md_6"
+          ],
+          "retrieved": [
+            "finance_processes.md_5",
+            "hr_policies.md_10",
+            "finance_processes.md_6",
+            "finance_processes.md_2",
+            "finance_processes.md_11"
+          ]
+        },
+        {
+          "id": "q17",
+          "type": "cross_doc",
+          "question": "En un viaje de trabajo me robaron la computadora en el aeropuerto: ¿qué pasos sigo y me devuelven lo que gaste por eso?",
+          "expected": [
+            "it_manual.md_2",
+            "it_manual.md_3",
+            "it_manual.md_8",
+            "it_manual.md_9",
+            "finance_processes.md_1"
+          ],
+          "retrieved": [
+            "it_manual.md_2",
+            "it_manual.md_8",
+            "it_manual.md_3",
+            "finance_processes.md_11",
+            "it_manual.md_7"
+          ]
+        },
+        {
+          "id": "q18",
+          "type": "cross_doc",
+          "question": "¿El bono de desempeño cambia si trabajo desde casa? ¿Y cuántos días tengo que ir a la oficina?",
+          "expected": [
+            "finance_processes.md_8",
+            "hr_policies.md_2"
+          ],
+          "retrieved": [
+            "finance_processes.md_8",
+            "finance_processes.md_7",
+            "hr_policies.md_3",
+            "hr_policies.md_2",
+            "hr_policies.md_7"
+          ]
+        },
+        {
+          "id": "q19",
+          "type": "cross_doc",
+          "question": "Si me voy a trabajar 3 semanas desde otro país, ¿qué aprobaciones necesito y qué tengo que usar para conectarme desde el wifi del hotel?",
+          "expected": [
+            "hr_policies.md_4",
+            "it_manual.md_6"
+          ],
+          "retrieved": [
+            "it_manual.md_6",
+            "hr_policies.md_3",
+            "it_manual.md_8",
+            "it_manual.md_7",
+            "hr_policies.md_4"
+          ]
+        },
+        {
+          "id": "q20",
+          "type": "cross_doc",
+          "question": "Mi certificación sale 800 dólares: ¿cuánto me cubre Nubbix y qué aprobaciones necesito por la diferencia?",
+          "expected": [
+            "hr_policies.md_10",
+            "finance_processes.md_5",
+            "finance_processes.md_6",
+            "finance_processes.md_3"
+          ],
+          "retrieved": [
+            "hr_policies.md_10",
+            "hr_policies.md_11",
+            "finance_processes.md_5",
+            "hr_policies.md_6",
+            "it_manual.md_1"
+          ]
+        },
+        {
+          "id": "q21",
+          "type": "cross_doc",
+          "question": "Necesito contratar un SaaS de USD 3000 para el equipo: ¿qué hace falta para comprarlo y cómo pido después acceso de administrador?",
+          "expected": [
+            "finance_processes.md_3",
+            "it_manual.md_0",
+            "it_manual.md_1"
+          ],
+          "retrieved": [
+            "finance_processes.md_3",
+            "finance_processes.md_2",
+            "it_manual.md_0",
+            "it_manual.md_1",
+            "hr_policies.md_10"
+          ]
+        },
+        {
+          "id": "q22",
+          "type": "distractor",
+          "question": "Me caso en marzo, ¿cuántos días de licencia me dan?",
+          "expected": [
+            "hr_policies.md_1"
+          ],
+          "retrieved": [
+            "hr_policies.md_1",
+            "hr_policies.md_4",
+            "hr_policies.md_0",
+            "hr_policies.md_6",
+            "hr_policies.md_5"
+          ]
+        },
+        {
+          "id": "q23",
+          "type": "distractor",
+          "question": "¿Cuántos días de licencia me corresponden si fallece mi padre?",
+          "expected": [
+            "hr_policies.md_1"
+          ],
+          "retrieved": [
+            "hr_policies.md_1",
+            "hr_policies.md_9",
+            "hr_policies.md_0",
+            "hr_policies.md_4",
+            "it_manual.md_8"
+          ]
+        },
+        {
+          "id": "q24",
+          "type": "distractor",
+          "question": "Necesito comprar insumos por USD 1500, ¿qué aprobaciones hacen falta?",
+          "expected": [
+            "finance_processes.md_3"
+          ],
+          "retrieved": [
+            "finance_processes.md_2",
+            "finance_processes.md_3",
+            "finance_processes.md_6",
+            "finance_processes.md_11",
+            "hr_policies.md_10"
+          ]
+        },
+        {
+          "id": "q25",
+          "type": "distractor",
+          "question": "¿En cuánto tiempo resuelven un pedido de acceso de solo lectura?",
+          "expected": [
+            "it_manual.md_0"
+          ],
+          "retrieved": [
+            "it_manual.md_0",
+            "it_manual.md_1",
+            "it_manual.md_7",
+            "it_manual.md_3",
+            "it_manual.md_8"
+          ]
+        },
+        {
+          "id": "q26",
+          "type": "distractor",
+          "question": "¿De cuánto es el regalo que recibo por mi cumpleaños?",
+          "expected": [
+            "hr_policies.md_7"
+          ],
+          "retrieved": [
+            "hr_policies.md_7",
+            "hr_policies.md_6",
+            "finance_processes.md_8",
+            "finance_processes.md_7",
+            "hr_policies.md_3"
+          ]
+        }
+      ]
+    }
+  ]
+}
