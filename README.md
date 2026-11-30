@@ -46,6 +46,11 @@ pip install -r requirements.txt
 cp .env.example .env    # completar ANTHROPIC_API_KEY (y OPENAI_API_KEY, ver abajo)
 ```
 
+Si `python3.12 -m venv` falla porque falta `ensurepip` (Debian/Ubuntu sin `python3.12-venv`),
+con [uv](https://docs.astral.sh/uv/) alcanza: `uv venv --python 3.12 .venv && source
+.venv/bin/activate && uv pip install -r requirements.txt`. Así se verificó la instalación desde
+un clon limpio.
+
 | Key | Para qué | ¿Obligatoria? |
 |---|---|---|
 | `ANTHROPIC_API_KEY` | generar respuestas (`claude-haiku-5-5`) | sí, para consultar |
