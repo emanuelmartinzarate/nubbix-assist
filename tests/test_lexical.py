@@ -34,11 +34,11 @@ def test_search_exact_term_ranks_right_chunk_first(chunks):
     assert by_id[index.search("ExpenseHub")[0][0]].source == "finance_processes.md"
 
 
-def test_search_ranks_all_chunks(chunks):
+def test_search_returns_only_real_matches_sorted(chunks):
     results = LexicalIndex.build(chunks).search("vacaciones")
-    assert len(results) == len(chunks)
+    assert 0 < len(results) < len(chunks)
     scores = [s for _, s in results]
-    assert scores == sorted(scores, reverse=True)
+    assert scores == sorted(scores, reverse=True) and all(s > 0 for s in scores)
 
 
 def test_save_load_roundtrip_same_ranking(chunks, tmp_path):

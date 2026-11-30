@@ -93,8 +93,8 @@ python -m ingest.ingest --strategy fixed              # 35 chunks
 python -m ingest.ingest --strategy headers --embedder openai   # opcional, para la comparación
 ```
 
-Cada corrida deja persistidos una colección Chroma (`<estrategia>__<embedder>`), el índice BM25 de
-la estrategia (JSON) y una **ficha** (`data/index/manifests/*.json`) con el hash del corpus, los
+Cada corrida deja persistidos una colección Chroma (`<estrategia>__<embedder>`), su índice BM25
+(JSON, uno por colección para que re-ingestar con un embedder no afecte al otro) y una **ficha** (`data/index/manifests/*.json`) con el hash del corpus, los
 parámetros, el modelo y las dimensiones. Consultar nunca reindexa: si falta el índice, o se
 construyó con otro modelo de embeddings, la CLI dice qué comando correr y sale con código 2.
 
@@ -171,7 +171,7 @@ flowchart LR
         K --> E[embeddings<br/>local e5-small / OpenAI]
         K --> T[tokenización ES<br/>minúsculas, sin tildes, stemming]
         E --> V[(Chroma<br/>colección por estrategia × embedder)]
-        T --> B[(BM25 en JSON<br/>por estrategia)]
+        T --> B[(BM25 en JSON<br/>por colección)]
         K --> M[ficha / manifest]
     end
     subgraph Consulta["Consulta — python src/main.py"]
@@ -256,7 +256,7 @@ tengan al menos dos documentos.
 
 ## 7. Resultados de retrieval y decisión de chunking
 
-Fuente: `evals/results/20261130-032416_retrieval.md` (26 preguntas dentro del alcance,
+Fuente: `evals/results/20261130-033829_retrieval.md` (26 preguntas dentro del alcance,
 `top_k = 5`, el mismo dataset para todo).
 
 ### Comparación de chunking (embedder local, búsqueda híbrida)
@@ -402,7 +402,7 @@ hace **rechazos parciales**: responde lo que está y dice qué parte no encontr�
 | Embeddings | `intfloat/multilingual-e5-small` (384 d) con `fastembed` (ONNX, CPU), con los prefijos `query:`/`passage:` del modelo; alternativa `text-embedding-3-small` (1536 d) | multilingüe, sin key, ~465 MB. El MiniLM nativo de fastembed trunca a 128 tokens y cortaría secciones de `headers`. Ver §7 para la comparación con OpenAI |
 | Vector DB | Chroma local persistente, distancia coseno, una colección por estrategia × embedder | sin servicio externo, reproducible. Los embeddings se calculan afuera y se pasan explícitos: el mismo código sirve para los dos embedders, y la ficha valida que consulta e índice usen el mismo modelo |
 | Búsqueda léxica | BM25 (`rank-bm25`) persistido en JSON (no pickle). Tokenización: minúsculas, sin tildes, stemming español (`snowballstemmer`), igual para chunks y consultas | Chroma local no trae búsqueda híbrida nativa (la Search API con texto completo es solo de Chroma Cloud). Separar los dos índices deja medir cada modo por su cuenta. Los términos con símbolos se normalizan: `#it-ops` aparece aunque el usuario escriba `it-ops`, y `$45,000` aunque escriba `45000` o `45.000` |
-| Fusión | Reciprocal Rank Fusion, `score = Σ 1 / (60 + rank)` sobre el ranking completo de cada modo | usa posiciones y no puntajes, así que no hay que normalizar coseno contra BM25, que están en escalas distintas. `k = 60` es el valor estándar de la literatura; con 18–35 chunks no hay datos para calibrarlo sin sobreajustar |
+| Fusión | Reciprocal Rank Fusion, `score = Σ 1 / (60 + rank)` sobre el ranking vectorial completo y los chunks con score BM25 > 0 | usa posiciones y no puntajes, así que no hay que normalizar coseno contra BM25, que están en escalas distintas. Un chunk sin ningún término en común con la consulta no recibe posición léxica (si no, sumaría puntos en orden de corpus). `k = 60` es el valor estándar de la literatura; con 18–35 chunks no hay datos para calibrarlo sin sobreajustar |
 | `top_k` | 5 | con `headers` cubre el 100% de los esperados (R@3 = 0,949, R@5 = 1,000) y entra holgado en el contexto del LLM |
 | Generador | `claude-haiku-5-5`, temperatura 0, salida JSON `{"answer"}` con citas en línea | barato y rápido para respuestas de 1–4 oraciones. `--provider openai` lo cambia |
 | Juez | `gpt-6-luna` (OpenAI), prompt versionado, auditado a mano | otro proveedor que el generador para evitar el sesgo de autoevaluación |

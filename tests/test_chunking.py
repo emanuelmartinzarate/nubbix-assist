@@ -89,3 +89,16 @@ def test_chunk_ids_unique_and_numbered_per_document(docs, settings_tmp, strategy
 def test_unknown_strategy_lists_options(docs, settings_tmp):
     with pytest.raises(ValueError, match="headers, fixed"):
         chunk_corpus(docs, "semantic", settings_tmp)
+
+
+def test_headers_keeps_preamble_before_first_section():
+    doc = Document(source="x.md", title="Doc", text="# Doc\nIntro con un dato clave.\n\n## A\nCuerpo A.\n")
+    chunks = chunk_headers(doc)
+    assert [c.section for c in chunks] == ["Doc", "A"]
+    assert "Intro con un dato clave." in chunks[0].text and chunks[0].chunk_id == "x.md_0"
+
+
+def test_headers_document_without_sections_is_one_chunk():
+    doc = Document(source="y.md", title="Doc", text="# Doc\nTexto sin secciones.\n### Sub\nMás texto.\n")
+    chunks = chunk_headers(doc)
+    assert len(chunks) == 1 and "Más texto." in chunks[0].text

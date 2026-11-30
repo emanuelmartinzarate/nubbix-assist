@@ -42,6 +42,9 @@ def main(argv: list[str] | None = None) -> int:
     except ConfigError as e:
         print(f"error de configuración: {e}", file=sys.stderr)
         return 2
+    except Exception as e:  # embedder o Chroma: el índice anterior queda intacto (se embebe antes de borrar)
+        print(f"error durante la ingesta: {e}", file=sys.stderr)
+        return 1
     print(
         f"{manifest.chunk_count} chunks indexados en la colección {manifest.collection} "
         f"({manifest.embedding_model}, {manifest.dims} dims). Ficha: {index_dir}/manifests/{manifest.collection}.json"

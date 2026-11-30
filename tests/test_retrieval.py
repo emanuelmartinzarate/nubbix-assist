@@ -25,7 +25,10 @@ def test_retrieve_hybrid_returns_top_k_with_both_ranks(index):
     idx, emb = index
     results = retrieve("vacaciones anticipación portal", idx, emb, mode="hybrid", top_k=5)
     assert len(results) == 5
-    assert all(r.vector_rank is not None and r.lexical_rank is not None for r in results)
+    assert all(r.vector_rank is not None for r in results)
+    lexical_ids = {cid for cid, _ in idx.lexical.search("vacaciones anticipación portal")}
+    assert results[0].lexical_rank is not None  # el top tiene coincidencia léxica
+    assert all((r.lexical_rank is not None) == (r.chunk.chunk_id in lexical_ids) for r in results)
     assert [r.score for r in results] == sorted((r.score for r in results), reverse=True)
     assert results[0].chunk.chunk_id in idx.chunks
 
@@ -54,3 +57,12 @@ def test_unknown_mode_lists_options(index):
     with pytest.raises(ValueError, match="vector, bm25, hybrid"):
         retrieve("x", idx, emb, mode="dense")
     assert MODES == ("vector", "bm25", "hybrid")
+
+
+def test_bm25_zero_scores_get_no_lexical_rank(index):
+    idx, emb = index
+    assert idx.lexical.search("zzzxq qwrty") == []
+    results = retrieve("zzzxq qwrty", idx, emb, mode="hybrid", top_k=5)
+    assert len(results) == 5 and all(r.lexical_rank is None for r in results)
+    vector_only = retrieve("zzzxq qwrty", idx, emb, mode="vector", top_k=5)
+    assert [r.chunk.chunk_id for r in results] == [r.chunk.chunk_id for r in vector_only]

@@ -31,7 +31,11 @@ JUDGE_SCHEMA = {
 
 
 class JudgeError(Exception):
-    """El juez no devolvió un veredicto válido después de los reintentos."""
+    """El juez no devolvió un veredicto válido después de los reintentos (`usage`: lo ya gastado)."""
+
+    def __init__(self, message: str, usage: dict | None = None):
+        super().__init__(message)
+        self.usage = usage or {}
 
 
 @dataclass
@@ -106,4 +110,4 @@ def judge_groundedness(
         cache.set(key, {"claims": claims})
         usage["cost_usd"] = round(usage["cost_usd"], 8)
         return _verdict(claims), usage
-    raise JudgeError(f"veredicto inválido tras {usage['attempts']} intentos: {error}")
+    raise JudgeError(f"veredicto inválido tras {usage['attempts']} intentos: {error}", usage)

@@ -50,4 +50,6 @@ class LexicalIndex:
     def search(self, query: str) -> list[tuple[str, float]]:
         scores = self._bm25.get_scores(tokenize(query))
         ranked = sorted(zip(self.chunk_ids, (float(s) for s in scores)), key=lambda x: -x[1])
-        return ranked
+        # Solo coincidencias reales: un chunk con score 0 no comparte ningún término con la consulta,
+        # y darle posición (en orden de corpus) le regalaría puntos RRF arbitrarios.
+        return [(cid, score) for cid, score in ranked if score > 0]

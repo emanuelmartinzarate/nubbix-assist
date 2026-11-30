@@ -21,6 +21,7 @@ from assist.embeddings import EMBEDDERS, get_embedder  # noqa: E402
 from assist.generation import GenerationError, answer_question  # noqa: E402
 from assist.index_store import IndexMismatchError, IndexNotFoundError, collection_name, open_index  # noqa: E402
 from assist.providers import PROVIDERS, get_provider, model_for  # noqa: E402
+from assist.providers.base import ProviderError  # noqa: E402
 from assist.retrieval import MODES, retrieve  # noqa: E402
 from evals.generation_metrics import CostBudget, summarize_generation  # noqa: E402
 from evals.judge import JudgeError, judge_groundedness  # noqa: E402
@@ -194,6 +195,12 @@ def run_generation(args, settings) -> int:
             try:
                 result = answer_question(r["question"], settings, strategy=strategy, embedder_name=embedder_name,
                                          provider_name=provider_name, use_cache=use_cache)
+            except (GenerationError, ProviderError) as e:
+                # Un error de una pregunta no corta la corrida; lo gastado igual cuenta para el tope.
+                row.update(error=f"generación: {e}", refused=False, cited=[], retrieved=[],
+                           cost_usd=getattr(e, "usage", {}).get("cost_usd", 0.0))
+                result = None
+            if result is not None:
                 resp = result.response
                 row.update(answer=resp.system_answer, refused=result.refused,
                            cited=[c.chunk_id for c in resp.chunks_related],
@@ -203,13 +210,16 @@ def run_generation(args, settings) -> int:
                 if result.refused:
                     row.update(groundedness=None, grounded=None, claims=None)
                 else:
-                    verdict, jusage = judge_groundedness(resp.system_answer, resp.chunks_related, judge, settings,
-                                                         model=judge_model, use_cache=use_cache)
-                    row.update(groundedness=verdict.score, grounded=verdict.grounded, claims=verdict.claims,
-                               judge_cost_usd=jusage["cost_usd"])
-                    row["cost_usd"] = round(row["cost_usd"] + jusage["cost_usd"], 8)
-            except (GenerationError, JudgeError) as e:
-                row.update(error=str(e), refused=False, cited=[], retrieved=[], cost_usd=0.0)
+                    try:
+                        verdict, jusage = judge_groundedness(resp.system_answer, resp.chunks_related, judge,
+                                                             settings, model=judge_model, use_cache=use_cache)
+                        row.update(groundedness=verdict.score, grounded=verdict.grounded, claims=verdict.claims)
+                    except (JudgeError, ProviderError) as e:
+                        # La respuesta generada se conserva; la fila queda como error y no entra en las métricas.
+                        jusage = getattr(e, "usage", {})
+                        row.update(error=f"juez: {e}", groundedness=None, grounded=None, claims=None)
+                    row["judge_cost_usd"] = jusage.get("cost_usd", 0.0)
+                    row["cost_usd"] = round(row["cost_usd"] + row["judge_cost_usd"], 8)
             budget.add(row["cost_usd"])
             out_rows.append(row)
             print(f"[{strategy}] {r['id']} costo acumulado USD {budget.spent:.4f}", file=sys.stderr)

@@ -33,7 +33,14 @@ class EmptyQuestionError(ValueError):
 
 
 class GenerationError(Exception):
-    """El LLM no devolvió una respuesta válida después de los reintentos."""
+    """El LLM no devolvió una respuesta válida después de los reintentos.
+
+    `usage` lleva los tokens y el costo ya gastados, para que el tope de costo de los evals los cuente.
+    """
+
+    def __init__(self, message: str, usage: dict | None = None):
+        super().__init__(message)
+        self.usage = usage or {}
 
 
 @dataclass
@@ -101,7 +108,7 @@ def _call_until_valid(provider, system, messages, params, settings, allowed, ref
                 {"role": "assistant", "content": result.text},
                 {"role": "user", "content": f"Tu respuesta no es válida: {error}. Corregila y devolvé solo el JSON."},
             ]
-    raise GenerationError(f"respuesta inválida tras {usage['attempts']} intentos: {error}")
+    raise GenerationError(f"respuesta inválida tras {usage['attempts']} intentos: {error}", usage)
 
 
 def answer_question(

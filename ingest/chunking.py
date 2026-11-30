@@ -10,10 +10,25 @@ STRATEGIES = ("headers", "fixed")
 _SECTION = re.compile(r"^## (.+)$", re.M)
 
 
+def _trimmed(text: str, start: int, end: int) -> tuple[int, int]:
+    body = text[start:end]
+    lead = len(body) - len(body.lstrip())
+    return start + lead, start + len(body.rstrip())
+
+
 def _sections(doc: Document) -> list[tuple[str, int, int]]:
-    """(título, inicio, fin) del cuerpo de cada sección ##, sin espacios en los bordes."""
+    """(título, inicio, fin) del cuerpo de cada sección ##, sin espacios en los bordes.
+
+    El texto entre el título "# " y la primera sección (o el documento entero si no tiene
+    secciones "##") va como una sección más con el título del documento, para no perderlo.
+    """
     matches = list(_SECTION.finditer(doc.text))
     out = []
+    pre_end = matches[0].start() if matches else len(doc.text)
+    title = re.match(r"[ \t]*# [^\n]*\n?", doc.text)
+    s, e = _trimmed(doc.text, title.end() if title else 0, pre_end)
+    if e > s:
+        out.append((doc.title, s, e))
     for i, m in enumerate(matches):
         start = m.end()
         end = matches[i + 1].start() if i + 1 < len(matches) else len(doc.text)

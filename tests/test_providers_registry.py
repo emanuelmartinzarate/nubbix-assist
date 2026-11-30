@@ -28,3 +28,14 @@ def test_get_provider_openai_built_with_key(settings_tmp):
     import dataclasses
 
     assert get_provider("openai", dataclasses.replace(settings_tmp, openai_api_key="k")).name == "openai"
+
+
+def test_model_without_price_is_config_error(settings_tmp):
+    import dataclasses
+
+    from assist.config import ConfigError
+    from assist.providers import model_for
+
+    s = dataclasses.replace(settings_tmp, anthropic_model="modelo-sin-precio")
+    with pytest.raises(ConfigError, match="pricing.yaml"):
+        model_for("anthropic", s)
