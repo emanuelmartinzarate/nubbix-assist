@@ -144,15 +144,15 @@ def generation_markdown(data: dict) -> str:
                   "solo se evaluaron las preguntas listadas abajo.", ""]
     lines += ["## Resumen por estrategia", "",
               "| Estrategia | Preguntas | Groundedness media | Totalmente sostenidas | Con cita | "
-              "Citas a recuperados | Rechazo correcto (OOS) | Rechazo indebido | Costo USD | p50 s | p95 s |",
-              "|---|---|---|---|---|---|---|---|---|---|---|"]
+              "Citas a recuperados | Rechazo correcto (OOS) | Rechazo indebido | Costo USD | p50 s | p95 s | En caché |",
+              "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for run in data["runs"]:
         s = run["summary"]
         lines.append(
             f"| {run['strategy']} | {s['n']} | {_fmt(s['groundedness_mean']) if s['groundedness_mean'] is not None else '—'}"
             f" | {_pct(s['grounded_rate'])} | {_pct(s['answers_with_citation_rate'])} | "
             f"{_pct(s['citations_in_retrieved_rate'])} | {_pct(s['correct_refusal_rate'])} | "
-            f"{_pct(s['false_refusal_rate'])} | {s['cost_usd']:.4f} | {s['latency_p50_s']} | {s['latency_p95_s']} |")
+            f"{_pct(s['false_refusal_rate'])} | {s['cost_usd']:.4f} | {s['latency_p50_s'] or '—'} | {s['latency_p95_s'] or '—'} | {s['n_cache_hits']} |")
     lines += ["", f"Costo total de la corrida: USD {data['cost_usd']:.4f}", ""]
     for run in data["runs"]:
         lines += [f"## Detalle — {run['strategy']}", "",

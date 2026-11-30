@@ -24,7 +24,7 @@ def test_defaults_match_spec():
     assert (s.fixed_chunk_size, s.fixed_chunk_overlap, s.headers_max_chars) == (300, 60, 1200)
     assert (s.top_k, s.rrf_k) == (5, 60)
     assert s.corpus_dir == Path("data/corpus") and s.index_dir == Path("data/index")
-    assert (s.answer_prompt, s.judge_prompt) == ("answer_v1", "judge_v1")
+    assert (s.answer_prompt, s.judge_prompt) == ("answer_v1", "judge_v2")
     assert s.eval_max_cost_usd == 1.0 and s.temperature == 0.0
 
 

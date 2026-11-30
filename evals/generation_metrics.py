@@ -37,12 +37,13 @@ def summarize_generation(rows: list[dict]) -> dict:
     oos = [r for r in ok if r["out_of_scope"]]
     in_scope = [r for r in ok if not r["out_of_scope"]]
     citations = [(c, r) for r in answered for c in r["cited"]]
-    latencies = [r["latency_s"] for r in ok if r.get("latency_s") is not None]
+    latencies = [r["latency_s"] for r in ok if r.get("latency_s") is not None and not r.get("cache_hit")]
     return {
         "n": len(rows),
         "n_errors": len(rows) - len(ok),
         "n_answered": len(answered),
         "n_judged": len(judged),
+        "n_cache_hits": sum(1 for r in ok if r.get("cache_hit")),
         "groundedness_mean": _mean([r["groundedness"] for r in judged]),
         "grounded_rate": _mean([1.0 if r["grounded"] else 0.0 for r in judged]),
         "answers_with_citation_rate": _mean([1.0 if r["cited"] else 0.0 for r in answered]),

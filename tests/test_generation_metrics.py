@@ -43,3 +43,10 @@ def test_cost_budget():
     assert not b.exceeded
     b.add(0.005)
     assert b.exceeded and b.spent == pytest.approx(0.011)
+
+
+def test_latency_ignores_cache_hits():
+    rows = [_row("q1", False, False, ["a"], g=1.0, latency=2.0),
+            {**_row("q2", False, False, ["a"], g=1.0, latency=0.01), "cache_hit": True}]
+    s = summarize_generation(rows)
+    assert s["latency_p50_s"] == 2.0 and s["n_cache_hits"] == 1

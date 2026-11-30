@@ -23,3 +23,18 @@ def test_unknown_prompt_lists_available(tmp_path):
     )
     with pytest.raises(PromptNotFoundError, match="judge_v1"):
         load_prompt("nope", prompts_dir=tmp_path)
+
+
+def test_judge_prompts_load_and_render():
+    from assist.prompts import load_prompt, render
+
+    for version in ("judge_v1", "judge_v2"):
+        p = load_prompt(version)
+        out = render(p.user_template, chunks="[a.md_0] x", answer="y [a.md_0]")
+        assert "[a.md_0] x" in out and "y [a.md_0]" in out and "{" not in out.replace("{\"", "")
+
+
+def test_default_judge_prompt_is_v2():
+    from assist.config import load_settings
+
+    assert load_settings(env_file=None).judge_prompt == "judge_v2"
