@@ -14,6 +14,31 @@ con **0%** de rechazos indebidos. La corrida completa de generación cuesta USD 
 
 ---
 
+## Cómo probarlo (para quien evalúa)
+
+Desde un clon limpio, en este orden. Toma unos 5 minutos; la primera ingesta descarga el
+modelo de embeddings (~465 MB).
+
+| Paso | Comando | Qué deberías ver | Necesita |
+|---|---|---|---|
+| 1. Instalar | ver [§1 Setup](#1-setup) | — | Python 3.12 |
+| 2. Tests | `pytest -q` | `133 passed` (sin red ni keys) | nada |
+| 3. Ingesta | `python -m ingest.ingest --strategy headers` y `python -m ingest.ingest --strategy fixed` | `18 chunks indexados…` y `35 chunks indexados…` | nada |
+| 4. Evals de retrieval | `python evals/runner.py retrieval --embedders local` | la tabla de §7 (headers híbrido: recall@5 = 1,000) | nada |
+| 5. Consulta | `python src/main.py "¿Con cuánta anticipación tengo que pedir las vacaciones?"` | JSON con cita a `hr_policies.md_0` ([§2](#2-uso)) | `ANTHROPIC_API_KEY` |
+| 6. Rechazo | `python src/main.py "¿Nubbix tiene estacionamiento para empleados en la oficina?"` | la frase de rechazo y `chunks_related: []` | `ANTHROPIC_API_KEY` |
+| 7. Evals de generación | `python evals/runner.py generation` | la tabla de §8 (~4 min, ~USD 0,02) | `ANTHROPIC_API_KEY` y `OPENAI_API_KEY` |
+
+**Sin ninguna API key** se pueden correr los pasos 1 a 4: tests, ingesta completa y la
+comparación de chunking con sus métricas. Las corridas que respaldan cada número del README ya
+están commiteadas en `evals/results/` (JSON con el detalle por pregunta y `.md` con las tablas),
+así que los resultados de los pasos 5 a 7 también se pueden revisar sin ejecutarlos.
+
+Los evals de generación pueden diferir en ±0,04 de los publicados, porque el generador no es
+determinista entre corridas (ver §12). Los de retrieval tienen que dar exactamente igual.
+
+---
+
 ## Contenido
 
 1. [Setup](#1-setup)
