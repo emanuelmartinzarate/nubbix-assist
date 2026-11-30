@@ -22,7 +22,7 @@ modelo de embeddings (~465 MB).
 | Paso | Comando | Qué deberías ver | Necesita |
 |---|---|---|---|
 | 1. Instalar | ver [§1 Setup](#1-setup) | — | Python 3.12 |
-| 2. Tests | `pytest -q` | `133 passed` (sin red ni keys) | nada |
+| 2. Tests | `pytest -q` | `145 passed` (sin red ni keys) | nada |
 | 3. Ingesta | `python -m ingest.ingest --strategy headers` y `python -m ingest.ingest --strategy fixed` | `18 chunks indexados…` y `35 chunks indexados…` | nada |
 | 4. Evals de retrieval | `python evals/runner.py retrieval --embedders local` | la tabla de §7 (headers híbrido: recall@5 = 1,000) | nada |
 | 5. Consulta | `python src/main.py "¿Con cuánta anticipación tengo que pedir las vacaciones?"` | JSON con cita a `hr_policies.md_0` ([§2](#2-uso)) | `ANTHROPIC_API_KEY` |
@@ -137,7 +137,7 @@ python evals/runner.py retrieval                    # headers+fixed × local+ope
 python evals/runner.py retrieval --embedders local  # sin ninguna key
 python evals/runner.py generation                   # headers y fixed; genera Anthropic, juzga OpenAI
 python evals/runner.py generation --limit 3         # prueba barata antes de la corrida completa
-pytest -q                                           # 133 tests (unitarios, sin red)
+pytest -q                                           # 145 tests (unitarios, sin red)
 ```
 
 Cada corrida escribe `evals/results/<timestamp>_{retrieval,generation}.{json,md}`: el JSON trae
